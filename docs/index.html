@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="20261219024945">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1959,6 +1960,25 @@ document.addEventListener('keydown', e => {
 });
 
 go(S.token ? 'home' : 'login', null, false);
+// web/iPhone copy: pick up a newer version by itself (the page is cached for up to 10 minutes otherwise)
+(() => {
+  if (window.SahraNative) return;
+  const mine = (document.querySelector('meta[name="build"]') || {}).content;
+  if (!mine) return;
+  let busy = false;
+  const check = async () => {
+    if (busy || P) return;                       // never interrupt a film
+    busy = true;
+    try {
+      const r = await fetch(location.pathname.replace(/[^/]*$/, '') + 'index.html?b=' + Date.now(), { cache: 'no-store' });
+      const m = (await r.text()).match(/<meta name="build" content="([^"]+)"/);
+      if (m && m[1] !== mine && !P) location.replace(location.pathname.replace(/[^/]*$/, '') + '?v=' + m[1]);
+    } catch (e) {}
+    busy = false;
+  };
+  setTimeout(check, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
 }
 </script>
 </body>
