@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phoenix">
+<meta name="theme-color" content="#0a0a0b">
+<title>Phoenix</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#161416;--line:#2c2420;--ink:#f6f0ea;--dim:#a89c94;--acc:#f39c1f;--acc2:#b8620f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"SF Arabic",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 72px) env(safe-area-inset-left);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(var(--bg) 60%,transparent)}
+header h1{font-size:24px;font-weight:800;margin:0;flex:1;display:flex;align-items:center;gap:10px}
+/* title page: the bar floats over the artwork, so the picture starts at the very top */
+header.over{position:fixed;inset-inline:0;top:env(safe-area-inset-top);background:none;pointer-events:none}
+header.over .ib{pointer-events:auto;background:#0009;backdrop-filter:blur(6px)}
+.logo{width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#2a2010,#0b0b0c 75%);border:1px solid #4a3414;color:#ffb547;display:grid;place-items:center}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
+main{padding:0 16px 24px;max-width:1400px;margin:0 auto}
+h2{font-size:20px;font-weight:700;margin:22px 0 10px}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:none;width:108px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:start}
+.card.wide{width:200px}
+.epb{position:absolute;top:6px;inset-inline-start:6px;padding:2px 7px;border-radius:8px;background:#000b;color:#fff;font-size:11px;font-weight:800;direction:rtl}
+.ph{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--panel)}
+.wide .ph{aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ttl{position:absolute;inset:auto 8px 8px;font-weight:700;font-size:14px}
+.ph .bar{position:absolute;inset:auto 0 0;height:4px;background:#0008}
+.ph .bar i{display:block;height:100%;background:var(--acc)}
+.ph .done{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:13px}
+.cn{font-size:13px;font-weight:500;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
+.grid .card{width:auto}
+.libs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lib{border:0;border-radius:14px;padding:18px 14px;text-align:start;font-weight:700;background:linear-gradient(135deg,#1e1814,#161416);border:1px solid var(--line)}
+.lib small{display:block;color:var(--dim);font-weight:400;overflow-wrap:anywhere;word-break:break-all}
+.lib{overflow:hidden}
+/* admin dashboard on a computer / wide screen: new-client form on the side, clients as cards */
+@media (min-width:1000px){
+main.admin{display:grid;grid-template-columns:360px minmax(0,1fr);gap:8px 28px;align-items:start;max-width:1440px;margin:0 auto}
+main.admin>.ahead{grid-column:1/-1}
+main.admin #nf{grid-column:1;grid-row:2/span 5;position:sticky;top:16px;margin:0!important}
+main.admin #nf>div{grid-template-columns:minmax(0,1fr)!important}
+main.admin .sechead,main.admin #fillall,main.admin #uq,main.admin #ulist{grid-column:2}
+main.admin .sechead{margin-top:0}
+main.admin #ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+main.admin #ulist .lib{margin:0!important}
+}
+/* the client form borrows .login styling; undo the TV login-screen grid placement */
+html.rail main.admin #nf label,html.rail main.admin #nf #nbtn{grid-column:auto;grid-row:auto;align-self:auto;font-size:inherit}
+html.rail main.admin #nf input{min-height:0;font-size:16px;padding:10px 12px}
+.cast{gap:14px;align-items:flex-start}
+.person{flex:none;width:96px;background:none;border:0;padding:0;text-align:center;scroll-snap-align:start}
+.person .face{width:96px;height:96px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#1e1814,#161416);display:grid;place-items:center;border:2px solid var(--line)}
+.person .face img{width:100%;height:100%;object-fit:cover}
+.person .face span{font-size:26px;font-weight:800;color:var(--dim)}
+.person .cn,.person .cs{text-align:center;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.person .cn{margin-top:8px}
+@media(min-width:700px){.person{width:120px}.person .face{width:120px;height:120px}}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.seeall{background:none;border:0;color:var(--acc);font-size:14px;font-weight:700;min-height:44px;flex:none}
+html.tv h2.sechead .seeall{display:none}
+.lib.hasbg{background:linear-gradient(270deg,#0c0c0ef2 0%,#0c0c0ebb 45%,#0c0c0e44 100%),var(--bg) center/cover no-repeat;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px #000}
+.lib.hasbg small{color:#e6dfd2}
+html.rail .lib.hasbg{min-height:118px}
+/* TV rows: about 7 posters across the screen with small even gaps, like the big streaming apps.
+   The poster already shows the title, so no caption under it; the chosen one gets a white frame. */
+html.rail .row{gap:1.4vw;padding:16px 16px 18px;margin-inline:-16px;scroll-padding-inline:16px}
+html.rail .row .card{width:calc((100vw - 124px - 6 * 1.4vw) / 7.3)}
+html.rail .row .card.wide{width:calc((100vw - 124px - 2 * 1.4vw) / 3.4)}
+html.rail .row .card:not(.wide) .cn,html.rail .row .card:not(.wide) .cs{display:none}
+html.rail .ph{border-radius:14px}
+html.rail .card:focus-visible .ph,html.rail .card.kfocus .ph{outline:3px solid #fff;outline-offset:3px;transform:scale(1.07);transition:transform .15s}
+html.rail .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:2vw 1.4vw}
+.lib.all{background:linear-gradient(135deg,#f5821f40,#c0301c40);border-color:#f5821f66}
+.srvtag{display:inline-block;font-size:11px;color:var(--dim);background:var(--panel);border-radius:6px;padding:0 6px;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toggle{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;cursor:pointer}
+.toggle input{width:22px;height:22px;accent-color:var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+select,input[type=search],input[type=text],input[type=password],input[type=url]{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px;font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:0 20px;font-weight:700;background:var(--panel);display:inline-flex;align-items:center;gap:8px}
+.btn.p{background:var(--acc);color:#1a1002}
+.btn svg{width:18px;height:18px}
+.more{display:block;margin:20px auto}
+/* remote control / keyboard focus */
+.card:focus-visible,.card.kfocus{outline:none}
+.card:focus-visible .ph,.card.kfocus .ph{outline:3px solid var(--acc);outline-offset:2px;transform:scale(1.06)}
+.ph{transition:transform .15s}
+.lib:focus-visible,.btn:focus-visible,.chip:focus-visible,.ep:focus-visible,.person:focus-visible .face,.seeall:focus-visible,nav button:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.p:focus-visible,.lib.all:focus-visible{outline-color:#fff}
+/* actors: only the round photo gets the focus ring, never a box around photo + name */
+.person:focus-visible,.person.kfocus{outline:none!important}
+.person:focus-visible .face,.person.kfocus .face{outline:3px solid var(--acc);outline-offset:3px;transform:scale(1.06);transition:transform .15s}
+.person:focus-visible .cn{color:var(--acc)}
+.ph .done{color:#1a1002}
+/* login */
+.login{min-height:85vh;display:grid;place-items:center;position:relative;z-index:1}
+#ptr{position:fixed;top:0;left:50%;z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1c1b20;color:var(--acc);box-shadow:0 4px 14px #000a;opacity:0;transform:translate(-50%,-50px);pointer-events:none}
+#ptr.ready{color:#fff;background:var(--acc)}
+#ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
+#embers{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 100%,#3a1c0699,transparent 70%),radial-gradient(ellipse 50% 40% at 50% 38%,#f39c1f14,transparent 70%),#08080a}
+.login form{background:#14131699!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@keyframes lglow{0%,100%{filter:drop-shadow(0 0 10px #f39c1f40)}50%{filter:drop-shadow(0 0 24px #f39c1f99)}}
+.login .logo img{animation:lglow 3.2s ease-in-out infinite}
+.login form{width:min(420px,100%);display:grid;gap:12px;background:var(--panel);padding:28px 22px;border-radius:22px;border:1px solid var(--line)}
+.login .logo{width:84px;height:84px;border-radius:22px;margin:0 auto 4px;box-shadow:0 0 40px #f5821f33;display:grid;place-items:center;background:#141416}
+.login .logo img{width:80%!important;height:80%!important}
+.login h1{text-align:center;margin:0;font-size:30px}
+@font-face{font-family:'Great Vibes';src:url('fonts/GreatVibes-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Montserrat';src:url('fonts/Montserrat-SemiBold.woff2') format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('fonts/Montserrat-Medium.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'Cinzel';src:url('fonts/Cinzel-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+.wordmark{font-family:'Cinzel',serif;font-weight:600;letter-spacing:4px;font-size:40px!important;line-height:1.15;background:linear-gradient(180deg,#fff3c8,#f5b942 55%,#d9821c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+/* "Panda" next to the logo on the home screen */
+header .wm{font-family:'Cinzel',serif;font-weight:600;font-size:26px;letter-spacing:3px;line-height:1.1;padding:0 6px;background:linear-gradient(180deg,#fff3c8,#f5b942 55%,#d9821c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login p{text-align:center;color:var(--dim);margin:0 0 6px}
+.err{color:#ff8a98;font-size:14px;min-height:1.2em;text-align:center;white-space:pre-line;overflow-wrap:anywhere}
+label{font-size:14px;color:var(--dim);display:grid;gap:4px}
+/* details */
+.hero{position:relative;margin:0 -16px;min-height:300px;display:flex;align-items:flex-end;padding:0 16px 18px;background:#000 center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,var(--bg) 96%)}
+.hero>*{position:relative;z-index:1}
+.dt{display:flex;gap:16px;align-items:flex-end}
+.dt .ph{width:110px;flex:none}
+.dt h1{font-size:clamp(24px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.meta{color:var(--dim);font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.ov{color:#e6dfd2;max-width:70ch}
+.seasons{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;min-height:44px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1002;font-weight:700}
+.ep{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);background:none;border-inline:0;border-top:0;text-align:start;width:100%}
+.ep .ph{aspect-ratio:16/9}
+.ep b{display:block;font-size:15px}
+.ep p{margin:4px 0 0;font-size:13px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* series page */
+.stag{background:#ffffff1f;border-radius:6px;padding:0 8px;font-weight:700;color:var(--ink)}
+.stag.live{background:#2ecc7133;color:#7dffb0}
+.btn.big{min-height:52px;font-size:17px;padding:0 26px}
+.nextline{white-space:normal;margin:-6px 0 10px}
+.nextline b{color:var(--ink)}
+html.rail .seasons{margin-inline:-24px;padding-inline:24px}
+.seasons{position:sticky;top:64px;z-index:4;background:var(--bg);margin:18px -16px 8px;padding:8px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.chip .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#1a1002;font-size:12px;font-weight:800;margin-inline-start:8px;padding:0 5px}
+.chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.chip.on .cnt{background:#1a1002;color:var(--acc)}
+.eps{display:grid;gap:10px;margin-bottom:10px}
+.ep2{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;text-align:start;width:100%}
+.ep2 .ph{aspect-ratio:16/9;border-radius:10px}
+.ep2 .num{position:absolute;top:6px;inset-inline-start:6px;background:#000b;border-radius:6px;padding:0 7px;font-size:12px;font-weight:800}
+.ep2 .pl{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:#000a;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.ep2 .pl svg{width:18px;height:18px;color:#fff}
+.ep2:hover .pl,.ep2:focus-visible .pl,.ep2.next .pl{opacity:1}
+.ep2 .eb{display:grid;gap:3px;padding-top:2px}
+.ep2 b{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep2 p{margin:2px 0 0;font-size:13px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep2.next{border-color:var(--acc);background:linear-gradient(135deg,#f5821f18,var(--panel))}
+.tagnext{color:var(--acc);font-size:12px;font-weight:800}
+.ep2.seen b{color:var(--dim)}
+.ep2.seen .ph img{opacity:.6}
+.ep2:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:1000px){.eps{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.ep2{grid-template-columns:1fr;padding:0;overflow:hidden;gap:0}.ep2 .ph{border-radius:0}.ep2 .eb{padding:10px 12px 14px}}
+/* series page on TV: big artwork on top, episodes in one sideways row */
+html.rail .hero{min-height:46vh;padding-bottom:22px;background-position:center top}
+html.rail .dt .ph{width:120px}
+html.rail .dt h1{font-size:38px}
+html.rail .ov{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:62%;font-size:15px;color:#e0d4c8}
+html.rail .acts{margin:12px 0}
+html.rail .seasons{position:static;border-bottom:0;margin-top:6px;padding:8px 28px;scroll-padding-inline:28px}
+html.rail .eps{display:flex;grid-template-columns:none;overflow-x:auto;gap:16px;padding:6px 4px 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+html.rail .eps::-webkit-scrollbar{display:none}
+html.rail .ep2{flex:none;width:236px;grid-template-columns:1fr;align-content:start;align-self:flex-start;padding:0;gap:0;overflow:hidden;scroll-snap-align:start}
+html.rail .ep2 .ph{border-radius:0;aspect-ratio:auto;height:133px}
+html.rail .ep2 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.rail .ep2 .eb{padding:8px 10px 12px}
+html.rail .ep2 b{font-size:14px}
+html.rail .ep2 p{font-size:12px}
+html.rail .ep2 p{-webkit-line-clamp:2}
+html.rail .ep2:focus-visible{transform:scale(1.04);transition:transform .15s}
+/* nav */
+nav{position:fixed;inset:auto 0 0;z-index:6;display:flex;justify-content:space-around;background:#131316;border-top:1px solid var(--line);padding:6px 0 calc(env(safe-area-inset-bottom) + 6px)}
+nav button{border:0;background:none;color:var(--dim);display:grid;justify-items:center;font-size:12px;min-width:72px;min-height:48px;gap:2px}
+nav button.on{color:var(--acc)}
+nav svg{width:24px;height:24px}
+/* TV / wide screens: slim side rail instead of the bottom bar */
+/* TV / wide screens: a small floating pill on the left edge, content uses the whole screen behind it */
+html.rail body{padding-bottom:env(safe-area-inset-bottom);padding-left:76px;padding-right:0}
+html.rail nav{inset:50% auto auto 14px;transform:translateY(-50%);width:52px;height:auto;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px 0;border:0;border-radius:26px;background:#0f0f11cc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px #0008;transition:width .18s,border-radius .18s,box-shadow .18s;z-index:7}
+html.rail nav button{width:40px;height:40px;min-width:0;min-height:0;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:0;padding:0;color:#e0d4c8;transition:background .15s}
+html.rail nav button svg{width:22px;height:22px;flex:none}
+html.rail nav button.on{color:var(--acc);background:#f5821f22}
+/* opened with the remote: a full side menu - account, buttons, then every section */
+html.rail nav:focus-within,html.rail nav:hover{top:12px;bottom:12px;transform:none;width:max-content;min-width:140px;max-width:40vw;justify-content:flex-start;align-items:stretch;gap:2px;padding:12px 8px;border-radius:20px;background:linear-gradient(90deg,#0f0f11c4,#0f0f1180 70%,#0f0f1166),var(--navbg,none) center/cover no-repeat #0a0a0b;text-shadow:0 1px 3px #000c;box-shadow:0 8px 60px #000e;overflow-y:auto;scrollbar-width:none}
+html.rail nav::-webkit-scrollbar{display:none}
+html.rail nav:focus-within>button,html.rail nav:hover>button{width:100%;height:36px;padding-inline-end:18px;flex:none;justify-content:flex-start;gap:10px;padding-inline:10px;border-radius:12px;font-size:14px;font-weight:700;color:var(--ink)}
+html.rail nav:focus-within>button svg,html.rail nav:hover>button svg{width:18px;height:18px}
+html.rail nav:focus-within>button.on,html.rail nav:hover>button.on{color:var(--acc)}
+.nuser,.nlibs{display:none}
+.nuser:empty{display:none!important}
+/* section names stand out: heavier, raised (light edge on top, deep shadow under) */
+.secname{font-weight:800;color:#fff;letter-spacing:.3px;text-shadow:0 -1px 0 #ffffff40,0 1px 0 #000,0 2px 0 #050505,0 4px 12px #000c}
+.nlib span,.dpanel .nlib span{font-weight:800;letter-spacing:.3px;text-shadow:0 -1px 0 #ffffff33,0 1px 0 #000,0 2px 0 #050505,0 3px 10px #000c}
+html.rail nav .nlib:focus-visible span{text-shadow:none}
+html.rail nav:focus-within .nuser,html.rail nav:hover .nuser{display:flex;align-items:center;gap:8px;padding:2px 8px 8px;font-size:14px;font-weight:800;color:var(--ink)}
+.nuser .av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#f39c1f,#b8620f);color:#1a1002;font-size:14px}
+.nuser span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.rail nav:focus-within .nlibs,html.rail nav:hover .nlibs{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff22}
+.nlibs h3{margin:0 8px 4px;font-size:11px;font-weight:700;color:var(--dim)}
+html.rail nav .nlib{width:100%;height:auto;min-height:34px;padding-inline-end:18px!important;white-space:nowrap;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:4px 10px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink);text-align:start;line-height:1.2}
+html.rail nav .nlib svg{width:17px;height:17px;flex:none;color:var(--dim)}
+html.rail nav .nlib small{display:block;font-size:10px;font-weight:500;color:var(--dim)}
+html.rail nav .nlib:focus-visible small,html.rail nav .nlib:focus-visible svg{color:#1a1002}
+html.rail nav button:focus-visible{outline:none;background:var(--acc);color:#1a1002!important}
+html.rail header{padding-inline:24px}
+/* phone: same side menu as the TV, opened from the top bar */
+html.rail .menubtn{display:none}
+.menubtn{flex:none}
+#drawer{position:fixed;inset:0;z-index:25}
+#drawer .dbg{position:absolute;inset:0;background:#000a;animation:dfade .2s}
+#drawer .dpanel{position:absolute;top:0;bottom:0;left:0;width:max-content;min-width:170px;max-width:80vw;display:flex;flex-direction:column;gap:2px;padding:calc(env(safe-area-inset-top) + 16px) 10px calc(env(safe-area-inset-bottom) + 16px);overflow-y:auto;background:linear-gradient(90deg,#0f0f11c4,#0f0f1180 70%,#0f0f1166),var(--navbg,none) center/cover no-repeat #0a0a0b;text-shadow:0 1px 3px #000c;box-shadow:0 0 50px #000;animation:dslide .22s ease-out}
+@keyframes dslide{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes dfade{from{opacity:0}to{opacity:1}}
+.dpanel .nuser{display:flex;align-items:center;gap:10px;padding:2px 10px 12px;font-size:16px;font-weight:800}
+.dpanel>button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;padding-inline-end:22px;white-space:nowrap;border:0;border-radius:14px;background:none;color:var(--ink);font-size:16px;font-weight:700;text-align:start}
+.dpanel>button svg{width:22px;height:22px;flex:none}
+.dpanel>button.on{color:var(--acc);background:#f5821f22}
+.dpanel .nlibs{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff22}
+.dpanel .nlib{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;padding-inline-end:22px;white-space:nowrap;border:0;border-radius:14px;background:none;color:var(--ink);font-size:15px;font-weight:700;text-align:start}
+.dpanel .nlib svg{width:20px;height:20px;flex:none;color:var(--dim)}
+.dpanel button:active{background:#ffffff1a}
+/* TV home: logo + "Panda" in the middle of the screen (the pill on the left is not counted) */
+html.rail header.brand{margin-left:-76px}
+html.rail header.brand h1{justify-content:center}
+html.rail main{padding-inline:24px}
+html.rail .hero{margin-inline:-24px;padding-inline:24px;margin-left:-100px;padding-left:100px}
+/* TV login: a wide two-part screen — big logo on one side, large form on the other */
+html.rail body:has(#nav.hide){padding-left:0}
+html.rail .login{min-height:100vh;padding:20px;box-sizing:border-box}
+html.rail .login form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:56px;row-gap:14px;align-items:center;width:min(880px,94vw);padding:44px 52px;border-radius:28px}
+html.rail .login .logo{grid-column:1;grid-row:1;width:132px;height:132px;border-radius:34px;margin:0 auto;align-self:end}
+html.rail .login .logo svg{width:96px;height:66px}
+html.rail .login h1{grid-column:1;grid-row:2}
+html.rail .wordmark{font-size:64px!important;letter-spacing:2px}
+.wordmark,header .wm{background:none!important;-webkit-text-fill-color:currentColor!important}
+.pw{display:block;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.05em;color:#fff8ea;text-shadow:0 0 1px #d99a3a,0 1px 0 #a86a18,0 0 18px #f39c1f33;line-height:1.05}
+.ps{display:block;font-family:'Montserrat',sans-serif;font-weight:500;color:#e0a948;letter-spacing:.24em;margin-top:6px}
+.pw .po{background:linear-gradient(160deg,#ffe08a 0%,#f7b23b 40%,#e07a12 75%,#b8560c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;text-shadow:none;filter:drop-shadow(0 0 6px #f39c1f66)}
+.wordmark .pw{font-size:30px}.wordmark .ps{font-size:11px}
+html.rail .wordmark .pw{font-size:44px}html.rail .wordmark .ps{font-size:15px}
+header .wm .pw{font-size:20px;letter-spacing:.06em}html.rail header .wm .pw{font-size:30px}
+.login .logo{background:transparent!important;box-shadow:none!important;border:0!important;width:150px!important;height:150px!important}html.rail .login .logo{width:200px!important;height:200px!important}.login .logo img{width:100%!important;height:100%!important}
+html.rail header .wm{font-size:42px}
+html.rail .login p{grid-column:1;grid-row:3;margin:0;font-size:17px;align-self:start}
+html.rail .login label{grid-column:2;font-size:17px;gap:6px}
+html.rail .login label:nth-of-type(1){grid-row:1;align-self:end}
+html.rail .login label:nth-of-type(2){grid-row:2}
+html.rail .login input{min-height:56px;font-size:19px;padding:12px 16px;border-radius:14px}
+html.rail .login #go{grid-column:2;grid-row:3;min-height:56px;font-size:19px;border-radius:14px;align-self:start}
+html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
+/* player */
+#player{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+#player video{flex:1;width:100%;height:100%;background:#000}
+#player .top{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:linear-gradient(#000c,transparent);z-index:2;transition:opacity .3s}
+#player .top b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player.idle .top{opacity:0}
+.spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{color:var(--dim);text-align:center;padding:40px 0}
+@media(min-width:700px){.card{width:122px}.card.wide{width:230px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.dt .ph{width:170px}.hero{min-height:420px}.ep{grid-template-columns:220px 1fr}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" class="hide" dir="ltr">
+  <div class="nuser" id="navuser"></div>
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Home</button>
+  <button data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+  <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>My Account</button>
+  <div class="nlibs" id="navlibs"></div>
+</nav>
+<div id="drawer" class="hide"><div class="dbg" data-close></div><aside class="dpanel" id="dpanel" dir="ltr"></aside></div>
+<div id="player" class="hide">
+  <div class="top"><button class="ib" id="pclose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="ptitle"></b></div>
+  <video id="video" playsinline controls autoplay preload="auto"></video>
+</div>
+<script>
+{
+const TICK = 1e7;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem('sahra.'+k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem('sahra.'+k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem('sahra.'+k); } catch(e){} }
+};
+let S = store.get('session') || {};
+let servers = store.get('servers') || (S.token ? [S] : []);
+const saveServers = () => store.set('servers', servers);
+function normalize(v) {
+  v = v.trim().replace(/\/+$/, '').replace(/\/web(\/.*)?$/, '');
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;   // the app only talks to servers over https
+  try {
+    const u = new URL(v);
+    if (!u.port && u.protocol === 'http:' && /^[\d.]+$|^\[|localhost/.test(u.hostname)) u.port = '8096';
+    return u.origin + u.pathname.replace(/\/+$/, '');
+  } catch (e) { return v; }
+}
+/* "One link" support:
+   - a code listed in servers.json (shipped inside the app), e.g. "panda"
+   - or a URL to a JSON file: {"servers": ["https://...", "https://..."]}
+   - or a single server address/IP */
+let _groups = null;
+// fetch() can't read files bundled in the Android app (file://), so use XHR there.
+function readLocal(path) {
+  return new Promise((ok, fail) => {
+    const x = new XMLHttpRequest();
+    x.open('GET', path, true);
+    x.onload = () => (x.status === 200 || (x.status === 0 && x.responseText)) ? ok(x.responseText) : fail(new Error('local ' + x.status));
+    x.onerror = () => fail(new Error('local read failed'));
+    x.send();
+  });
+}
+async function fetchJson(url) {
+  if (!/^https?:/i.test(url) && location.protocol === 'file:') return JSON.parse(await readLocal(url));
+  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return JSON.parse(await r.text());
+}
+async function loadGroups(fresh) {
+  if (_groups && !fresh) return _groups;
+  let local = {};
+  try { local = await fetchJson('servers.json'); } catch (e) {}
+  let groups = Object.assign({}, local.groups || {});
+  if (local.remote) {
+    try {
+      const remote = await fetchJson(local.remote);
+      groups = Object.assign(groups, remote.groups || {});
+      store.set('remoteGroups', remote.groups || {});
+    } catch (e) {
+      groups = Object.assign(groups, store.get('remoteGroups') || {}); // offline: last known list
+    }
+  }
+  const out = {};
+  for (const [k, v] of Object.entries(groups)) out[k.trim().toLowerCase()] = (v || []).map(normalize);
+  return (_groups = out);
+}
+async function resolveLink(link, groups) {
+  const code = link.trim().toLowerCase();
+  if (groups[code]) return groups[code];
+  if (/^https?:\/\//i.test(link)) {
+    try {
+      const r = await fetch(link, { cache: 'no-store' });
+      const ct = r.headers.get('content-type') || '';
+      if (r.ok && (/json|text\/plain/.test(ct) || /\.json(\?|$)/i.test(link))) {
+        const j = JSON.parse(await r.text());
+        const list = Array.isArray(j) ? j : (j.servers || []);
+        if (list.length) return list.map(normalize);
+      }
+    } catch (e) {}
+  }
+  // a plain word (no dot, colon or slash) that isn't a known code is not a server address
+  if (!/[.:/]/.test(link.trim())) return [];
+  return [normalize(link)];
+}
+/* Keep the client's servers in sync with the owner's list:
+   new servers are joined with the saved login, removed ones are dropped. */
+let _synced = false;
+async function syncServers() {
+  if (_synced) return false;
+  _synced = true;
+  const cred = store.get('cred');
+  if (!cred || !cred.link) return false;
+  let urls;
+  try { urls = await resolveLink(cred.link, await loadGroups(true)); } catch (e) { return false; }
+  if (!urls || !urls.length) return false;
+  let changed = false;
+  const keep = servers.filter(x => urls.includes(x.server));
+  if (keep.length !== servers.length) changed = true;
+  const missing = urls.filter(u => !keep.some(x => x.server === u));
+  // one-time passwords the admin left for new servers (see addMig)
+  let migP = null;
+  const migs = () => migP || (migP = (async () => {
+    const m = {};
+    for (const k of keep) { try { Object.assign(m, JSON.parse((await readPrefs(k, k.userId, true)).mig || '{}')); } catch (e) {} }
+    return m;
+  })());
+  const migDone = [];
+  const added = await Promise.all(missing.map(async url => {
+    const srv = { server: url };
+    const join = async pw => {
+      const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: cred.user, Pw: pw } }, srv);
+      srv.token = r.AccessToken; srv.userId = r.User.Id; srv.userName = r.User.Name; srv.serverName = '';
+    };
+    try { await join(cred.pw); }
+    catch (x) {
+      try {
+        const tmp = (await migs())[migKey(url)];
+        if (!tmp || !cred.pw) return null;
+        await join(tmp);
+        await setPassword(srv, srv.userId, tmp, cred.pw);   // from now on his own password works here too
+        migDone.push(migKey(url));
+      } catch (y) { return null; }
+    }
+    try { srv.serverName = (await api('/System/Info', {}, srv)).ServerName; } catch (x) {}
+    return srv;
+  }));
+  if (migDone.length) {   // used up: remove them from his preferences
+    keep.forEach(k => readPrefs(k, k.userId, true).then(p => {
+      let m = {}; try { m = JSON.parse(p.mig || '{}'); } catch (e) {}
+      migDone.forEach(u => delete m[u]);
+      return writePrefs(k, k.userId, { mig: Object.keys(m).length ? JSON.stringify(m) : '' });
+    }).catch(() => {}));
+  }
+  const fresh = added.filter(Boolean);
+  if (fresh.length) changed = true;
+  if (!changed || !(keep.length + fresh.length)) return false;
+  servers = keep.concat(fresh); saveServers();
+  if (!servers.some(x => sameSrv(x, S))) { S = Object.assign({}, servers[0]); store.set('session', S); }
+  return true;
+}
+
+/* Libraries with the same (or nearly the same) name on different servers become one section,
+   e.g. "Movies Arabic" + "Movie Arbic". Numbers must match exactly (2025 ≠ 2026). */
+let SECTIONS = [];
+// Section tiles ("الأقسام") on the home screen. Hidden for now - the side menu lists the sections.
+// Set to true to bring them back.
+const SHOW_SECTION_TILES = false;
+function normName(n) {
+  return String(n || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim().split(' ')
+    .map(w => w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w).join('');
+}
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function sameSection(x, y) {
+  if ((x.ct || '') !== (y.ct || '')) return false;
+  const a = normName(x.name), b = normName(y.name);
+  if (a === b) return true;
+  if (a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return false;
+  return lev(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) * 0.12));
+}
+/* Fixed order and names of the home sections. A server library goes to the first entry whose
+   name (or an alias) matches it - small typos are fine, numbers must match exactly.
+   Libraries that match none of them come after, in their own order and name. */
+const SECTION_ORDER = [
+  { name: 'Movies',        ct: 'movies',  match: ['movies', 'films'] },
+  { name: 'Movies 2026',   ct: 'movies',  match: ['movies 2026', '2026 movies'] },
+  { name: 'Movies Asian',  ct: 'movies',  match: ['movies asian', 'movies asin', 'movies asia', 'asian movies'] },
+  { name: 'Movies Arabic', ct: 'movies',  match: ['movies arabic', 'arabic movies', 'movies arab'] },
+  { name: 'Movies Kids',   ct: 'movies',  match: ['movies kids', 'kids movies'] },
+  { name: 'TV Show',       ct: 'tvshows', match: ['tv show', 'tv shows', 'shows', 'series', 'tv series'] },
+  { name: 'TV Anime',      ct: 'tvshows', match: ['tv anime', 'tv anmie', 'anime'] },
+  { name: 'TV Kids',       ct: 'tvshows', match: ['tv kids', 'kids tv', 'kids shows'] }
+];
+function sectionSlot(name, ct) {
+  const n = normName(name);
+  for (let i = 0; i < SECTION_ORDER.length; i++) {
+    const o = SECTION_ORDER[i];
+    if (ct && ct !== 'mixed' && o.ct !== ct) continue;
+    const hit = o.match.some(m => {
+      const a = normName(m);
+      if (a === n) return true;
+      if (a.replace(/\D/g, '') !== n.replace(/\D/g, '')) return false;
+      return lev(a, n) <= Math.max(1, Math.floor(Math.max(a.length, n.length) * 0.15));
+    });
+    if (hit) return i;
+  }
+  return -1;
+}
+// put sections in the fixed order and give them the fixed names (first match of each slot only)
+function orderByList(list, getName, getCt, setName) {
+  const taken = new Set();
+  const keyed = list.map((x, i) => {
+    let slot = sectionSlot(getName(x), getCt(x));
+    if (slot >= 0 && taken.has(slot)) slot = slot + 0.5;   // a 2nd match sits right after the 1st, keeps its name
+    else if (slot >= 0) { taken.add(slot); setName(x, SECTION_ORDER[slot].name); }
+    return { x, i, slot: slot < 0 ? 1000 : slot };
+  });
+  keyed.sort((p, q) => p.slot - q.slot || p.i - q.i);
+  return keyed.map(k => k.x);
+}
+// two servers name the same category differently ("Kids Movies" / "Movies Kid"): one section
+function mergeSlots(sections) {
+  const first = {};
+  return sections.filter(sec => {
+    const slot = sectionSlot(sec.name, sec.ct);
+    if (slot < 0) return true;
+    const f = first[slot];
+    if (!f) { first[slot] = sec; return true; }
+    if (sec.parts.some(pt => f.parts.some(fp => fp.k === pt.k))) return true;   // same server twice: keep apart
+    f.parts.push(...sec.parts);
+    return false;
+  });
+}
+// side menu on TV: the account name and every section, in the home screen's order
+const NAV_ICON = {
+  movies: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  tvshows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>'
+};
+function setNavSections(list) {
+  const u = $('#navuser'), box = $('#navlibs');
+  if (!u || !box) return;
+  const name = S.userName || '';
+  u.innerHTML = '';   // account name not shown in the menu
+  box.innerHTML = list.length ? '<h3>Sections</h3>' + list.map(x =>
+    `<button class="nlib" ${x.attr}>${NAV_ICON[x.ct] || NAV_ICON.other}<span>${esc(x.name)}</span></button>`).join('') : '';
+}
+// phone drawer: copy of the TV side menu (account, buttons, sections, newest artwork)
+function openDrawer() {
+  const nav = $('#nav'), d = $('#drawer'), pnl = $('#dpanel');
+  pnl.innerHTML = $('#navuser').outerHTML.replace('id="navuser"', '') +
+    [...nav.querySelectorAll(':scope > button')].map(b => b.outerHTML).join('') +
+    $('#navlibs').outerHTML.replace('id="navlibs"', '');
+  pnl.style.setProperty('--navbg', nav.style.getPropertyValue('--navbg') || 'none');
+  d.classList.remove('hide');
+}
+function closeDrawer() { const d = $('#drawer'); if (d && !d.classList.contains('hide')) { d.classList.add('hide'); return true; } return false; }
+// side menu background: wide artwork of the newest title added
+function setNavBg(url) {
+  const n = $('#nav');
+  if (n) n.style.setProperty('--navbg', url ? `url("${String(url).replace(/"/g, '%22')}")` : 'none');
+}
+// after choosing a section from the side menu: close it and put the remote in the new page
+function focusContentSoon() {
+  if (!document.documentElement.classList.contains('rail')) return;   // phones: nothing to move
+  if (document.activeElement) document.activeElement.blur();
+  LAST_CONTENT = null;
+  let n = 0;
+  const t = setInterval(() => {
+    const el = [...document.querySelectorAll('main ' + FOCUSABLE.split(',').join(',main '))].find(x => visible(x) && x.tabIndex !== -1);
+    if (el) { clearInterval(t); focusEl(el, true); } else if (++n > 40) clearInterval(t);
+  }, 100);
+}
+// background for a section tile: the wide artwork of its most recently added title
+function sectionBg(sec) {
+  const all = sec.parts.flatMap(pt => pt.latest || []);
+  all.sort(byAdded);
+  for (const it of all) {
+    const srv = servers[it._k] || S;
+    if (it.BackdropImageTags && it.BackdropImageTags.length) return img(it.Id, 'Backdrop', it.BackdropImageTags[0], 300, srv);
+    if (it.ParentBackdropItemId && it.ParentBackdropImageTags && it.ParentBackdropImageTags.length) return img(it.ParentBackdropItemId, 'Backdrop', it.ParentBackdropImageTags[0], 300, srv);
+    if (it.ImageTags && it.ImageTags.Thumb) return img(it.Id, 'Thumb', it.ImageTags.Thumb, 300, srv);
+  }
+  for (const it of all) { const srv = servers[it._k] || S; if (it.ImageTags && it.ImageTags.Primary) return img(it.Id, 'Primary', it.ImageTags.Primary, 300, srv); }
+  return '';
+}
+function mergeSections(libs) {
+  const out = [];
+  for (const l of libs) {
+    const sec = out.find(s2 => !s2.parts.some(pt => pt.k === l.k) && sameSection(s2, l));
+    if (sec) sec.parts.push(l);
+    else out.push({ name: l.name, ct: l.ct, parts: [l] });
+  }
+  return out;
+}
+
+/* ---------------- Admin dashboard (owner only) ----------------
+   Log in with a Jellyfin administrator account (same username/password on every server):
+   the app recognises it and opens the dashboard instead of the library. */
+let ADMIN = [];          // [{server, token, userId, serverName}]
+let ADMIN_FAILED = [];
+async function adminLogin(user, pw) {
+  const groups = await loadGroups(true);
+  const urls = [...new Set(Object.values(groups).flat())];
+  if (!urls.length) throw new Error('لا توجد سيرفرات في القائمة');
+  const res = await Promise.all(urls.map(async url => {
+    const a = { server: url };
+    try {
+      const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: user, Pw: pw } }, a);
+      if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'ليس أدمن' };
+      a.token = r.AccessToken; a.userId = r.User.Id; a.serverName = '';
+      try { a.serverName = (await api('/System/Info', {}, a)).ServerName; } catch (x) {}
+      return { ok: true, a };
+    } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'كلمة مرور خاطئة' : x.message }; }
+  }));
+  ADMIN = res.filter(r => r.ok).map(r => r.a);
+  ADMIN_FAILED = res.filter(r => !r.ok);
+  if (!ADMIN.length) throw new Error('تعذّر دخول لوحة التحكم: ' + ADMIN_FAILED.map(r => r.why).join('، '));
+}
+const adminName = a => a.serverName || a.server.replace(/^https?:\/\//, '');
+async function adminUsers() {
+  const lists = await Promise.all(ADMIN.map(a => api('/Users', {}, a).then(us => ({ a, us })).catch(() => ({ a, us: [] }))));
+  const map = new Map();
+  for (const { a, us } of lists) for (const u of us || []) {
+    if (u.Policy && u.Policy.IsAdministrator) continue;
+    const key = (u.Name || '').toLowerCase();
+    if (!map.has(key)) map.set(key, { name: u.Name, on: [] });
+    map.get(key).on.push({ a, u });
+  }
+  const all = [...map.values()].sort((x, y) => x.name.localeCompare(y.name));
+  await Promise.all(all.map(async x => {
+    x.expires = ''; x.devices = null;
+    const tagged = x.on.map(o => subFromPolicy(o.u.Policy)).find(Boolean);
+    if (tagged) { x.expires = tagged.expires; x.devices = tagged.devices; }
+    else {
+      // older accounts: the subscription is still only in the client-editable preferences
+      for (const o of x.on) { try { const p = await readPrefs(o.a, o.u.Id); x.expires = p.expires || ''; x.devices = p.devices !== undefined && p.devices !== '' ? +p.devices : null; break; } catch (e) {} }
+      if (x.devices === null) x.devices = (x.on[0] && x.on[0].u.Policy && x.on[0].u.Policy.MaxActiveSessions) || 0; // very old accounts kept the count here
+    }
+    // move it into the Policy (admin-only) on every server that doesn't have it yet
+    const need = x.on.filter(o => !subFromPolicy(o.u.Policy));
+    if (need.length) await Promise.allSettled(need.map(o => adminSetSub(o.a, o.u, { expires: x.expires, devices: x.devices })));
+  }));
+  // older clients were made with no lockout: give them the 10-wrong-passwords lock too (in the background)
+  for (const x of all) for (const o of x.on) {
+    const n = o.u.Policy && o.u.Policy.LoginAttemptsBeforeLockout;
+    if (n === -1 || n === 0) adminPolicy(o.a, o.u, { LoginAttemptsBeforeLockout: 10 }).catch(() => {});
+  }
+  return all;
+}
+// always start from the server's current policy so no change (tags, disable…) overwrites another
+async function adminPolicy(a, u, changes) {
+  const base = (await api(`/Users/${u.Id}`, { fresh: true }, a)).Policy || {};
+  const next = Object.assign({}, base, changes);
+  await api(`/Users/${u.Id}/Policy`, { method: 'POST', body: next }, a);
+  u.Policy = next;
+}
+// save end date + device limit in the Policy, plus a copy in the preferences for older app versions
+async function adminSetSub(a, u, sub, extra) {
+  const base = (await api(`/Users/${u.Id}`, { fresh: true }, a)).Policy || {};
+  const next = Object.assign({}, base, subPolicy(base, sub), extra || {});
+  await api(`/Users/${u.Id}/Policy`, { method: 'POST', body: next }, a);
+  u.Policy = next;
+  await writePrefs(a, u.Id, { expires: sub.expires || '', devices: +sub.devices || 0 }).catch(() => {});
+}
+const clientPolicy = o => ({
+  IsAdministrator: false, IsDisabled: false, IsHidden: true,
+  EnableRemoteAccess: true, EnableMediaPlayback: true,
+  EnableVideoPlaybackTranscoding: true, EnableAudioPlaybackTranscoding: true, EnablePlaybackRemuxing: true,
+  EnableContentDeletion: false, EnableAllFolders: true, EnableUserPreferenceAccess: true,
+  RemoteClientBitrateLimit: o.bitrate,
+  LoginAttemptsBeforeLockout: 10   // lock a client after 10 wrong passwords (re-enable from the admin panel)
+});
+async function adminCreate(name, pw, o, only) {
+  const targets = only || ADMIN;
+  return Promise.all(targets.map(async a => {
+    try {
+      const u = await api('/Users/New', { method: 'POST', body: { Name: name, Password: pw } }, a);
+      await adminPolicy(a, u, Object.assign(clientPolicy(o), subPolicy({}, { expires: o.expires, devices: o.sessions })));
+      await writePrefs(a, u.Id, { expires: o.expires || '', devices: o.sessions || 0 }).catch(() => {});
+      return { a, ok: true };
+    } catch (x) { return { a, ok: false, why: /400/.test(x.message) ? 'الاسم موجود أو غير صالح' : x.message }; }
+  }));
+}
+
+/* ---------------- Subscriptions ----------------
+   The end date is stored inside Jellyfin, in the client's display preferences
+   (id "sahra-sub", CustomPrefs.expires = "YYYY-MM-DD"), on every server. */
+const SUB_ID = 'sahra-sub';
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const endOf = iso => new Date(iso + 'T23:59:59');
+const daysLeft = iso => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000); };
+const isExpired = iso => !!iso && new Date() > endOf(iso);
+function addMonths(fromIso, months) {
+  const base = fromIso && !isExpired(fromIso) ? endOf(fromIso) : new Date();
+  const d = new Date(base); d.setMonth(d.getMonth() + months); return ymd(d);
+}
+function subText(iso) {
+  if (!iso) return 'بدون انتهاء';
+  const n = daysLeft(iso);
+  return n < 0 ? `انتهى في ${iso}` : n === 0 ? `ينتهي اليوم (${iso})` : `ينتهي ${iso} — باقي ${n} يوم`;
+}
+const prefsUrl = uid => `/DisplayPreferences/${SUB_ID}?userId=${uid}&client=sahra`;
+async function readPrefs(srv, uid, fresh) {
+  const d = await api(prefsUrl(uid), { fresh: !!fresh }, srv);
+  return (d && d.CustomPrefs) || {};
+}
+async function writePrefs(srv, uid, patch) {
+  let d = {};
+  try { d = await api(prefsUrl(uid), { fresh: true }, srv) || {}; } catch (e) {}
+  d.Id = d.Id || SUB_ID; d.Client = 'sahra';
+  const cp = Object.assign({}, d.CustomPrefs || {});
+  for (const [k, v] of Object.entries(patch)) cp[k] = v === undefined || v === null ? '' : String(v);
+  d.CustomPrefs = cp;
+  await api(prefsUrl(uid), { method: 'POST', body: d }, srv);
+}
+/* Moving clients to a new server without knowing their passwords: the admin creates the account there
+   with a random one-time password and leaves it in the client's own preferences on his old servers ("mig").
+   The client's app logs in with it once and sets his real password. */
+const migKey = u => String(u || '').replace(/\/+$/, '').toLowerCase();
+function tempPw() {
+  const abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789', a = new Uint8Array(20);
+  crypto.getRandomValues(a);
+  return Array.from(a, b => abc[b % abc.length]).join('');
+}
+// newer Jellyfin moved the password endpoint; try the new one, then the old one
+async function setPassword(srv, uid, cur, nw) {
+  const body = { CurrentPw: cur, NewPw: nw, ResetPassword: false };
+  try { await api(`/Users/Password?userId=${uid}`, { method: 'POST', body }, srv); }
+  catch (e) { await api(`/Users/${uid}/Password`, { method: 'POST', body }, srv); }
+}
+async function addMig(x, servers, pw) {   // remember the one-time password on every server the client already has
+  const add = {}; servers.forEach(a => { add[migKey(a.server)] = pw; });
+  await Promise.allSettled(x.on.map(async o => {
+    const cur = await readPrefs(o.a, o.u.Id, true).catch(() => ({}));
+    let m = {}; try { m = JSON.parse(cur.mig || '{}'); } catch (e) {}
+    await writePrefs(o.a, o.u.Id, { mig: JSON.stringify(Object.assign(m, add)) });
+  }));
+}
+/* The subscription lives in the user's Policy, which only an administrator can change
+   (the preferences above can be edited by the client himself). Stored as BlockedTags:
+   "panda:exp=YYYY-MM-DD" (or "none") and "panda:dev=N". No media carries these tags, so nothing is hidden.
+   The server also enforces the device limit for every app (Jellyfin's MaxActiveSessions),
+   with one spare session so a device that closed without logging out doesn't lock the client out. */
+const TAG = 'panda:';
+const SERVER_DEV_EXTRA = 1;
+function subFromPolicy(pol) {
+  let found = false, expires = '', devices = 0;
+  for (const t of (pol && pol.BlockedTags) || []) {
+    if (typeof t !== 'string' || !t.startsWith(TAG)) continue;
+    found = true;
+    const [k, v = ''] = t.slice(TAG.length).split('=');
+    if (k === 'exp') expires = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+    else if (k === 'dev') devices = +v || 0;
+  }
+  return found ? { expires, devices } : null;
+}
+function subPolicy(pol, sub) {
+  const d = +sub.devices || 0;
+  const tags = ((pol && pol.BlockedTags) || []).filter(t => !(typeof t === 'string' && t.startsWith(TAG)));
+  tags.push(TAG + 'exp=' + (sub.expires || 'none'), TAG + 'dev=' + d);
+  return { BlockedTags: tags, MaxActiveSessions: d ? d + SERVER_DEV_EXTRA : 0 };
+}
+// client side: read my own subscription (Policy first, old preferences only for accounts not moved yet)
+async function mySub(srv, fresh) {
+  const me = await api(U(srv), { fresh: !!fresh }, srv);
+  const s = subFromPolicy(me && me.Policy);
+  if (s) return s;
+  const p = await readPrefs(srv, srv.userId, fresh).catch(() => ({}));
+  return { expires: p.expires || '', devices: p.devices !== undefined && p.devices !== '' ? +p.devices || 0 : 0 };
+}
+
+/* ---------------- One account, limited devices at the same time ----------------
+   The allowed number is stored with the subscription (CustomPrefs.devices; 0/empty = no limit).
+   Every open app pings its servers each minute, so "online" = used in the last ~2.5 minutes. */
+const ONLINE_WINDOW = 150;
+async function deviceLimit(srv) {
+  try { return (await mySub(srv, true)).devices; } catch (e) { return 0; }
+}
+async function onlineElsewhere(list) {
+  const seen = new Map();
+  await Promise.all(list.map(async srv => {
+    try {
+      const ss = await api(`/Sessions?ActiveWithinSeconds=${ONLINE_WINDOW}`, { fresh: true }, srv);
+      for (const x of ss || []) {
+        if (x.UserId === srv.userId && x.DeviceId && x.DeviceId !== deviceId && !seen.has(x.DeviceId))
+          seen.set(x.DeviceId, [x.DeviceName, x.Client].filter(Boolean).join(' · '));
+      }
+    } catch (e) {}
+  }));
+  return [...seen.values()];
+}
+// true when this account is already open on as many other devices as it is allowed
+async function deviceBusy(list) {
+  const lim = await deviceLimit(list[0]);
+  if (!lim) return null;
+  const others = await onlineElsewhere(list);
+  return others.length >= lim ? { lim, others } : null;
+}
+// keep this device "online" while the app is open
+setInterval(() => {
+  if (!S.token || document.hidden) return;
+  (servers.length ? servers : [S]).forEach(srv => api('/Sessions?ActiveWithinSeconds=1', { fresh: true }, srv).catch(() => {}));
+}, 60000);
+// client side: is my subscription over?
+async function subBlocked() {
+  if (!S.token) return false;
+  const refresh = () => mySub(S, true).then(s => s.expires).then(iso => { store.set('expires', iso); return iso; });
+  // only wait for the server when the saved date says "expired" (maybe it was renewed)
+  if (isExpired(store.get('expires') || '')) {
+    try { await Promise.race([refresh(), new Promise((_, no) => setTimeout(() => no(new Error('t')), 5000))]); } catch (e) {}
+    return isExpired(store.get('expires') || '');
+  }
+  refresh().then(iso => { if (isExpired(iso) && current && current.view === 'home') VIEWS.expired(); }).catch(() => {});
+  return false;
+}
+
+function useServer(s) { S = Object.assign({}, s); store.set('session', S); stack.length = 0; go('home', null, false); }
+let deviceId = store.get('device');
+if (!deviceId) { deviceId = 'sahra-' + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('device', deviceId); }
+const stack = [];
+
+const authHeader = (srv = S) => `MediaBrowser Client="Panda", Device="${navigator.userAgent.includes('iPhone') ? 'iPhone' : (window.SahraNative ? (window.SahraNative.isTv && window.SahraNative.isTv() ? 'Android TV' : 'Android') : 'Web')}", DeviceId="${deviceId}", Version="1.0.0"` + (srv.token ? `, Token="${srv.token}"` : '');
+const sameSrv = (a, b) => a && b && a.server === b.server && a.userId === b.userId;
+const idxOf = srv => servers.findIndex(x => sameSrv(x, srv));
+const unifiedOn = () => servers.length > 1; // merged library is always on
+function activate(k) { const s2 = servers[k]; if (s2 && !sameSrv(s2, S)) { S = Object.assign({}, s2); store.set('session', S); } }
+function subBanner() {
+  const iso = store.get('expires') || '';
+  if (!iso || isExpired(iso) || daysLeft(iso) > 5) return '';
+  const n = daysLeft(iso);
+  return `<div style="background:#f5821f22;border:1px solid #f5821f66;border-radius:14px;padding:12px 14px;margin:6px 0 4px">⏳ اشتراكك ${n === 0 ? 'ينتهي اليوم' : `ينتهي بعد ${n} ${n === 1 ? 'يوم' : 'أيام'}`} — تواصل معنا للتجديد</div>`;
+}
+const tagItems = (items, k) => (items || []).map(i => Object.assign(i, { _k: k }));
+function dedupe(items) {
+  const seen = new Set();
+  return items.filter(i => {
+    const pid = i.ProviderIds || {};
+    const key = i.Type + '|' + (pid.Tmdb || pid.Imdb || pid.Tvdb || ((i.Name || '').trim().toLowerCase() + '|' + (i.ProductionYear || '')));
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+}
+
+const API_CACHE = new Map(); // short-lived cache for GET requests
+async function api(path, opt = {}, srv = S) {
+  const method = opt.method || 'GET';
+  const ck = srv.server + '|' + (srv.token || '') + '|' + path;
+  if (method === 'GET' && !opt.fresh && !opt.login) {
+    const hit = API_CACHE.get(ck);
+    if (hit && Date.now() - hit.t < 90000) return hit.v;
+  } else if (method !== 'GET') API_CACHE.clear();
+  const v = await apiRaw(path, opt, srv);
+  if (method === 'GET' && !opt.login) { API_CACHE.set(ck, { t: Date.now(), v }); if (API_CACHE.size > 400) API_CACHE.delete(API_CACHE.keys().next().value); }
+  return v;
+}
+async function apiRaw(path, opt = {}, srv = S) {
+  const h = { 'Authorization': authHeader(srv), 'X-Emby-Authorization': authHeader(srv) };
+  if (srv.token) h['X-Emby-Token'] = srv.token;
+  if (opt.body) h['Content-Type'] = 'application/json';
+  const r = await fetch(srv.server + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  if (r.status === 401 && srv.token && !opt.login) { if (sameSrv(srv, S)) logout(); throw new Error('انتهت الجلسة'); }
+  if (!r.ok) { const e = new Error('HTTP ' + r.status); e.body = await r.text().catch(() => ''); throw e; }
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+const U = (srv = S) => '/Users/' + srv.userId;
+/* speed: fetch a film's page while the remote/finger is still on its poster, and reuse it when Play is pressed */
+const ITEM_FIELDS = 'Fields=Overview,Genres,People,MediaSources,UserData,ChildCount,Status,EndDate,PremiereDate';
+const PRE = new Map();   // server|id -> {t, p: promise}
+let LAST_ITEM = null;    // {key, t, it} of the page on screen
+const itemKey = (id, srv = S) => srv.server + '|' + id;
+function prefetchItem(id, srv = S) {
+  const k = itemKey(id, srv), c = PRE.get(k);
+  if (c && Date.now() - c.t < 60000) return;
+  const p = api(`${U(srv)}/Items/${id}?${ITEM_FIELDS}`, {}, srv); p.catch(() => PRE.delete(k));
+  PRE.set(k, { t: Date.now(), p });
+  if (PRE.size > 40) PRE.delete(PRE.keys().next().value);
+}
+async function takeItem(id) {
+  const k = itemKey(id), c = PRE.get(k);
+  PRE.delete(k);
+  let it = null;
+  if (c && Date.now() - c.t < 60000) it = await c.p.catch(() => null);
+  if (!it) it = await api(`${U()}/Items/${id}?${ITEM_FIELDS}`);
+  LAST_ITEM = { key: k, t: Date.now(), it };
+  return it;
+}
+function freshItem(id) {
+  const L = LAST_ITEM;
+  return L && L.key === itemKey(id) && Date.now() - L.t < 120000 && L.it.MediaSources && L.it.MediaSources.length ? L.it : null;
+}
+function prefetchCard(card) {
+  if (!card || !card.dataset.item) return;
+  const k = +card.dataset.srv, srv = k >= 0 && servers[k] ? servers[k] : S;
+  prefetchItem(card.dataset.item, srv);
+}
+// TV: resting on a poster for a moment loads its page; the next posters in the row start loading too
+document.addEventListener('focusin', e => {
+  const card = e.target.closest && e.target.closest('.card[data-item]');
+  if (!card) return;
+  clearTimeout(prefetchCard.t);
+  prefetchCard.t = setTimeout(() => { if (document.activeElement === card) prefetchCard(card); }, 350);
+  let n = card.nextElementSibling;
+  for (let i = 0; n && i < 8; i++, n = n.nextElementSibling) { const im = n.querySelector('img[loading="lazy"]'); if (im) im.loading = 'eager'; }
+});
+// phone: the touch starts the request ~150ms before the tap ends
+document.addEventListener('pointerdown', e => { const card = e.target.closest && e.target.closest('.card[data-item]'); if (card) prefetchCard(card); }, { passive: true });
+const img = (id, type = 'Primary', tag, h = 450, srv = S) => `${srv.server}/Items/${id}/Images/${type}?fillHeight=${h}&quality=80${tag ? '&tag=' + tag : ''}`;
+// when something was last added: a series counts from its newest episode, not from the day the show was created
+const addedAt = i => { const a = String((i && i.DateLastMediaAdded) || ''), b = String((i && i.DateCreated) || ''); return a > b ? a : b; };
+const byAdded = (x, y) => addedAt(y).localeCompare(addedAt(x));
+// series sorted by "newest" follow their latest episode
+const sortKey = (k, types) => k === 'DateCreated' && types === 'Series' ? 'DateLastContentAdded,DateCreated' : k;
+const FIELDS = 'Fields=PrimaryImageAspectRatio,ProductionYear,Overview,UserData,ChildCount,DateCreated,DateLastMediaAdded,ProviderIds,SortName&ImageTypeLimit=1&EnableImageTypes=Primary,Backdrop,Thumb';
+// Phoenix emblem
+function pandaSvg(px) { return `<img src="madar-logo.png" width="${px}" height="${px}" alt="" style="display:block">`; }
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>',
+  logo: pandaSvg(26),
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+};
+const fmtTime = t => { if (!t) return ''; const m = Math.round(t / TICK / 60); return m >= 60 ? `${Math.floor(m/60)} س` + (m%60 ? ` ${m%60} د` : '') : `${m} د`; };
+
+function header(title, back) {
+  const brand = !back && title === 'Panda';
+  return `<header${brand ? ' class="brand"' : ''}>${back ? `<button class="ib" data-back aria-label="رجوع">${ICON.back}</button>` : ''}<h1>${back ? '' : `<span class="logo">${ICON.logo}</span>`}${brand ? '<span class="wm" dir="ltr"><span class="pw">PH<span class="po">O</span>ENIX</span></span>' : esc(title)}</h1>${back ? '' : `<button class="ib menubtn" data-menu aria-label="القائمة">${ICON.menu}</button>`}</header>`;
+}
+const loading = () => '<div class="spin"></div>';
+
+function card(it, wide) {
+  let id = it.Id, tag = it.ImageTags?.Primary, type = 'Primary', name = it.Name, sub = it.ProductionYear || '';
+  if (it.Type === 'Episode') {
+    name = it.SeriesName || it.Name;
+    sub = `م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''} · ${it.Name}`;
+    if (wide) {
+      if (it.ImageTags?.Primary) { id = it.Id; tag = it.ImageTags.Primary; }
+      else if (it.ParentThumbItemId) { id = it.ParentThumbItemId; tag = it.ParentThumbImageTag; type = 'Thumb'; }
+      else if (it.ParentBackdropItemId) { id = it.ParentBackdropItemId; tag = it.ParentBackdropImageTags?.[0]; type = 'Backdrop'; }
+    } else if (it.SeriesPrimaryImageTag) { id = it.SeriesId; tag = it.SeriesPrimaryImageTag; }
+  } else if (wide) {
+    if (it.ImageTags?.Thumb) { type = 'Thumb'; tag = it.ImageTags.Thumb; }
+    else if (it.BackdropImageTags?.length) { type = 'Backdrop'; tag = it.BackdropImageTags[0]; }
+  }
+  const ud = it.UserData || {};
+  const pct = ud.PlayedPercentage;
+  const hasImg = !!tag;
+  const k = it._k ?? -1;
+  const srv = servers[k] || S;
+  const stag = '';
+  return `<button class="card${wide ? ' wide' : ''}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${k}">
+    <div class="ph">${hasImg ? `<img loading="lazy" decoding="async" alt="" src="${esc(img(id, type, tag, wide ? 300 : 330, srv))}">` : `<span class="ttl">${esc(name)}</span>`}
+    ${it.Type === 'Episode' && !wide ? `<span class="epb">م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''}</span>` : ''}
+    ${pct ? `<div class="bar"><i style="width:${Math.min(100, +pct || 0)}%"></i></div>` : ''}
+    ${ud.Played && it.Type !== 'Series' ? `<span class="done">${ICON.check}</span>` : ''}
+    ${it.Type === 'Series' && ud.UnplayedItemCount ? `<span class="done" style="width:auto;padding:0 7px;border-radius:11px">${+ud.UnplayedItemCount}</span>` : ''}</div>
+    <div class="cn">${esc(name)}</div><div class="cs">${esc(sub)}</div>${stag}</button>`;
+}
+const row = (title, items, wide) => items?.length ? `<h2>${esc(title)}</h2><div class="row">${items.map(i => card(i, wide)).join('')}</div>` : '';
+
+/* ---------- views ---------- */
+function go(view, arg, push = true) {
+  if (push && current) stack.push(current);
+  current = { view, arg, k: idxOf(S) };
+  window.scrollTo(0, 0);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view));
+  embers(view === 'login');
+  if (view === 'login') liveClose(); else liveStart();
+  return VIEWS[view](arg);
+}
+let current = null;
+// pull down at the top of a page (phone) -> reload it with fresh data
+(() => {
+  const ind = document.createElement('div'); ind.id = 'ptr';
+  ind.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+  document.body.appendChild(ind);
+  const MAX = 90, GO = 64;
+  let y0 = null, x0 = 0, d = 0, busy = false;
+  const blocked = (t) => document.documentElement.classList.contains('rail') || !current || current.view === 'login'
+    || t.closest('#player, #drawer, #nav, input, select, textarea') || !$('#player').classList.contains('hide') || !$('#drawer').classList.contains('hide');
+  const show = (v, spin) => { ind.style.transform = `translate(-50%, ${Math.min(v, MAX) - 50}px) rotate(${v * 4}deg)`; ind.style.opacity = Math.min(1, v / GO); ind.classList.toggle('spin', !!spin); ind.classList.toggle('ready', v >= GO); };
+  document.addEventListener('touchstart', (e) => {
+    if (busy || e.touches.length !== 1 || window.scrollY > 0 || blocked(e.target)) { y0 = null; return; }
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; ind.style.transition = 'none';
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (y0 === null) return;
+    const dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+    if (window.scrollY > 0 || (d === 0 && dx > dy)) { y0 = null; show(0); return; }   // a sideways swipe on a row, or a normal scroll
+    d = Math.max(0, dy * 0.55);
+    if (d > 0) show(d);
+  }, { passive: true });
+  document.addEventListener('touchend', async () => {
+    if (y0 === null) return;
+    y0 = null; ind.style.transition = 'transform .2s, opacity .2s';
+    if (d < GO) { show(0); return; }
+    busy = true; show(GO, true);
+    try { API_CACHE.clear(); PRE.clear(); EPS_CACHE.clear(); await Promise.race([Promise.resolve(go(current.view, current.arg, false)), new Promise(r => setTimeout(r, 15000))]); } catch (e) {}
+    busy = false; show(0);
+  });
+})();
+// live updates: Jellyfin tells us when something changes (new film, watched on another device...),
+// and we refresh the home page by ourselves; also when coming back to the app after a while
+let LIVE = [], liveT = null, livePending = false, hiddenAt = 0;
+function liveClose() { LIVE.forEach(o => { o.dead = true; clearInterval(o.ka); try { o.ws.close(); } catch (e) {} }); LIVE = []; }
+function liveOpen(srv, tries) {
+  if (!srv || !srv.server || !srv.token) return;
+  let ws;
+  try { ws = new WebSocket(srv.server.replace(/^http/i, 'ws') + `/socket?api_key=${encodeURIComponent(srv.token)}&deviceId=${encodeURIComponent(deviceId)}`); } catch (e) { return; }
+  const o = { ws, srv, dead: false, ka: null, tries: tries || 0 }; LIVE.push(o);
+  ws.onopen = () => { o.tries = 0; };
+  ws.onmessage = (ev) => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.MessageType === 'ForceKeepAlive') {
+      clearInterval(o.ka); o.ka = setInterval(() => { try { ws.send(JSON.stringify({ MessageType: 'KeepAlive' })); } catch (e) {} }, Math.max(10, (+m.Data || 60) / 2) * 1000);
+    } else if (m.MessageType === 'LibraryChanged' || m.MessageType === 'UserDataChanged') liveChanged();
+  };
+  ws.onclose = () => {
+    clearInterval(o.ka); LIVE = LIVE.filter(x => x !== o);
+    if (o.dead) return;
+    setTimeout(() => { if (!o.dead && S.token && !LIVE.some(x => x.srv.server === srv.server)) liveOpen(srv, o.tries + 1); }, Math.min(60000, 3000 * Math.pow(2, o.tries)));
+  };
+}
+function liveStart() {
+  if (!S.token) { liveClose(); return; }
+  const list = servers.length ? servers : [S];
+  const key = list.map(x => x.server + '|' + x.token).join(',');
+  if (liveStart.key === key && LIVE.length) return;
+  liveStart.key = key; liveClose(); list.forEach(x => liveOpen(x, 0));
+}
+function liveChanged() {
+  API_CACHE.clear(); EPS_CACHE.clear();
+  clearTimeout(liveT); liveT = setTimeout(softRefresh, 3000);   // a scan sends many messages: wait for them to settle
+}
+function softRefresh() {
+  if (!current || !S.token || current.view !== 'home') return;     // other pages: the cleared cache makes the next visit fresh
+  if (document.hidden || !$('#player').classList.contains('hide') || !$('#drawer').classList.contains('hide')) { livePending = true; return; }
+  livePending = false; API_CACHE.clear();
+  if (unifiedOn()) VIEWS.homeAll(true).catch(() => {});
+  else { const y = window.scrollY; Promise.resolve(VIEWS.home()).then(() => window.scrollTo(0, y)).catch(() => {}); }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  liveStart();
+  if (livePending || (hiddenAt && Date.now() - hiddenAt > 120000)) { API_CACHE.clear(); setTimeout(softRefresh, 600); }
+});
+window.sahraResumed = (awayMs) => { liveStart(); if (livePending || awayMs > 120000) { API_CACHE.clear(); setTimeout(softRefresh, 600); } };
+// login background: slow golden embers rising on black (canvas, light enough for TVs)
+let EMB = null;
+function embers(on) {
+  if (!on) { if (EMB) { cancelAnimationFrame(EMB.raf); EMB.c.remove(); EMB = null; } return; }
+  if (EMB) return;
+  const c = document.createElement('canvas'); c.id = 'embers'; document.body.prepend(c);
+  const x = c.getContext('2d'); const tv = document.documentElement.classList.contains('rail');
+  const dpr = Math.min(window.devicePixelRatio || 1, tv ? 1 : 1.5);
+  let W = 0, H = 0;
+  const size = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const N = tv ? 70 : 55, P = [];
+  const spawn = (p, first) => {
+    p.x = Math.random() * W; p.y = first ? Math.random() * H : H + 10 + Math.random() * 40;
+    p.r = 0.8 + Math.random() * Math.random() * 3.2; p.vy = 0.18 + Math.random() * 0.55 + p.r * 0.08;
+    p.ph = Math.random() * 6.28; p.sw = 0.2 + Math.random() * 0.6; p.hue = 22 + Math.random() * 22;
+    p.a = 0.35 + Math.random() * 0.6; p.fl = 0.02 + Math.random() * 0.05;
+    return p;
+  };
+  for (let i = 0; i < N; i++) P.push(spawn({}, true));
+  let last = 0;
+  const step = (t) => {
+    EMB.raf = requestAnimationFrame(step);
+    if (document.hidden || (tv && t - last < 32)) return;
+    const dt = Math.min(3, last ? (t - last) / 16.7 : 1); last = t;
+    x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+    for (const p of P) {
+      p.y -= p.vy * dt; p.ph += p.fl * dt; p.x += Math.sin(p.ph) * p.sw * dt * 0.6;
+      if (p.y < -20) spawn(p, false);
+      const fade = Math.min(1, p.y / (H * 0.35)) * (0.75 + 0.25 * Math.sin(p.ph * 3));
+      const al = p.a * Math.max(0, fade);
+      x.fillStyle = `hsla(${p.hue},100%,55%,${al * 0.18})`; x.beginPath(); x.arc(p.x, p.y, p.r * 4.5, 0, 6.283); x.fill();
+      x.fillStyle = `hsla(${p.hue + 12},100%,${62 + p.r * 6}%,${al})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    }
+    x.globalCompositeOperation = 'source-over';
+  };
+  EMB = { c, raf: requestAnimationFrame(step) };
+}
+function back() { const p = stack.pop(); if (p) { if (p.k >= 0) activate(p.k); go(p.view, p.arg, false); } else go('home', null, false); }
+
+const VIEWS = {
+  async login() {
+    $('#nav').classList.add('hide');
+    const groups = await loadGroups();
+    const codes = Object.keys(groups);
+    app.innerHTML = `<div class="login"><form id="lf" autocomplete="on">
+      <span class="logo">${pandaSvg(60)}</span>
+      <h1 dir="ltr" class="wordmark"><span class="pw">PH<span class="po">O</span>ENIX</span><span class="ps">CINEMATIC STREAMING</span></h1><p>سجّل دخولك لمشاهدة مكتبتك</p>
+
+      <label>اسم المستخدم<input type="text" id="usr" dir="ltr" autocomplete="username" autocapitalize="off" required value="${esc(S.userName || '')}"></label>
+      <label>كلمة المرور<input type="password" id="pwd" dir="ltr" autocomplete="current-password"></label>
+      <button class="btn p" style="justify-content:center" id="go">دخول</button>
+      <div class="err" id="err"></div></form></div>`;
+    $('#lf').onsubmit = async e => {
+      e.preventDefault();
+      const err = $('#err'), btn = $('#go');
+      // no code to type: use the saved one (older installs) or the default group
+      const link = store.get('link') || (groups.panda ? 'panda' : (Object.keys(groups)[0] || 'panda'));
+      const user = $('#usr').value.trim(), pw = $('#pwd').value;
+      err.textContent = 'جارٍ الاتصال…'; btn.disabled = true;
+      try {
+        const urls = await resolveLink(link, groups);
+        if (!urls.length) throw new Error('nolink');
+        const results = await Promise.all(urls.map(async url => {
+          const srv = { server: url };
+          try {
+            const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: user, Pw: pw } }, srv);
+            srv.token = r.AccessToken; srv.userId = r.User.Id; srv.userName = r.User.Name; srv.serverName = '';
+            try { const info = await api('/System/Info', {}, srv); srv.serverName = info.ServerName; } catch (x) {}
+            return { ok: true, srv, admin: !!(r.User.Policy && r.User.Policy.IsAdministrator) };
+          } catch (x) { return { ok: false, srv, code: x.message, body: x.body || '' }; }
+        }));
+        const good = results.filter(r => r.ok).map(r => r.srv);
+        // the server itself refused: the account is open on too many devices (any Jellyfin app)
+        if (!good.length && results.some(r => /403/.test(r.code || '') && /session/i.test(r.body || '') && !/disabled/i.test(r.body || ''))) {
+          const e4 = new Error('inuse'); e4.detail = ''; throw e4;
+        }
+        if (!good.length) {
+          const bad401 = results.some(r => /401/.test(r.code || ''));
+          const bad403 = results.some(r => /403/.test(r.code || ''));
+          const e2 = new Error(bad403 ? 'blocked' : bad401 ? 'auth' : 'net');
+          if (!bad403) e2.detail = results.map((r, i) => (i + 1) + ': ' + (r.code || '؟')).join(' • ');
+          throw e2;
+        }
+        // a Jellyfin administrator goes to the dashboard, not the library
+        if (results.some(r => r.ok && r.admin)) {
+          ADMIN = results.filter(r => r.ok && r.admin).map(r => r.srv);
+          ADMIN_FAILED = results.filter(r => !(r.ok && r.admin)).map(r => ({ url: r.srv.server, why: r.ok ? 'ليس أدمن' : (/401/.test(r.code || '') ? 'كلمة مرور خاطئة' : (r.code || 'تعذّر الاتصال')) }));
+          btn.disabled = false;
+          go('admin', null, false);
+          return;
+        }
+        const busy = await deviceBusy(good);
+        if (busy) {
+          // free the sessions we just opened and explain
+          await Promise.all(good.map(g => api('/Sessions/Logout', { method: 'POST' }, g).catch(() => {})));
+          const e3 = new Error('inuse'); e3.detail = busy.others.join('، '); throw e3;
+        }
+        servers = good; saveServers();
+        store.set('link', link);
+        store.set('cred', { link, user, pw });
+        const failed = results.length - good.length;
+        if (failed) store.set('loginNote', `تعذّر الدخول إلى ${failed} من ${results.length} سيرفرات`); else store.del('loginNote');
+        useServer(good[0]);
+      } catch (x) {
+        btn.disabled = false;
+        err.textContent = x.message === 'inuse' ? `⚠️ هذا الحساب مستخدم حالياً على جهاز آخر${x.detail ? ' (' + x.detail + ')' : ''}.\nاقفل التطبيق هناك، وجرّب بعد دقيقتين.`
+          : x.message === 'blocked' ? 'حسابك موقوف أو مستخدم حالياً على جهاز آخر.\nإذا الحساب مفتوح على جهاز ثاني اقفله هناك وجرّب بعد دقيقتين، وإلا تواصل معنا.'
+          : x.message === 'auth' ? 'اسم المستخدم أو كلمة المرور غير صحيحة'
+          : x.message === 'nolink' ? 'تعذّر الوصول لقائمة السيرفرات. تأكد من اتصالك بالإنترنت.'
+          : 'تعذّر الوصول للسيرفر. تأكد من الرابط واتصالك بالإنترنت.' + (x.detail ? '\n' + x.detail : '');
+      }
+    };
+  },
+
+  async home() {
+    $('#nav').classList.remove('hide');
+    if (await subBlocked()) return VIEWS.expired();
+    if (!VIEWS._devOk) {
+      const busy = await deviceBusy(servers.length ? servers : [S]).catch(() => null);
+      if (busy) return VIEWS.inuse(busy);
+      VIEWS._devOk = true;
+    }
+    syncServers().then(ch => { if (ch && current && current.view === 'home') VIEWS.home(); }).catch(() => {});
+    if (unifiedOn()) return VIEWS.homeAll();
+    app.innerHTML = header('Panda') + '<main id="m">' + loading() + '</main>';
+    const m = $('#m');
+    try {
+      const q = `${FIELDS}&Limit=20`;
+      const [resume, nextUp, views] = await Promise.all([
+        api(`${U()}/Items/Resume?${q}&MediaTypes=Video`).catch(() => ({ Items: [] })),
+        api(`/Shows/NextUp?UserId=${S.userId}&${q}`).catch(() => ({ Items: [] })),
+        api(`${U()}/Views`)
+      ]);
+      const libs = orderByList((views.Items || []).filter(v => !v.CollectionType || ['movies','tvshows','homevideos','boxsets','mixed','musicvideos'].includes(v.CollectionType)),
+        l => l.Name, l => l.CollectionType || '', (l, n) => { l.Name = n; });
+      const latest = await Promise.all(libs.slice(0, 6).map(l => api(`${U()}/Items/Latest?ParentId=${l.Id}&${q}&GroupItems=true`).then(items => ({ l, items })).catch(() => ({ l, items: [] }))));
+      setNavSections(libs.map(l => ({ attr: `data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}"`, name: l.Name, ct: l.CollectionType || '' })));
+      setNavBg(sectionBg({ parts: latest.map(x => ({ latest: x.items || [] })) }));
+      let html = row('متابعة المشاهدة', resume.Items);   // series poster, not the episode still
+      html += libs.length && SHOW_SECTION_TILES ? `<h2>المكتبات</h2><div class="libs">${libs.map(l => `<button class="lib" data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}">${esc(l.Name)}<small>${esc({movies:'أفلام',tvshows:'مسلسلات',boxsets:'مجموعات',homevideos:'فيديوهات'}[l.CollectionType] || 'مكتبة')}</small></button>`).join('')}</div>` : '';
+      html += latest.map(({ l, items }) => items && items.length ? `<h2>الأحدث في <b class="secname" dir="auto">${esc(l.Name)}</b></h2><div class="row">${items.map(i => card(i)).join('')}</div>` : '').join('');
+      m.innerHTML = subBanner() + (html || '<p class="empty">لا يوجد محتوى بعد</p>');
+    } catch (x) { m.innerHTML = `<p class="empty">تعذّر التحميل: ${esc(x.message)}</p>`; }
+  },
+
+  inuse(busy) {
+    $('#nav').classList.add('hide');
+    app.innerHTML = `<div class="login"><div style="width:min(420px,100%);display:grid;gap:14px;background:var(--panel);padding:28px 22px;border-radius:22px;border:1px solid var(--line);text-align:center">
+      <span class="logo" style="width:64px;height:64px;border-radius:18px;margin:0 auto">${pandaSvg(50)}</span>
+      <h1 style="margin:0;font-size:24px">الحساب مستخدم حالياً</h1>
+      <p class="cs" style="white-space:normal;margin:0">هذا الحساب مفتوح الآن على جهاز آخر${busy.others.length ? ': <b dir="auto">' + esc(busy.others.join('، ')) + '</b>' : ''}.<br>اقفل التطبيق هناك، وبعد دقيقتين اضغط «تحقّق مرة ثانية».</p>
+      <button class="btn p" id="recheck2" style="justify-content:center">تحقّق مرة ثانية</button>
+      <button class="btn" id="exout2" style="justify-content:center">تسجيل الخروج</button></div></div>`;
+    $('#recheck2').onclick = () => go('home', null, false);
+    $('#exout2').onclick = () => logout();
+  },
+
+  expired() {
+    $('#nav').classList.add('hide');
+    const iso = store.get('expires') || '';
+    app.innerHTML = `<div class="login"><div style="width:min(420px,100%);display:grid;gap:14px;background:var(--panel);padding:28px 22px;border-radius:22px;border:1px solid var(--line);text-align:center">
+      <span class="logo" style="width:64px;height:64px;border-radius:18px;margin:0 auto">${pandaSvg(60)}</span>
+      <h1 style="margin:0;font-size:26px">انتهى اشتراكك</h1>
+      <p class="cs" style="white-space:normal;margin:0">انتهى الاشتراك في ${esc(iso)}. تواصل معنا لتجديده، وبعد التجديد اضغط «تحقّق مرة ثانية».</p>
+      <button class="btn p" id="recheck" style="justify-content:center">تحقّق مرة ثانية</button>
+      <button class="btn" id="exout" style="justify-content:center">تسجيل الخروج</button></div></div>`;
+    $('#recheck').onclick = () => go('home', null, false);
+    $('#exout').onclick = () => logout();
+  },
+
+  async homeAll(soft) {
+    // soft = live update: keep what is on screen and only swap in the new rows when they differ
+    const cached = soft && $('#m') ? $('#m').innerHTML : store.get('homeHtml9');
+    if (!(soft && $('#m'))) app.innerHTML = header('Panda') + '<main id="m">' + (cached || loading()) + '</main>';
+    const m = $('#m');
+    const y0 = window.scrollY;
+    const q = `${FIELDS}&Limit=20`;
+    const okTypes = ['movies', 'tvshows', 'homevideos', 'mixed', 'musicvideos', 'boxsets'];
+    const per = await Promise.all(servers.map(async (srv, k) => {
+      const safe = pr => pr.catch(() => null);
+      const [resume, nextUp, views] = await Promise.all([
+        safe(api(`${U(srv)}/Items/Resume?${q}&MediaTypes=Video`, {}, srv)),
+        safe(api(`/Shows/NextUp?UserId=${srv.userId}&${q}`, {}, srv)),
+        safe(api(`${U(srv)}/Views`, {}, srv))
+      ]);
+      const libs = ((views && views.Items) || []).filter(v => !v.CollectionType || okTypes.includes(v.CollectionType));
+      const withLatest = await Promise.all(libs.map(async l => ({
+        k, id: l.Id, name: l.Name, ct: l.CollectionType || '',
+        latest: l.CollectionType === 'boxsets' ? [] : tagItems(await safe(api(`${U(srv)}/Items/Latest?ParentId=${l.Id}&${q}&GroupItems=true`, {}, srv)) || [], k)
+      })));
+      return { resume: tagItems(resume && resume.Items, k), nextUp: tagItems(nextUp && nextUp.Items, k), libs: withLatest };
+    }));
+    const byDate = f => (x, y) => String((y.UserData || {})[f] || y[f] || '').localeCompare(String((x.UserData || {})[f] || x[f] || ''));
+    const resume = dedupe(per.flatMap(x => x.resume).sort(byDate('LastPlayedDate')));
+    const nextUp = dedupe(per.flatMap(x => x.nextUp));
+    const sections = orderByList(mergeSlots(mergeSections(per.flatMap(x => x.libs))), sec => sec.name, sec => sec.ct, (sec, n) => { sec.name = n; });
+    SECTIONS = sections;
+    setNavSections(sections.map((sec, i) => ({ attr: `data-merged="sec-${i}" data-name="${esc(sec.name)}"`, name: sec.name, ct: sec.ct })));
+    setNavBg(sectionBg({ parts: sections.flatMap(sec => sec.parts) }));
+    const typeName = ct => ({ movies: 'أفلام', tvshows: 'مسلسلات', boxsets: 'مجموعات', homevideos: 'فيديوهات' }[ct] || 'قسم');
+    let html = row('متابعة المشاهدة', resume);
+    if (SHOW_SECTION_TILES) html += `<h2>الأقسام</h2><div class="libs">
+      ${sections.map((sec, i) => { const bg = sectionBg(sec); return `<button class="lib${bg ? ' hasbg' : ''}" data-merged="sec-${i}" data-name="${esc(sec.name)}"${bg ? ` style="--bg:url('${esc(bg)}')"` : ''}>${esc(sec.name)}<small>${esc(typeName(sec.ct))}</small></button>`; }).join('')}</div>`;
+    html += sections.map((sec, i) => {
+      const items = dedupe(sec.parts.flatMap(pt => pt.latest).sort(byAdded)).slice(0, 20);
+      return items.length ? `<h2 class="sechead"><span>الأحدث في <b class="secname" dir="auto">${esc(sec.name)}</b></span><button class="seeall" tabindex="-1" data-merged="sec-${i}" data-name="${esc(sec.name)}">عرض الكل</button></h2><div class="row">${items.map(it => card(it)).join('')}</div>` : '';
+    }).join('');
+    const fresh = subBanner() + html;
+    store.set('homeHtml9', fresh);
+    if (!document.body.contains(m)) return;
+    // don't yank the screen while someone is already moving around with the remote
+    const busy = !soft && cached && m.contains(document.activeElement) && document.activeElement !== document.body;
+    if (!busy && fresh !== cached) {
+      // keep the focused card (TV remote) and each row's position when the rows are swapped
+      const a = document.activeElement, rows = [...m.querySelectorAll('.row')];
+      const fi = a && a.dataset && a.dataset.item && m.contains(a) ? { id: a.dataset.item, r: rows.indexOf(a.closest('.row')) } : null;
+      const sx = rows.map(r => r.scrollLeft);
+      m.innerHTML = fresh; window.scrollTo(0, y0);
+      const nr = [...m.querySelectorAll('.row')];
+      nr.forEach((r, i) => { if (sx[i]) r.scrollLeft = sx[i]; });
+      if (fi) { const el = (nr[fi.r] && nr[fi.r].querySelector(`[data-item="${CSS.escape(fi.id)}"]`)) || m.querySelector(`[data-item="${CSS.escape(fi.id)}"]`); if (el) el.focus({ preventScroll: true }); }
+    }
+  },
+
+  async merged(a) {
+    const sorts = { DateCreated: 'الأحدث إضافة', SortName: 'الاسم', PremiereDate: 'سنة الإصدار', CommunityRating: 'التقييم' };
+    // parts: one entry per server library that belongs to this view
+    let parts;
+    if (a.type.startsWith('all-')) parts = servers.map((x, k) => ({ k, id: null, ct: a.type === 'all-Movie' ? 'movies' : 'tvshows' }));
+    else parts = ((SECTIONS || [])[+a.type.slice(4)] || { parts: [] }).parts;
+    if (!parts.length) { app.innerHTML = header(a.name, true) + '<main><p class="empty">ارجع للرئيسية وافتح القسم من جديد</p></main>'; return; }
+    const st = Object.assign({ sort: 'DateCreated', starts: parts.map(() => 0), totals: parts.map(() => Infinity), items: [] }, a.state || {});
+    a.state = st;
+    app.innerHTML = header(a.name, true) + `<main><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    const cmp = {
+      SortName: (x, y) => (x.SortName || x.Name || '').localeCompare(y.SortName || y.Name || ''),
+      DateCreated: byAdded,
+      PremiereDate: (x, y) => (y.ProductionYear || 0) - (x.ProductionYear || 0),
+      CommunityRating: (x, y) => (y.CommunityRating || 0) - (x.CommunityRating || 0)
+    };
+    const load = async () => {
+      $('#lm').innerHTML = loading();
+      const order = st.sort === 'SortName' ? 'Ascending' : 'Descending';
+      await Promise.all(parts.map(async (pt, j) => {
+        if (st.starts[j] >= st.totals[j]) return;
+        const srv = servers[pt.k]; if (!srv) { st.totals[j] = 0; return; }
+        const types = { movies: 'Movie', tvshows: 'Series', boxsets: 'BoxSet' }[pt.ct];
+        const scope = (pt.id ? `ParentId=${pt.id}&` : '') + (types ? `IncludeItemTypes=${types}&Recursive=true&` : '');
+        const r = await api(`${U(srv)}/Items?${scope}SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${FIELDS}&StartIndex=${st.starts[j]}&Limit=100`, {}, srv).catch(() => null);
+        if (!r) { st.totals[j] = 0; return; }
+        st.items = st.items.concat(tagItems(r.Items, pt.k));
+        st.starts[j] += (r.Items || []).length; st.totals[j] = r.TotalRecordCount || 0;
+      }));
+      const list = dedupe(st.items.slice().sort(cmp[st.sort]));
+      $('#g').innerHTML = list.map(i => card(i)).join('') || '<p class="empty">فارغة</p>';
+      $('#cnt').textContent = list.length + ' عنصر' + (st.starts.some((v, k) => v < st.totals[k]) ? '+' : '');
+      $('#lm').innerHTML = st.starts.some((v, k) => v < st.totals[k]) ? '<button class="btn more" id="more">تحميل المزيد</button>' : '';
+      const mb = $('#more'); if (mb) mb.onclick = load;
+    };
+    $('#sort').onchange = e => { st.sort = e.target.value; st.starts = parts.map(() => 0); st.totals = parts.map(() => Infinity); st.items = []; load(); };
+    st.starts = parts.map(() => 0); st.totals = parts.map(() => Infinity); st.items = [];
+    load();
+  },
+
+  async library(a) {
+    const sorts = { DateCreated: 'الأحدث إضافة', SortName: 'الاسم', PremiereDate: 'سنة الإصدار', CommunityRating: 'التقييم' };
+    const st = Object.assign({ sort: 'DateCreated', start: 0, items: [] }, a.state || {});
+    a.state = st;
+    app.innerHTML = header(a.name, true) + `<main><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    const types = { movies: 'Movie', tvshows: 'Series', boxsets: 'BoxSet' }[a.ct];
+    const load = async () => {
+      $('#lm').innerHTML = loading();
+      const order = st.sort === 'SortName' ? 'Ascending' : 'Descending';
+      const r = await api(`${U()}/Items?ParentId=${a.id}&SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${types ? 'IncludeItemTypes=' + types + '&Recursive=true' : ''}&${FIELDS}&StartIndex=${st.start}&Limit=60`);
+      st.items = st.items.concat(r.Items || []); st.start = st.items.length; st.total = r.TotalRecordCount;
+      $('#g').innerHTML = st.items.map(i => card(i)).join('') || '<p class="empty">فارغة</p>';
+      $('#cnt').textContent = st.total + ' عنصر';
+      $('#lm').innerHTML = st.start < st.total ? '<button class="btn more" id="more">تحميل المزيد</button>' : '';
+      const mb = $('#more'); if (mb) mb.onclick = load;
+    };
+    $('#sort').onchange = e => { st.sort = e.target.value; st.start = 0; st.items = []; load(); };
+    if (st.items.length) { st.start = 0; st.items = []; }
+    load().catch(x => $('#lm').innerHTML = `<p class="empty">${esc(x.message)}</p>`);
+  },
+
+  async item(id) {
+    app.innerHTML = header('', true).replace('<header>', '<header class="over">') + '<main id="m"><div style="height:64px"></div>' + loading() + '</main>';
+    const m = $('#m');
+    try {
+      const it = await takeItem(id);
+      if (['CollectionFolder','Folder','BoxSet','UserView'].includes(it.Type)) return go('library', { id: it.Id, name: it.Name, ct: it.Type === 'BoxSet' ? '' : it.CollectionType }, false);
+      const bd = it.BackdropImageTags?.length ? img(it.Id, 'Backdrop', it.BackdropImageTags[0], 900) : it.ParentBackdropItemId ? img(it.ParentBackdropItemId, 'Backdrop', it.ParentBackdropImageTags?.[0], 900) : '';
+      const ud = it.UserData || {};
+      const pos = ud.PlaybackPositionTicks || 0;
+      const isSeries = it.Type === 'Series';
+      let nu = null, firstEp = null;
+      if (isSeries) {
+        nu = ((await api(`/Shows/NextUp?UserId=${S.userId}&SeriesId=${it.Id}&Limit=1&${FIELDS}`).catch(() => null)) || {}).Items?.[0] || null;
+        if (!nu) firstEp = ((await api(`/Shows/${it.Id}/Episodes?UserId=${S.userId}&Limit=1&${FIELDS}`).catch(() => null)) || {}).Items?.[0] || null;
+      }
+      const endY = it.EndDate ? new Date(it.EndDate).getFullYear() : 0;
+      const yrs = isSeries ? (it.ProductionYear ? (it.Status === 'Continuing' ? 'منذ ' + it.ProductionYear : endY && endY !== it.ProductionYear ? it.ProductionYear + ' - ' + endY : String(it.ProductionYear)) : '') : it.ProductionYear;
+      const meta = [yrs, isSeries && it.ChildCount ? (it.ChildCount === 1 ? 'موسم واحد' : it.ChildCount === 2 ? 'موسمان' : it.ChildCount + ' مواسم') : '', it.OfficialRating, !isSeries && it.RunTimeTicks && fmtTime(it.RunTimeTicks), it.CommunityRating && '★ ' + it.CommunityRating.toFixed(1), (it.Genres || []).slice(0, 3).join('، ')].filter(Boolean);
+      const statusTag = isSeries && it.Status ? `<span class="stag ${it.Status === 'Continuing' ? 'live' : ''}">${it.Status === 'Continuing' ? 'مستمر' : 'منتهي'}</span>` : '';
+      const playable = it.MediaType === 'Video' || ['Movie','Episode','Video','MusicVideo'].includes(it.Type);
+      let html = `<div class="hero" style="${bd ? `background-image:url('${esc(bd)}')` : ''}"><div class="dt">
+        <div class="ph">${it.ImageTags?.Primary ? `<img alt="" src="${esc(img(it.Id, 'Primary', it.ImageTags.Primary))}">` : ''}</div>
+        <div>${it.SeriesName ? `<div class="cs">${esc(it.SeriesName)} · م${esc(it.ParentIndexNumber)} ح${esc(it.IndexNumber)}</div>` : ''}<h1>${esc(it.Name)}</h1><div class="meta">${statusTag}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></div>`;
+      html += '<div class="acts">';
+      if (playable && !isSeries) {
+        if (pos > 0) html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="${pos}">${ICON.play}استكمال من ${esc(fmtTime(pos))}</button><button class="btn" data-play="${esc(it.Id)}" data-pos="0">من البداية</button>`;
+        else html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="0">${ICON.play}تشغيل</button>`;
+      }
+      html += `<button class="btn" id="watched" data-on="${ud.Played ? 1 : 0}">${ICON.check}${ud.Played ? 'تمّت المشاهدة' : 'تعليم كمُشاهَد'}</button></div>`;
+      if (nu) html += `<p class="cs nextline">التالي: <b>${esc(nu.Name || '')}</b>${nu.RunTimeTicks ? ' · ' + esc(fmtTime(nu.RunTimeTicks)) : ''}</p>`;
+      if (it.Overview) html += `<p class="ov">${esc(it.Overview)}</p>`;
+      let castHtml = '';
+      const people = (it.People || []).filter(p => ['Actor', 'Director', 'GuestStar'].includes(p.Type));
+      const crew = people.filter(p => p.Type === 'Director').concat(people.filter(p => p.Type !== 'Director')).slice(0, 30);
+      if (crew.length) castHtml += `<h2>فريق العمل</h2><div class="row cast">${crew.map(pp => {
+        const initials = String(pp.Name || '?').split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase();
+        const role = pp.Type === 'Director' ? 'إخراج' : (pp.Role || '');
+        return `<button class="person" data-person="${esc(pp.Id)}" data-name="${esc(pp.Name)}">
+          <div class="face">${pp.PrimaryImageTag ? `<img loading="lazy" alt="" src="${esc(img(pp.Id, 'Primary', pp.PrimaryImageTag, 300))}">` : `<span>${esc(initials)}</span>`}</div>
+          <div class="cn" dir="auto">${esc(pp.Name)}</div><div class="cs" dir="auto">${esc(role)}</div></button>`;
+      }).join('')}</div>`;
+      if (isSeries) html += '<div class="seasons" id="ss" role="tablist"></div><div id="eps" class="eps"></div>';
+      html += castHtml;
+      m.innerHTML = html;
+
+      $('#watched').onclick = async e => {
+        const b = e.currentTarget, on = b.dataset.on === '1';
+        await api(`${U()}/PlayedItems/${it.Id}`, { method: on ? 'DELETE' : 'POST' }).catch(() => {});
+        b.dataset.on = on ? '0' : '1';
+        b.innerHTML = ICON.check + (on ? 'تعليم كمُشاهَد' : 'تمّت المشاهدة');
+      };
+      if (isSeries) {
+        const seasons = (await api(`/Shows/${it.Id}/Seasons?UserId=${S.userId}&Fields=UserData,ChildCount`)).Items || [];
+        const ss = $('#ss');
+        const showSeason = async (sid, focusNext) => {
+          ss.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.sid === sid));
+          $('#eps').innerHTML = loading();
+          const eps = (await api(`/Shows/${it.Id}/Episodes?UserId=${S.userId}&SeasonId=${sid}&${FIELDS}`)).Items || [];
+          $('#eps').innerHTML = eps.map(e => {
+            const tag = e.ImageTags?.Primary, u2 = e.UserData || {}, p = u2.PlayedPercentage;
+            const isNext = nu && e.Id === nu.Id;
+            const thumb = tag ? img(e.Id, 'Primary', tag, 360) : (it.BackdropImageTags?.length ? img(it.Id, 'Backdrop', it.BackdropImageTags[0], 360) : '');
+            return `<button class="ep2${isNext ? ' next' : ''}${u2.Played ? ' seen' : ''}" data-play="${esc(e.Id)}" data-pos="${u2.PlaybackPositionTicks || 0}">
+              <div class="ph">${thumb ? `<img loading="lazy" decoding="async" alt="" src="${esc(thumb)}">` : ''}
+                <span class="num">ح${esc(e.IndexNumber ?? '')}</span>
+                <span class="pl">${ICON.play}</span>
+                ${p ? `<div class="bar"><i style="width:${Math.min(100, +p || 0)}%"></i></div>` : ''}${u2.Played ? `<span class="done">${ICON.check}</span>` : ''}</div>
+              <div class="eb">${isNext ? '<span class="tagnext">التالي</span>' : ''}<b dir="auto">${esc(e.Name)}</b>
+                <span class="cs">${e.RunTimeTicks ? esc(fmtTime(e.RunTimeTicks)) : ''}</span></div></button>`;
+          }).join('') || '<p class="empty">لا توجد حلقات</p>';
+          if (focusNext) { const n = $('#eps .ep2.next'); if (n) setTimeout(() => n.scrollIntoView({ block: 'nearest', inline: 'nearest' }), 50); }
+        };
+        ss.innerHTML = seasons.map(se => {
+          const left = se.UserData?.UnplayedItemCount || 0;
+          return `<button class="chip" role="tab" data-sid="${esc(se.Id)}">${esc(se.Name)}${left && !se.UserData?.Played ? `<span class="cnt">${+left}</span>` : (se.UserData?.Played ? ' ✓' : '')}</button>`;
+        }).join('');
+        ss.onclick = e => { const c = e.target.closest('.chip'); if (c) showSeason(c.dataset.sid); };
+        // remote: just landing on a season shows its episodes (no need to press OK)
+        ss.addEventListener('focusin', e => {
+          const c = e.target.closest('.chip'); if (!c || !KB || c.classList.contains('on')) return;
+          clearTimeout(ss._t);
+          ss._t = setTimeout(() => { if (document.activeElement === c) showSeason(c.dataset.sid); }, 350);
+        });
+        const first = (nu && seasons.find(se => se.Id === nu.SeasonId)) || seasons.find(se => !se.UserData?.Played) || seasons[0];
+        if (first) { showSeason(first.Id, true); const ch = ss.querySelector(`[data-sid="${CSS.escape(first.Id)}"]`); if (ch) ch.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+      }
+    } catch (x) { m.innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
+  },
+
+  async person(a) {
+    app.innerHTML = header(a.name, true) + '<main id="m">' + loading() + '</main>';
+    try {
+      const r = await api(`${U()}/Items?PersonIds=${a.id}&Recursive=true&IncludeItemTypes=Movie,Series&SortBy=ProductionYear,SortName&SortOrder=Descending&${FIELDS}&Limit=200`);
+      const k = idxOf(S);
+      const items = (r.Items || []).map(i => Object.assign(i, { _k: k }));
+      $('#m').innerHTML = `<p class="cs">${items.length} عمل</p>` + (items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">لا توجد أعمال في المكتبة</p>');
+    } catch (x) { $('#m').innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
+  },
+
+  search() {
+    $('#nav').classList.remove('hide');
+    app.innerHTML = header('بحث') + `<main><input type="search" id="q" placeholder="ابحث عن فيلم أو مسلسل…" style="width:100%" enterkeyhint="search"><div id="res" style="margin-top:16px"></div></main>`;
+    let t;
+    $('#q').oninput = e => {
+      clearTimeout(t);
+      const v = e.target.value.trim();
+      if (v.length < 2) { $('#res').innerHTML = ''; return; }
+      t = setTimeout(async () => {
+        $('#res').innerHTML = loading();
+        const list = unifiedOn() ? servers : [S];
+        const all = await Promise.all(list.map((srv, k) => api(`${U(srv)}/Items?searchTerm=${encodeURIComponent(v)}&IncludeItemTypes=Movie,Series,Episode&Recursive=true&${FIELDS}&Limit=48`, {}, srv)
+          .then(r => unifiedOn() ? tagItems(r.Items, k) : (r.Items || [])).catch(() => [])));
+        const items = dedupe(all.flat());
+        $('#res').innerHTML = items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">لا نتائج</p>';
+      }, 350);
+    };
+    $('#q').focus();
+  },
+
+  async admin() {
+    $('#nav').classList.add('hide');
+    if (!ADMIN.length) return go('login', null, false);
+    const sel = (id, opts, v) => `<select id="${id}" style="width:100%">${opts.map(([val, l]) => `<option value="${val}"${String(val) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    app.innerHTML = `<header><h1><span class="logo">${ICON.logo}</span>لوحة التحكم</h1><button class="btn" id="aout">خروج</button></header>
+      <main class="admin">
+      <div class="ahead">
+      <p class="cs" style="white-space:normal">متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${esc(ADMIN.map(adminName).join('، '))}${ADMIN_FAILED.length ? ` — <span style="color:#ff8a98">تعذّر: ${esc(ADMIN_FAILED.map(r => r.url.replace(/^https?:\/\//, '') + ' (' + r.why + ')').join('، '))}</span>` : ''}</p>
+      ${window.SahraNative && window.SahraNative.setBeta ? `<label class="toggle" style="display:flex;gap:10px;align-items:center;margin:6px 0 4px"><input type="checkbox" id="beta"> <span>هذا الجهاز يستلم <b>النسخ التجريبية</b> قبل العملاء</span></label>` : ''}
+      </div>
+      <form id="nf" class="login" style="min-height:0;display:block;margin:10px 0"><div style="display:grid;gap:12px;background:var(--panel);padding:18px;border-radius:18px;border:1px solid var(--line)">
+        <b style="font-size:18px">إضافة عميل جديد</b>
+        <label>اسم المستخدم<input type="text" id="nn" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
+        <label>كلمة المرور<input type="text" id="np" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
+        <label>مدة الاشتراك${sel('nd', [[1, 'شهر'], [3, '3 شهور'], [6, '6 شهور'], [12, 'سنة'], [0, 'بدون انتهاء']], store.get('aDur') ?? 1)}</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <label>أجهزة في نفس الوقت${sel('ns', [[1, 'جهاز واحد'], [2, 'جهازين'], [3, '3 أجهزة'], [5, '5 أجهزة'], [0, 'بدون حد']], store.get('aSess') ?? 1)}</label>
+          <label>حد السرعة${sel('nb', [[0, 'بدون حد'], [40000000, '40 Mbps'], [20000000, '20 Mbps'], [10000000, '10 Mbps'], [6000000, '6 Mbps']], store.get('aBr') ?? 0)}</label>
+        </div>
+        <button class="btn p" style="justify-content:center" id="nbtn">إنشاء على كل السيرفرات</button>
+        <div id="nres" class="cs" style="white-space:pre-line"></div>
+      </div></form>
+      <div class="sechead"><h2>العملاء <span class="cs" id="ucount"></span></h2><button class="seeall" id="rel">تحديث</button></div>
+      <button class="btn p" id="fillall" style="display:none;width:100%;margin-bottom:10px"></button>
+      <input type="search" id="uq" placeholder="بحث عن عميل…" style="width:100%;margin-bottom:10px">
+      <div id="ulist">${loading()}</div>
+      <div id="modal"></div>
+      </main>`;
+    const opts = () => ({ sessions: +$('#ns').value, bitrate: +$('#nb').value, expires: +$('#nd').value ? addMonths('', +$('#nd').value) : '' });
+    $('#aout').onclick = () => { ADMIN = []; go('login', null, false); };
+    if ($('#beta')) {
+      try {
+        if (!store.get('betaSet')) { window.SahraNative.setBeta(true); store.set('betaSet', 1); }
+        $('#beta').checked = !!window.SahraNative.isBeta();
+      } catch (e) {}
+      $('#beta').onchange = () => { try { window.SahraNative.setBeta($('#beta').checked); } catch (e) {} };
+    }
+    $('#nf').onsubmit = async e => {
+      e.preventDefault();
+      const name = $('#nn').value.trim(), pw = $('#np').value;
+      if (!name || !pw) return;
+      store.set('aSess', +$('#ns').value); store.set('aBr', +$('#nb').value); store.set('aDur', +$('#nd').value);
+      const o = opts();
+      $('#nbtn').disabled = true; $('#nres').textContent = 'جارٍ الإنشاء…';
+      const res = await adminCreate(name, pw, o);
+      $('#nbtn').disabled = false;
+      const ok = res.filter(r => r.ok).length;
+      $('#nres').innerHTML = res.map(r => `${r.ok ? '✅' : '❌'} ${esc(adminName(r.a))}${r.ok ? '' : ' — ' + esc(r.why)}`).join('<br>') +
+        (ok ? `<br><br><b>أرسل للعميل:</b><br><span dir="ltr" style="display:inline-block;text-align:left">المستخدم: ${esc(name)}<br>كلمة المرور: ${esc(pw)}<br>${esc(subText(o.expires))}</span>` : '');
+      if (ok === res.length) { $('#nn').value = ''; $('#np').value = ''; }
+      list();
+    };
+    let users = [];
+    const render = () => {
+      const qv = ($('#uq').value || '').toLowerCase();
+      const shown = users.filter(x => x.name.toLowerCase().includes(qv));
+      $('#ucount').textContent = '(' + users.length + ')';
+      const short = users.filter(x => x.on.length && (x.on.length < ADMIN.length || x.on.some(o => !o.u.LastLoginDate && x.on.some(q => q.a !== o.a && q.u.LastLoginDate)))).length;
+      $('#fillall').style.display = short ? '' : 'none';
+      $('#fillall').textContent = 'إضافة سيرفر لكل العملاء';
+      $('#ulist').innerHTML = shown.length ? shown.map((x, i) => {
+        const idx = users.indexOf(x);
+        const disabled = x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled);
+        const partly = !disabled && x.on.some(o => o.u.Policy && o.u.Policy.IsDisabled);
+        const missing = ADMIN.length - x.on.length;
+        const sess = x.devices || 0;
+        return `<div class="lib" style="margin-bottom:10px"><span dir="ltr">${esc(x.name)}</span>
+          <small>${disabled ? '⛔ موقوف' : partly ? '⚠️ موقوف في بعض السيرفرات' : '✅ فعّال'} · على ${x.on.length}/${ADMIN.length} سيرفرات · ${sess === 1 ? 'جهاز واحد في نفس الوقت' : sess ? sess + ' أجهزة في نفس الوقت' : 'أجهزة بدون حد'}</small>
+          <small style="color:${isExpired(x.expires) ? '#ff8a98' : x.expires && daysLeft(x.expires) <= 5 ? '#ffb86b' : 'var(--dim)'}">📅 ${esc(subText(x.expires))}</small>
+          <div class="acts" style="margin:10px 0 0;gap:8px">
+            <button class="btn p" data-a="renew" data-i="${idx}">تمديد</button>
+            <button class="btn" data-a="toggle" data-i="${idx}">${disabled ? 'تفعيل' : 'إيقاف'}</button>
+            <button class="btn" data-a="pw" data-i="${idx}">كلمة المرور</button>
+            <button class="btn" data-a="dev" data-i="${idx}">الأجهزة</button>
+            ${missing ? `<button class="btn p" data-a="fill" data-i="${idx}">إضافة للسيرفرات الناقصة (${missing})</button>` : ''}
+            <button class="btn" data-a="del" data-i="${idx}" style="color:#ff8a98">حذف</button>
+          </div></div>`;
+      }).join('') : '<p class="empty">لا يوجد عملاء</p>';
+    };
+    const list = async () => {
+      $('#ulist').innerHTML = loading();
+      users = await adminUsers();
+      // auto-stop accounts whose subscription is over
+      const due = users.filter(x => isExpired(x.expires) && x.on.some(o => !(o.u.Policy && o.u.Policy.IsDisabled)));
+      if (due.length) {
+        await Promise.allSettled(due.flatMap(x => x.on.map(o => adminPolicy(o.a, o.u, { IsDisabled: true }).then(() => { o.u.Policy.IsDisabled = true; }))));
+        $('#nres').textContent = `⛔ تم إيقاف ${due.length} عميل انتهى اشتراكهم: ${due.map(x => x.name).join('، ')}`;
+      }
+      render();
+    };
+    $('#uq').oninput = render;
+    $('#rel').onclick = list;
+    $('#fillall').onclick = () => {
+      // pick a server; every client who doesn't have an account on it gets one, and a client whose account
+      // there was never used (his app couldn't sign in) gets a one-time password his app picks up by itself
+      const needs = (x, a) => x.on.length && (!x.on.some(o => o.a === a) || x.on.some(o => o.a === a && !o.u.LastLoginDate && x.on.some(q => q.a !== a && q.u.LastLoginDate)));
+      const opts = ADMIN.map((a, i) => ({ i, n: users.filter(x => needs(x, a)).length })).filter(o => o.n);
+      if (!opts.length) return;
+      opts.sort((a, b) => b.n - a.n);
+      modal('إضافة سيرفر لكل العملاء', `<select id="fsrv" style="width:100%">${opts.map(o => `<option value="${o.i}">${esc(adminName(ADMIN[o.i]))} (${o.n} عميل)</option>`).join('')}</select><p class="cs" id="fprog" dir="ltr"></p>`, 'إضافة', async () => {
+        const a = ADMIN[+$('#fsrv').value];
+        const todo = (await adminUsers()).filter(x => needs(x, a));
+        const fails = [];
+        let done = 0;
+        for (const x of todo) {
+          const pw = tempPw();   // the client's app replaces it with his own password the next time it opens
+          const here = x.on.find(o => o.a === a);
+          if (here) {
+            // account exists but was never used: reset it to a one-time password and leave that for his app
+            try {
+              await setPassword(a, here.u.Id, '', pw);
+              await addMig({ on: x.on.filter(o => o.a !== a) }, [a], pw);
+            } catch (e) { fails.push(x.name + ': ' + e.message); }
+          } else {
+            const p0 = x.on[0].u.Policy || {};
+            const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, [a]);
+            if (r[0] && r[0].ok) await addMig(x, [a], pw);
+            else fails.push(x.name + ': ' + (r[0] && r[0].why));
+          }
+          $('#fprog').textContent = `${++done} / ${todo.length}`;
+        }
+        if (fails.length) { list(); throw new Error('ما ضبط لـ ' + fails.length + ': ' + fails.slice(0, 4).join('، ') + (fails.length > 4 ? ' …' : '')); }
+      });
+    };
+    const modal = (title, body, okText, onOk) => {
+      $('#modal').innerHTML = `<div style="position:fixed;inset:0;background:#000a;z-index:40;display:grid;place-items:center;padding:16px">
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(420px,100%);display:grid;gap:12px">
+          <b style="font-size:18px">${title}</b>${body}<div class="err" id="merr"></div>
+          <div class="acts" style="margin:0"><button class="btn p" id="mok">${okText}</button><button class="btn" id="mno">إلغاء</button></div></div></div>`;
+      $('#mno').onclick = () => $('#modal').innerHTML = '';
+      $('#mok').onclick = async () => { $('#mok').disabled = true; try { await onOk(); $('#modal').innerHTML = ''; list(); } catch (x) { $('#merr').textContent = x.message; $('#mok').disabled = false; } };
+    };
+    $('#ulist').onclick = e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const x = users[+b.dataset.i]; if (!x) return;
+      const nm = `<span dir="ltr">${esc(x.name)}</span>`;
+      if (b.dataset.a === 'renew') {
+        const opt = (m, l) => `<option value="${m}">${l}</option>`;
+        modal('تمديد اشتراك ' + nm, `<p class="cs" style="white-space:normal">الحالي: ${esc(subText(x.expires))}<br>التمديد يبدأ من تاريخ الانتهاء الحالي، أو من اليوم إذا كان منتهي.</p>
+          <select id="mdur" style="width:100%">${opt(1, 'شهر')}${opt(3, '3 شهور')}${opt(6, '6 شهور')}${opt(12, 'سنة')}${opt(0, 'بدون انتهاء')}${opt(-1, 'تاريخ محدد…')}</select>
+          <input type="date" id="mdate" dir="ltr" style="display:none">`, 'حفظ', async () => {
+          const v = +$('#mdur').value;
+          const iso = v === -1 ? $('#mdate').value : v === 0 ? '' : addMonths(x.expires, v);
+          if (v === -1 && !iso) throw new Error('اختر التاريخ');
+          const r = await Promise.allSettled(x.on.map(o =>
+            adminSetSub(o.a, o.u, { expires: iso, devices: x.devices || 0 }, isExpired(iso) ? {} : { IsDisabled: false })));
+          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+        });
+        $('#mdur').onchange = () => { $('#mdate').style.display = $('#mdur').value === '-1' ? 'block' : 'none'; };
+      } else if (b.dataset.a === 'toggle') {
+        const disabled = x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled);
+        modal((disabled ? 'تفعيل ' : 'إيقاف ') + nm, `<p class="cs" style="white-space:normal">${disabled ? 'يرجع العميل يقدر يشاهد.' : 'العميل ما يقدر يشاهد لين تفعّله مرة ثانية.'}</p>`, disabled ? 'تفعيل' : 'إيقاف',
+          async () => { const r = await Promise.allSettled(x.on.map(o => adminPolicy(o.a, o.u, disabled ? { IsDisabled: false, LoginAttemptsBeforeLockout: 10 } : { IsDisabled: true }))); if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات'); });
+      } else if (b.dataset.a === 'dev') {
+        const cur = x.devices || 0;
+        const o2 = (v, l) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`;
+        modal('عدد الأجهزة لـ ' + nm, `<p class="cs" style="white-space:normal">كم جهاز يقدر يكون مفتوح عليه الحساب في نفس الوقت. إذا وصل للحد، الجهاز الجديد تطلع له رسالة «الحساب مستخدم حالياً». السيرفر نفسه يمنع أكثر من الحد بجهاز واحد حتى من تطبيقات Jellyfin الثانية.</p>
+          <select id="mdev" style="width:100%">${o2(1, 'جهاز واحد')}${o2(2, 'جهازين')}${o2(3, '3 أجهزة')}${o2(5, '5 أجهزة')}${o2(0, 'بدون حد')}</select>`, 'حفظ', async () => {
+          const v = +$('#mdev').value;
+          const r = await Promise.allSettled(x.on.map(o => adminSetSub(o.a, o.u, { expires: x.expires, devices: v })));
+          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+        });
+      } else if (b.dataset.a === 'pw') {
+        modal('كلمة مرور جديدة لـ ' + nm, '<input type="text" id="mpw" dir="ltr" autocapitalize="off" placeholder="كلمة المرور الجديدة">', 'حفظ', async () => {
+          const pw = $('#mpw').value; if (!pw) throw new Error('اكتب كلمة المرور');
+          const r = await Promise.allSettled(x.on.map(o => setPassword(o.a, o.u.Id, '', pw)));
+          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+        });
+      } else if (b.dataset.a === 'fill') {
+        const miss = ADMIN.filter(a => !x.on.some(o => o.a === a));
+        const p0 = x.on[0] && x.on[0].u.Policy || {};
+        modal('إضافة ' + nm + ' للسيرفرات الناقصة', `<p class="cs" style="white-space:normal">${esc(miss.map(adminName).join('، '))}<br>اكتب كلمة مرور العميل الحالية عشان تكون نفسها في كل السيرفرات، أو خلها فاضية وتطبيق العميل يحطها بنفسه أول ما يفتح:</p><input type="text" id="mpw" dir="ltr" autocapitalize="off" placeholder="اختياري">`, 'إضافة', async () => {
+          const typed = $('#mpw').value, pw = typed || tempPw();   // empty: the client's app sets his own password later
+          const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, miss);
+          if (!typed) await addMig(x, r.filter(z => z.ok).map(z => z.a), pw);
+          if (r.some(z => !z.ok)) throw new Error(r.filter(z => !z.ok).map(z => adminName(z.a) + ': ' + z.why).join('، '));
+        });
+      } else if (b.dataset.a === 'del') {
+        modal('حذف ' + nm + '؟', '<p class="cs" style="white-space:normal;color:#ff8a98">ينحذف الحساب من كل السيرفرات، وما ينرجع.</p>', 'حذف نهائي', async () => {
+          const r = await Promise.allSettled(x.on.map(o => api(`/Users/${o.u.Id}`, { method: 'DELETE' }, o.a)));
+          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+        });
+      }
+    };
+    list();
+  },
+
+  settings() {
+    $('#nav').classList.remove('hide');
+    app.innerHTML = header('حسابي') + `<main>
+      <div class="lib" style="margin-top:10px">${esc(S.userName || '')}<small>✓ متصل</small><small>الاشتراك: ${esc(subText(store.get('expires') || ''))}</small>${window.SahraNative && window.SahraNative.version ? `<small dir="ltr" style="text-align:end">Panda ${esc(window.SahraNative.version())}</small>` : ''}</div>
+      <h2>الجودة</h2><select id="q" style="width:100%">${[['0','تلقائي (الأصلي إن أمكن)'],['60000000','4K 60Mbps'],['20000000','عالية 20Mbps'],['8000000','متوسطة 8Mbps'],['3000000','منخفضة 3Mbps']].map(([v, l]) => `<option value="${v}"${String(store.get('bitrate') || 0) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <div class="acts"><button class="btn" id="out">تسجيل الخروج</button></div></main>`;
+    $('#q').onchange = e => store.set('bitrate', +e.target.value);
+    $('#out').onclick = async () => {
+      await Promise.all(servers.map(s2 => api('/Sessions/Logout', { method: 'POST' }, s2).catch(() => {})));
+      logout();
+    };
+  }
+};
+
+function logout() { servers = []; saveServers(); store.del('cred'); store.del('expires'); store.del('homeHtml9'); setNavSections([]); API_CACHE.clear(); S = { userName: S.userName }; store.set('session', S); stack.length = 0; go('login', null, false); }
+
+/* ---------- player ---------- */
+const video = $('#video');
+let P = null, progT = null, idleT = null;
+const canHls = !!video.canPlayType('application/vnd.apple.mpegurl');
+
+// every episode of a series (all seasons), cached a few minutes; never holds up playback for long
+const EPS_CACHE = new Map();
+async function seriesEpisodes(seriesId) {
+  const c = EPS_CACHE.get(seriesId);
+  if (c && Date.now() - c.t < 300000) return c.v;
+  const load = api(`/Shows/${seriesId}/Episodes?UserId=${S.userId}&Fields=UserData,Overview,PremiereDate`).then(r => (r.Items || []).map(e => {
+    const ud = e.UserData || {};
+    const d = e.PremiereDate ? new Date(e.PremiereDate) : null;
+    return {
+      id: e.Id,
+      label: `م${e.ParentIndexNumber ?? ''} ح${e.IndexNumber ?? ''}${e.Name ? ' · ' + e.Name : ''}`,
+      seen: !!ud.Played,
+      pos: ud.PlaybackPositionTicks || 0,
+      s: e.ParentIndexNumber ?? 0,
+      n: e.IndexNumber != null ? String(e.IndexNumber) : '',
+      name: e.Name || '',
+      date: d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '',
+      ov: (e.Overview || '').replace(/\s+/g, ' ').slice(0, 170),
+      img: e.ImageTags && e.ImageTags.Primary ? img(e.Id, 'Primary', e.ImageTags.Primary, 220) : '',
+      pct: Math.round(ud.PlayedPercentage || 0)
+    };
+  })).then(v => { EPS_CACHE.set(seriesId, { t: Date.now(), v }); return v; }).catch(() => []);
+  return Promise.race([load, new Promise(r => setTimeout(() => r([]), 2500))]);
+}
+async function play(id, startTicks) {
+  const it = freshItem(id) || await api(`${U()}/Items/${id}?Fields=MediaSources`);   // the detail page already has it: no extra round trip
+  const ms = it.MediaSources?.[0] || {};
+  const psid = Math.random().toString(36).slice(2);
+  const br = store.get('bitrate') || 0;
+  P = { id, ms: ms.Id || id, psid, start: (startTicks || 0) / TICK, method: canHls ? 'Transcode' : 'DirectPlay', fallback: false };
+  const base = `ApiKey=${S.token}&api_key=${S.token}&DeviceId=${deviceId}&MediaSourceId=${P.ms}&PlaySessionId=${psid}`;
+  P.hls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=h264,hevc&AudioCodec=aac,mp3,ac3,eac3&TranscodingMaxAudioChannels=6&SegmentContainer=mp4&MinSegments=1&BreakOnNonKeyFrames=true${br ? '&VideoBitrate=' + br + '&MaxStreamingBitrate=' + br : '&MaxStreamingBitrate=120000000'}&AudioBitrate=384000`;
+  P.direct = `${S.server}/Videos/${id}/stream?static=true&${base}&pv=${ms.Size || 0}`;   // pv: file size, so a replaced (converted) file is tried directly again
+  P.mp4 = `${S.server}/Videos/${id}/stream.mp4?${base}&VideoCodec=h264&AudioCodec=aac&AudioChannels=2${br ? '&VideoBitrate=' + br : ''}`;
+  const title = it.SeriesName ? `${it.SeriesName} · م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''} · ${it.Name}` : it.Name;
+  if (window.SahraNative) {
+    P.method = 'DirectPlay';
+    const nativeHls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=h264&AudioCodec=aac,mp3&TranscodingMaxAudioChannels=2&SegmentContainer=ts&MinSegments=1&BreakOnNonKeyFrames=true&MaxStreamingBitrate=${br || 80000000}&VideoBitrate=${br ? br - 384000 : 40000000}&AudioBitrate=384000&EnableAdaptiveBitrateStreaming=false&MaxWidth=3840&MaxHeight=2160`;
+    const art = it.BackdropImageTags?.length ? img(it.Id, 'Backdrop', it.BackdropImageTags[0], 720)
+      : it.ParentBackdropItemId && it.ParentBackdropImageTags?.length ? img(it.ParentBackdropItemId, 'Backdrop', it.ParentBackdropImageTags[0], 720)
+      : it.ImageTags?.Thumb ? img(it.Id, 'Thumb', it.ImageTags.Thumb, 720)
+      : it.ImageTags?.Primary ? img(it.Id, 'Primary', it.ImageTags.Primary, 720) : '';
+    const subs = (ms.MediaStreams || []).filter(st => st.Type === 'Subtitle' && st.IsTextSubtitleStream !== false).map(st => ({
+      url: `${S.server}/Videos/${id}/${P.ms}/Subtitles/${st.Index}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`,
+      lang: st.Language || '', label: st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index), ext: !!st.IsExternal }));
+    // an episode: hand the player the series' episode list for its "Episodes" button
+    const eps = it.Type === 'Episode' && it.SeriesId ? await seriesEpisodes(it.SeriesId) : [];
+    P.eps = eps;
+    window.SahraNative.play(P.direct, nativeHls, title, Math.floor((startTicks || 0) / 10000), S.token, authHeader(), JSON.stringify(subs), art,
+      JSON.stringify({ server: S.server, item: id, ms: P.ms, psid, cur: id, eps: eps.map(e => ({ id: e.id, label: e.label, seen: e.seen, s: e.s, n: e.n, name: e.name, date: e.date, ov: e.ov, img: e.img, pct: e.pct })) }));
+    api('/Sessions/Playing', { method: 'POST', body: { ItemId: id, MediaSourceId: P.ms, PlaySessionId: psid, PlayMethod: 'DirectPlay', CanSeek: true, PositionTicks: startTicks || 0 } }).catch(() => {});
+    return;
+  }
+  $('#ptitle').textContent = title;
+  $('#player').classList.remove('hide');
+  document.body.style.overflow = 'hidden';
+  video.src = canHls ? P.hls : P.direct;
+  video.play().catch(() => {});
+  report('', { PositionTicks: startTicks || 0 });
+  clearInterval(progT);
+  progT = setInterval(() => report('/Progress'), 10000);
+  poke();
+}
+video.addEventListener('loadedmetadata', () => { if (P && P.start > 5 && video.currentTime < 1) video.currentTime = P.start; });
+video.addEventListener('error', () => {
+  if (!P || P.fallback) return;
+  P.fallback = true; P.method = 'Transcode';
+  video.src = canHls ? P.direct : P.mp4;
+  video.play().catch(() => {});
+});
+video.addEventListener('pause', () => report('/Progress'));
+video.addEventListener('ended', () => closePlayer());
+function report(kind, extra = {}) {
+  if (!P) return;
+  api('/Sessions/Playing' + kind, { method: 'POST', body: Object.assign({ ItemId: P.id, MediaSourceId: P.ms, PlaySessionId: P.psid, PlayMethod: P.method, CanSeek: true, IsPaused: video.paused, PositionTicks: Math.floor((video.currentTime || 0) * TICK) }, extra) }).catch(() => {});
+}
+function closePlayer() {
+  if (!P) return;
+  report('/Stopped');
+  clearInterval(progT);
+  api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
+  P = null;
+  video.pause(); video.removeAttribute('src'); video.load();
+  $('#player').classList.add('hide');
+  document.body.style.overflow = '';
+  if (current && current.view !== 'login') setTimeout(() => go(current.view, current.arg, false), 400);
+}
+function poke() { $('#player').classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => !video.paused && $('#player').classList.add('idle'), 3000); }
+$('#player').addEventListener('pointermove', poke);
+$('#player').addEventListener('touchstart', poke, { passive: true });
+$('#pclose').onclick = closePlayer;
+window.addEventListener('pagehide', () => P && report('/Stopped'));
+/* Android app bridge: called by the native player when it closes */
+window.sahraNativeClosed = (posMs, ended, next) => {
+  if (!P) return;
+  const nextEp = next && (P.eps || []).find(e => e.id === next);
+  const ticks = Math.floor((+posMs || 0) * 10000);
+  api('/Sessions/Playing/Stopped', { method: 'POST', body: { ItemId: P.id, MediaSourceId: P.ms, PlaySessionId: P.psid, PositionTicks: ticks } }).catch(() => {});
+  if (ended) api(`${U()}/PlayedItems/${P.id}`, { method: 'POST' }).catch(() => {});
+  api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
+  if (P.eps && P.eps.length) EPS_CACHE.clear();   // watched state changed
+  P = null;
+  if (next) { play(next, nextEp ? nextEp.pos : 0).catch(x => alertBox(x.message)); return; }   // picked from the player's Episodes list
+  if (current && current.view !== 'login') setTimeout(() => go(current.view, current.arg, false), 600);
+};
+/* Android back button */
+window.sahraBack = () => {
+  if (closeDrawer()) return true;
+  if (!$('#player').classList.contains('hide')) { closePlayer(); return true; }
+  if (stack.length) { back(); return true; }
+  if (current && current.view !== 'home' && current.view !== 'login' && S.token) { go('home', null, false); return true; }
+  return false;
+};
+document.addEventListener('keydown', e => {
+  if (!P) return;
+  if (e.key === 'Escape') closePlayer();
+  if (e.key === ' ') { e.preventDefault(); video.paused ? video.play() : video.pause(); }
+  if (e.key === 'ArrowRight') video.currentTime -= 10;
+  if (e.key === 'ArrowLeft') video.currentTime += 10;
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-menu]')) { openDrawer(); return; }
+  if (e.target.closest('[data-close]')) { closeDrawer(); return; }
+  const t = e.target.closest('[data-play],[data-item],[data-lib],[data-merged],[data-person],[data-back],[data-go]');
+  if (!t) return;
+  if (t.closest('#drawer')) closeDrawer();
+  if (t.classList.contains('nlib')) setTimeout(focusContentSoon, 0);
+  if (t.dataset.play) play(t.dataset.play, +t.dataset.pos || 0).catch(x => alertBox(x.message));
+  else if (t.dataset.item) { if (+t.dataset.srv >= 0) activate(+t.dataset.srv); go('item', t.dataset.item); }
+  else if (t.dataset.lib) { if (t.dataset.srv !== undefined && +t.dataset.srv >= 0) activate(+t.dataset.srv); go('library', { id: t.dataset.lib, name: t.dataset.name, ct: t.dataset.ct }); }
+  else if (t.dataset.merged) go('merged', { type: t.dataset.merged, name: t.dataset.name });
+  else if (t.dataset.person) go('person', { id: t.dataset.person, name: t.dataset.name });
+  else if (t.hasAttribute('data-back')) back();
+  else if (t.dataset.go) { stack.length = 0; go(t.dataset.go, null, false); }
+});
+function alertBox(msg) { const d = document.createElement('div'); d.className = 'err'; d.style.cssText = 'position:fixed;top:20px;inset-inline:16px;z-index:30;background:#2a1a1e;padding:14px;border-radius:12px'; d.textContent = 'تعذّر التشغيل: ' + msg; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+
+/* side rail on TVs and wide screens */
+{
+  const isTv = !!(window.SahraNative && window.SahraNative.isTv && window.SahraNative.isTv());
+  const wide = matchMedia('(min-width: 1000px) and (orientation: landscape)');
+  document.documentElement.classList.toggle('tv', isTv);
+  const apply = () => document.documentElement.classList.toggle('rail', isTv || wide.matches);
+  apply(); wide.addEventListener ? wide.addEventListener('change', apply) : wide.addListener(apply);
+}
+/* TV remote: arrow keys move focus to the nearest item in that direction */
+const FOCUSABLE = 'button:not([disabled]),input,select,a[href],[tabindex]:not([tabindex="-1"])';
+function visible(el) { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; }
+const LAST_IN = new WeakMap(); // remembers the last focused item in each row
+let LAST_CONTENT = null;      // where to return when leaving the side rail
+const rowOf = el => el.closest('.row,.seasons,.libs,.grid,.eps,.acts,nav,header,.tools,form,.login') || document.body;
+function lineOf(el) { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }
+function focusEl(el, vertical) {
+  const row = rowOf(el);
+  LAST_IN.set(row, el);
+  el.focus({ preventScroll: true });
+  if (nearTop(el)) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); window.scrollTo({ top: 0 }); return; }
+  if (vertical && !el.closest('nav')) el.scrollIntoView({ block: 'center', inline: 'nearest' });
+  else el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+// anything that fits on the first screen keeps the page at the very top, so the artwork/title above it is never cut off
+function nearTop(el) { const r = el.getBoundingClientRect(); return r.bottom + window.scrollY < window.innerHeight * 0.85; }
+function moveFocus(dir) {
+  const cur = document.activeElement && document.activeElement !== document.body && document.body.contains(document.activeElement) ? document.activeElement : null;
+  const all = [...document.querySelectorAll(FOCUSABLE)].filter(el => el !== cur && visible(el) && !el.closest('.hide') && el.tabIndex !== -1);
+  if (!all.length) return false;
+  if (!cur) { const first = all.find(el => el.closest('main')) || all[0]; focusEl(first, true); return true; }
+  const c = lineOf(cur);
+  const inNav = !!cur.closest('nav');
+  const navSideKey = 'ArrowLeft'; // side rail sits on the left
+  const vertical = dir === 'ArrowUp' || dir === 'ArrowDown';
+
+  if (inNav && !vertical) {
+    // leave the side rail back to where the user was in the page
+    if (dir === navSideKey) return true;
+    const back = LAST_CONTENT;
+    if (back && document.body.contains(back) && visible(back)) { focusEl(back, false); return true; }
+    const first = all.find(el => el.closest('main')); if (first) { focusEl(first, true); return true; }
+    return false;
+  }
+  const pool = inNav ? all.filter(el => el.closest('nav')) : all.filter(el => !el.closest('nav'));
+
+  if (vertical) {
+    const down = dir === 'ArrowDown';
+    const cand = pool.map(el => ({ el, r: lineOf(el) })).filter(o => down ? o.r.top >= c.bottom - 6 : o.r.bottom <= c.top + 6);
+    if (!cand.length) return true; // stay put at the top/bottom
+    // the very next line only — never skip a row
+    const edge = down ? Math.min(...cand.map(o => o.r.top)) : Math.max(...cand.map(o => o.r.bottom));
+    const line = cand.filter(o => down ? o.r.top <= edge + 24 : o.r.bottom >= edge - 24);
+    // if that line is a row we've been in before, go back to the same item
+    const row = rowOf(line[0].el);
+    const remembered = LAST_IN.get(row);
+    let pick = remembered && line.some(o => o.el === remembered) && visible(remembered) ? remembered : null;
+    if (!pick) { const nx = line.find(o => o.el.classList.contains('next')); if (nx) pick = nx.el; }
+    if (!pick) pick = line.reduce((a, o) => Math.abs(o.r.cx - c.cx) < Math.abs(a.r.cx - c.cx) ? o : a).el;
+    if (!inNav) LAST_CONTENT = pick;
+    focusEl(pick, true);
+    return true;
+  }
+
+  // left / right: stay on the same line
+  const right = dir === 'ArrowRight';
+  const same = pool.map(el => ({ el, r: lineOf(el) })).filter(o => o.r.cy > c.top - 4 && o.r.cy < c.bottom + 4 && (right ? o.r.left >= c.right - 6 : o.r.right <= c.left + 6));
+  if (same.length) {
+    const pick = same.reduce((a, o) => Math.abs(o.r.cx - c.cx) < Math.abs(a.r.cx - c.cx) ? o : a).el;
+    LAST_CONTENT = pick;
+    focusEl(pick, false);
+    return true;
+  }
+  // end of the line: only the side rail is reachable from here
+  if (dir === navSideKey && document.documentElement.classList.contains('rail')) {
+    LAST_CONTENT = cur;
+    const nb = document.querySelector('nav button.on') || document.querySelector('nav button');
+    if (nb) { nb.focus({ preventScroll: true }); return true; }
+  }
+  return true;
+}
+let KB = false; // true while the user is driving the app with a remote/keyboard
+addEventListener('pointerdown', () => { KB = false; }, true);
+function focusFirst() {
+  if (!KB) return;
+  const a = document.activeElement;
+  const nextEp = document.querySelector('#eps .ep2.next');
+  if (nextEp && visible(nextEp) && (!a || a === document.body || a.id === 'watched')) { nextEp.focus({ preventScroll: true }); nextEp.scrollIntoView({ block: 'center', inline: 'nearest' }); return; }
+  if (a && a !== document.body && document.body.contains(a) && visible(a)) return;
+  const el = [...document.querySelectorAll('main ' + FOCUSABLE.split(',').join(',main '))].find(visible);
+  if (el) { el.focus({ preventScroll: true }); if (nearTop(el)) window.scrollTo({ top: 0 }); else el.scrollIntoView({ block: 'nearest' }); }
+}
+new MutationObserver(() => { clearTimeout(focusFirst.t); focusFirst.t = setTimeout(focusFirst, 120); }).observe(app, { childList: true, subtree: true });
+document.addEventListener('keydown', e => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)) KB = true;
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const t = document.activeElement;
+  if (t && (t.tagName === 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) || (t && t.tagName === 'SELECT')) return;
+  if (P && !$('#player').classList.contains('hide')) return;
+  if (moveFocus(e.key)) e.preventDefault();
+});
+
+go(S.token ? 'home' : 'login', null, false);
+}
+</script>
+</body>
+</html>

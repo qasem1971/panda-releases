@@ -1,0 +1,15 @@
+{
+  "remote": "https://gist.githubusercontent.com/qasem1971/2286e6fc184dda491426b1592ba3cd87/raw/gistfile1.txt",
+  "groups": {
+    "sahra": [
+      "https://plex.emerald.usbx.me/jellyfin",
+      "https://wax.seedhost.eu/posanu/jellyfin",
+      "https://armea.indigo.usbx.me/jellyfin"
+    ],
+    "panda": [
+      "https://plex.emerald.usbx.me/jellyfin",
+      "https://wax.seedhost.eu/posanu/jellyfin",
+      "https://armea.indigo.usbx.me/jellyfin"
+    ]
+  }
+}
