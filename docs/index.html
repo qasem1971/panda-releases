@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219030954">
+<meta name="build" content="20261219031811">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1740,28 +1740,44 @@ async function play(id, startTicks) {
   const subs = (ms.MediaStreams || []).filter(st => st.Type === 'Subtitle' && st.IsTextSubtitleStream !== false);
   const sl = store.get('slang');
   const pick = sl === 'off' ? null : (sl && subs.find(st => (st.Language || '').slice(0, 2).toLowerCase() === sl.slice(0, 2))) || subs.find(st => /^ar/i.test(st.Language || '')) || subs.find(st => st.IsDefault) || null;
-  subs.forEach(st => {
-    const t = document.createElement('track');
-    t.kind = 'subtitles'; t.label = st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index); t.srclang = (st.Language || 'und').slice(0, 2);
-    t.src = `${S.server}/Videos/${id}/${P.ms}/Subtitles/${st.Index}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`;
-    if (st === pick) t.default = true;
-    video.appendChild(t);
-  });
+  P.subs = subs; P.sub = pick ? pick.Index : -1;
+  let src0 = canHls ? P.hls : P.direct;
+  // HLS (iPhone): the server puts the subtitles in the stream itself, on the same clock as the picture,
+  // so they can't drift; a separate .vtt file does not line up with HLS timestamps
+  if (canHls && pick) src0 += `&SubtitleStreamIndex=${pick.Index}&SubtitleMethod=Hls`;
+  P.src0 = src0;
+  if (!canHls) addSubTracks();
   P.eps = it.Type === 'Episode' && it.SeriesId ? await seriesEpisodes(it.SeriesId) : [];
   P.cur = id;
   $('#peps').style.display = P.eps.length ? '' : 'none';
-  video.src = canHls ? P.hls : P.direct;
+  video.src = P.src0;
   video.play().catch(() => {});
   report('', { PositionTicks: startTicks || 0 });
   clearInterval(progT);
   progT = setInterval(() => report('/Progress'), 10000);
   poke();
 }
+function addSubTracks() {   // separate .vtt files: for direct play (no HLS), where the clocks match
+  if (!P) return;
+  [...video.querySelectorAll('track')].forEach(t => t.remove());
+  (P.subs || []).forEach(st => {
+    const t = document.createElement('track');
+    t.kind = 'subtitles'; t.label = st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index); t.srclang = (st.Language || 'und').slice(0, 2);
+    t.src = `${S.server}/Videos/${P.id}/${P.ms}/Subtitles/${st.Index}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`;
+    if (st.Index === P.sub) t.default = true;
+    video.appendChild(t);
+  });
+}
+video.textTracks.addEventListener('addtrack', (e) => {
+  if (!P || P.sub < 0) return;
+  const t = e.track; if (t && (t.kind === 'subtitles' || t.kind === 'captions')) setTimeout(() => { [...video.textTracks].forEach(x => { if (x.kind === 'subtitles' || x.kind === 'captions') x.mode = x === t ? 'showing' : 'disabled'; }); }, 50);
+});
 video.addEventListener('loadedmetadata', () => { if (P && P.start > 5 && video.currentTime < 1) video.currentTime = P.start; });
 video.addEventListener('error', () => {
   if (!P || P.fallback) return;
   P.fallback = true; P.method = 'Transcode';
   video.src = canHls ? P.direct : P.mp4;
+  if (canHls) addSubTracks();
   video.play().catch(() => {});
 });
 video.addEventListener('pause', () => report('/Progress'));
@@ -1794,15 +1810,19 @@ $('#popts').onclick = () => {
   const a = P.auds || [], tr = [...video.textTracks];
   const nm = st => st.DisplayTitle || st.Title || st.Language || ('صوت ' + st.Index);
   $('#poptb').innerHTML = (a.length ? `<h4>الصوت</h4>` + a.map(st => `<button class="opt${st.Index === P.aud ? ' on' : ''}" data-a="${st.Index}">${esc(nm(st))}</button>`).join('') : '')
-    + `<h4>الترجمة</h4><button class="opt${tr.every(t => t.mode !== 'showing') ? ' on' : ''}" data-t="-1">بدون ترجمة</button>`
-    + tr.map((t, i) => `<button class="opt${t.mode === 'showing' ? ' on' : ''}" data-t="${i}">${esc(t.label || t.language || ('ترجمة ' + (i + 1)))}</button>`).join('');
+    + `<h4>الترجمة</h4><button class="opt${P.sub < 0 ? ' on' : ''}" data-t="-1">بدون ترجمة</button>`
+    + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index))}</button>`).join('');
   $('#popt').classList.remove('hide');
 };
 $('#poptb').onclick = (ev) => {
   const b = ev.target.closest('.opt'); if (!b || !P) return;
   if (b.dataset.t !== undefined) {
-    const k = +b.dataset.t; [...video.textTracks].forEach((t, i) => { t.mode = i === k ? 'showing' : 'disabled'; });
-    store.set('slang', k < 0 ? 'off' : (video.textTracks[k].language || ''));
+    const k = +b.dataset.t, st = (P.subs || []).find(x => x.Index === k);
+    store.set('slang', k < 0 ? 'off' : ((st && st.Language) || '').toLowerCase());
+    if (k !== P.sub) {
+      if (canHls) switchEp(P.id, Math.floor((video.currentTime || 0) * TICK));   // the stream carries the subtitles: reopen it
+      else { const i = (P.subs || []).indexOf(st); [...video.textTracks].forEach((t, j) => { t.mode = j === i ? 'showing' : 'disabled'; }); P.sub = k; }
+    }
   } else {
     const idx = +b.dataset.a; const st = (P.auds || []).find(x => x.Index === idx);
     if (st && idx !== P.aud) {
