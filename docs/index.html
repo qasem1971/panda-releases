@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219225853">
+<meta name="build" content="20261219231824">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2077,6 +2077,40 @@ function logout() { servers = []; saveServers(); store.del('cred'); store.del('e
 const video = $('#video');
 let P = null, progT = null, idleT = null;
 const canHls = !!video.canPlayType('application/vnd.apple.mpegurl');
+/* iPhone/iPad/Mac Safari: play HLS through hls.js (Managed Media Source, iOS 17.1+) instead of Safari's own HLS player,
+   so the clock the subtitles follow is worked out the same way on every device. Older iPhones keep Safari's player. */
+const useHlsJs = canHls && !window.SahraNative && !!(window.ManagedMediaSource || window.MediaSource) && /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+let HLSJS = null;
+const loadHlsJs = () => HLSJS || (HLSJS = new Promise((res, rej) => {
+  const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
+  sc.onload = () => res(window.Hls); sc.onerror = () => { HLSJS = null; rej(new Error('hls.js')); }; document.head.appendChild(sc);
+}));
+if (useHlsJs) setTimeout(() => loadHlsJs().catch(() => {}), 1500);   // ready before the first film
+function dropHls() { if (P && P.hlsObj) { try { P.hlsObj.destroy(); } catch (e) {} P.hlsObj = null; } }
+async function setSrc(url) {
+  dropHls();
+  if (useHlsJs && /\.m3u8/.test(url)) {
+    try {
+      const Hls = await loadHlsJs();
+      if (Hls && Hls.isSupported()) {
+        video.disableRemotePlayback = true;   // needed for Managed Media Source on iPhone
+        const h = new Hls({ startPosition: P.start > 5 ? P.start : -1, maxBufferLength: 40, backBufferLength: 30 });
+        let tries = 0;
+        h.on(Hls.Events.ERROR, (ev, d) => {
+          if (!d.fatal || !P || P.hlsObj !== h) return;
+          if (d.type === Hls.ErrorTypes.NETWORK_ERROR && tries++ < 3) h.startLoad();
+          else if (d.type === Hls.ErrorTypes.MEDIA_ERROR && tries++ < 3) h.recoverMediaError();
+          else { dropHls(); P.engine = 'native'; video.src = url; video.play().catch(() => {}); }   // give up: Safari's own player
+        });
+        h.loadSource(url); h.attachMedia(video);
+        P.hlsObj = h; P.engine = 'hls.js';
+        return;
+      }
+    } catch (e) {}
+  }
+  P.engine = 'native';
+  video.src = url;
+}
 
 // every episode of a series (all seasons), cached a few minutes; never holds up playback for long
 const EPS_CACHE = new Map();
@@ -2163,7 +2197,7 @@ async function play(id, startTicks) {
   P.eps = it.Type === 'Episode' && it.SeriesId ? await seriesEpisodes(it.SeriesId) : [];
   P.cur = id;
   $('#peps').style.display = P.eps.length ? '' : 'none';
-  video.src = P.src0;
+  await setSrc(P.src0);
   video.play().catch(() => {});
   report('', { PositionTicks: startTicks || 0 });
   clearInterval(progT);
@@ -2243,6 +2277,7 @@ video.addEventListener('loadedmetadata', () => {
 });
 video.addEventListener('error', () => {
   if (!P || P.fallback) return;
+  if (P.hlsObj) return;   // hls.js handles its own errors
   P.fallback = true; P.method = 'Transcode';
   video.src = canHls ? P.direct : P.mp4;
   video.play().catch(() => {});
@@ -2266,7 +2301,7 @@ function switchEp(epId, posTicks) {
   if (!P) return;
   clearInterval(P.nt); report('/Stopped'); clearInterval(progT);
   api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
-  EPS_CACHE.clear(); P = null;
+  dropHls(); EPS_CACHE.clear(); P = null;
   play(epId, posTicks || 0).catch(x => alertBox(x.message));
 }
 $('#pzoom').onclick = () => { const z = !video.classList.contains('zoom'); video.classList.toggle('zoom', z); store.set('pzoom', z ? 1 : 0); fitSub(); poke(); };
@@ -2289,7 +2324,7 @@ $('#popts').onclick = () => {
     const t = video.currentTime - (P.base || 0) - (P.soff || 0);
     const c = (P.cues || []).filter(x => x.s <= t).pop();
     let sd = ''; try { const d = video.getStartDate && video.getStartDate(); sd = d && !isNaN(d) ? d.toISOString().slice(11, 19) : ''; } catch (e) {}
-    el.textContent = `t=${video.currentTime.toFixed(1)} base=${(P.base || 0).toFixed(1)} seek=${rng.join(',')} dur=${(video.duration || 0).toFixed(0)} sd=${sd} cues=${(P.cues || []).length} sub=${P.sub} last=${c ? c.s.toFixed(1) : '-'} ${location.hostname.slice(0, 8)} ${(document.querySelector('meta[name=build]') || {}).content || ''}`;
+    el.textContent = `t=${video.currentTime.toFixed(1)} base=${(P.base || 0).toFixed(1)} seek=${rng.join(',')} dur=${(video.duration || 0).toFixed(0)} sd=${sd} cues=${(P.cues || []).length} sub=${P.sub} ${P.engine || ''} last=${c ? c.s.toFixed(1) : '-'} ${location.hostname.slice(0, 8)} ${(document.querySelector('meta[name=build]') || {}).content || ''}`;
   }, 500);
 };
 $('#poptb').onclick = (ev) => {
@@ -2339,7 +2374,7 @@ function closePlayer() {
   clearInterval(P.nt); $('#pep').classList.add('hide'); $('#pnext').classList.add('hide'); $('#popt').classList.add('hide');
   P = null;
   if (window.webUpdCheck) setTimeout(window.webUpdCheck, 500);   // web: an update waiting while the film played
-  video.pause(); video.removeAttribute('src'); [...video.querySelectorAll('track')].forEach(t => t.remove()); video.load(); $('#psub').textContent = '';
+  dropHls(); video.pause(); video.removeAttribute('src'); [...video.querySelectorAll('track')].forEach(t => t.remove()); video.load(); $('#psub').textContent = '';
   $('#player').classList.add('hide');
   document.body.style.overflow = '';
   if (current && current.view !== 'login') setTimeout(() => go(current.view, current.arg, false), 400);
