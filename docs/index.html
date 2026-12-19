@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219033008">
+<meta name="build" content="20261219035214">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1710,7 +1710,11 @@ async function play(id, startTicks) {
   P.auds = auds; P.aud = aud ? aud.Index : null;
   const aq = aud && auds.length > 1 ? `&AudioStreamIndex=${aud.Index}` : '';
   const base = `ApiKey=${S.token}&api_key=${S.token}&DeviceId=${deviceId}&MediaSourceId=${P.ms}&PlaySessionId=${psid}`;
-  P.hls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=h264,hevc&AudioCodec=aac,mp3,ac3,eac3&TranscodingMaxAudioChannels=6&SegmentContainer=mp4&MinSegments=1&BreakOnNonKeyFrames=true${aq}${br ? '&VideoBitrate=' + br + '&MaxStreamingBitrate=' + br : '&MaxStreamingBitrate=120000000'}&AudioBitrate=384000`;
+  // HEVC films need fMP4 segments; everything else goes in TS segments, whose own timestamps keep the
+  // clock right after a seek (what Jellyfin's own web player does on iPhone)
+  const vst = (ms.MediaStreams || []).find(st => st.Type === 'Video');
+  const hevc = /hevc|h265/i.test((vst && vst.Codec) || '');
+  P.hls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=${hevc ? 'h264,hevc' : 'h264'}&AudioCodec=aac,mp3,ac3,eac3&TranscodingMaxAudioChannels=6&SegmentContainer=${hevc ? 'mp4' : 'ts'}&MinSegments=1&BreakOnNonKeyFrames=true${aq}${br ? '&VideoBitrate=' + br + '&MaxStreamingBitrate=' + br : '&MaxStreamingBitrate=120000000'}&AudioBitrate=384000`;
   P.direct = `${S.server}/Videos/${id}/stream?static=true&${base}&pv=${ms.Size || 0}`;   // pv: file size, so a replaced (converted) file is tried directly again
   P.mp4 = `${S.server}/Videos/${id}/stream.mp4?${base}${aq}&VideoCodec=h264&AudioCodec=aac&AudioChannels=2${br ? '&VideoBitrate=' + br : ''}`;
   const title = it.SeriesName ? `${it.SeriesName} · م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''} · ${it.Name}` : it.Name;
