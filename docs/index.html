@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219040024">
+<meta name="build" content="20261219041107">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -298,7 +298,7 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 .pe .th i{position:absolute;bottom:0;left:0;height:3px;background:var(--acc)}.pe .th .ok{position:absolute;top:4px;right:4px;background:var(--acc);color:#1a1002;border-radius:50%;width:18px;height:18px;font-size:11px;display:grid;place-items:center;font-style:normal}
 .pe .tx{min-width:0;flex:1}.pe .tx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pe .tx small{display:block;color:#9c9cab;font-size:11px;margin:2px 0}
 .pe .tx p{margin:0;color:#b8b8c6;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#psub{position:absolute;left:4%;right:4%;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:1;text-align:center;white-space:pre-line;pointer-events:none;font-family:'SubNaskh','Noto Naskh Arabic',sans-serif;font-size:min(5.4vw,34px);line-height:1.35;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000,0 2px 2px #000}#player.idle #psub{bottom:calc(env(safe-area-inset-bottom) + 24px)}#popt .delay{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}#popt .delay button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;width:54px;height:40px;font:inherit;font-size:20px}#popt .delay span{flex:1;text-align:center;font-size:15px}
+#psub{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;box-sizing:border-box;padding:0 4% 0;text-align:center;white-space:pre-line;font-family:'SubNaskh','Noto Naskh Arabic',sans-serif;font-weight:700;font-size:22px;line-height:1.25;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,-1px -2px 0 #000,1px 2px 0 #000}#popt .delay{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}#popt .delay button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;width:54px;height:40px;font:inherit;font-size:20px}#popt .delay span{flex:1;text-align:center;font-size:15px}
 #popt{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#1d1d27;z-index:9;border-radius:18px 18px 0 0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -10px 40px #000a}#popt .pephd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}#popt h4{margin:6px 16px;color:#9c9cab;font-size:13px}#popt .opt{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:12px 18px;text-align:start}#popt .opt.on{color:var(--acc);font-weight:700}#popt .opt.on::after{content:'✓';margin-inline-start:auto}
 #pnext{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 70px);right:16px;z-index:2;background:#1d1d27ee;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px}#pnext button{background:var(--acc);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:#1a1002}#pnext .no{background:#ffffff22;color:#fff}
 .spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
@@ -1801,6 +1801,27 @@ function subTick() {
   const txt = hit ? hit.text : '';
   const el = $('#psub'); if (el.textContent !== txt) el.textContent = txt;
 }
+// like the Android player: the subtitle box is the part of the picture that is on screen
+// (never the black bars), text is 64/1080 of its height, sitting 8% above its bottom edge
+function fitSub() {
+  const el = $('#psub'), cw = video.clientWidth, ch = video.clientHeight, vw = video.videoWidth, vh = video.videoHeight;
+  if (!cw || !ch) return;
+  let w = cw, h = ch;
+  if (vw && vh) {
+    const k = video.classList.contains('zoom') ? Math.max(cw / vw, ch / vh) : Math.min(cw / vw, ch / vh);
+    w = Math.min(cw, vw * k); h = Math.min(ch, vh * k);
+  }
+  const r = video.getBoundingClientRect(), pr = $('#player').getBoundingClientRect();
+  el.style.left = (r.left - pr.left + (cw - w) / 2) + 'px'; el.style.top = (r.top - pr.top + (ch - h) / 2) + 'px';
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  const fs = h * 64 / 1080;
+  el.style.fontSize = fs + 'px'; el.style.paddingBottom = (h * 0.08) + 'px';
+  const o = Math.max(1, Math.round(fs / 14));
+  el.style.textShadow = [[-o,-o],[o,-o],[-o,o],[o,o],[0,-o],[0,o],[-o,0],[o,0]].map(([x, y]) => `${x}px ${y}px 0 #000`).join(',');
+}
+['loadedmetadata', 'resize'].forEach(e => video.addEventListener(e, fitSub));
+window.addEventListener('resize', () => setTimeout(fitSub, 60));
+window.addEventListener('orientationchange', () => setTimeout(fitSub, 300));
 let subRaf = 0;
 const subLoop = () => { subTick(); subRaf = !video.paused && P ? requestAnimationFrame(subLoop) : 0; };
 video.addEventListener('playing', () => { if (!subRaf) subRaf = requestAnimationFrame(subLoop); });
@@ -1851,7 +1872,7 @@ function switchEp(epId, posTicks) {
   EPS_CACHE.clear(); P = null;
   play(epId, posTicks || 0).catch(x => alertBox(x.message));
 }
-$('#pzoom').onclick = () => { const z = !video.classList.contains('zoom'); video.classList.toggle('zoom', z); store.set('pzoom', z ? 1 : 0); poke(); };
+$('#pzoom').onclick = () => { const z = !video.classList.contains('zoom'); video.classList.toggle('zoom', z); store.set('pzoom', z ? 1 : 0); fitSub(); poke(); };
 $('#pepx').onclick = () => $('#pep').classList.add('hide');
 $('#poptx').onclick = () => $('#popt').classList.add('hide');
 $('#popts').onclick = () => {
