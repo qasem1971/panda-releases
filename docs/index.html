@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219035742">
+<meta name="build" content="20261219040024">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -118,7 +118,8 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 #ptr{position:fixed;top:0;left:50%;z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1c1b20;color:var(--acc);box-shadow:0 4px 14px #000a;opacity:0;transform:translate(-50%,-50px);pointer-events:none}
 #ptr.ready{color:#fff;background:var(--acc)}
 #ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
-#a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:30;display:flex;align-items:center;gap:12px;background:#1c1b20f5;border:1px solid var(--acc);border-radius:16px;padding:12px;box-shadow:0 10px 30px #000a;animation:dslide .3s ease-out}#player:not(.hide)~#a2hs{display:none}#nav.hide~#a2hs{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}#a2hs img{width:44px;height:44px;border-radius:11px;flex:none}#a2hs div{flex:1;display:grid;gap:3px;font-size:13px;line-height:1.5}#a2hs div>b{font-size:14.5px}#a2hs .x{background:none;border:0;color:#aaa;font-size:18px;padding:4px 6px}#a2hs .go{background:var(--acc);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;color:#1a1002}
+#a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:30;display:flex;align-items:center;gap:12px;background:#1c1b20f5;border:1px solid var(--acc);border-radius:16px;padding:12px;box-shadow:0 10px 30px #000a;animation:dslide .3s ease-out}#player:not(.hide)~#a2hs{display:none}
+#updbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#updbox>div{background:#16130f;border:1px solid var(--acc);border-radius:20px;padding:26px 22px;max-width:340px;width:100%;text-align:center}#updbox img{width:72px;height:72px;margin-bottom:10px}#updbox b{display:block;font-size:20px;margin-bottom:8px}#updbox p{color:var(--dim);margin:0 0 18px;line-height:1.7}#updbox button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1206;font-weight:800;font-size:17px}#nav.hide~#a2hs{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}#a2hs img{width:44px;height:44px;border-radius:11px;flex:none}#a2hs div{flex:1;display:grid;gap:3px;font-size:13px;line-height:1.5}#a2hs div>b{font-size:14.5px}#a2hs .x{background:none;border:0;color:#aaa;font-size:18px;padding:4px 6px}#a2hs .go{background:var(--acc);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;color:#1a1002}
 #embers{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 100%,#3a1c0699,transparent 70%),radial-gradient(ellipse 50% 40% at 50% 38%,#f39c1f14,transparent 70%),#08080a}
 .login form{background:#14131699!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 @keyframes lglow{0%,100%{filter:drop-shadow(0 0 10px #f39c1f40)}50%{filter:drop-shadow(0 0 24px #f39c1f99)}}
@@ -1909,6 +1910,7 @@ function closePlayer() {
   api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
   clearInterval(P.nt); $('#pep').classList.add('hide'); $('#pnext').classList.add('hide'); $('#popt').classList.add('hide');
   P = null;
+  if (window.webUpdCheck) setTimeout(window.webUpdCheck, 500);   // web: an update waiting while the film played
   video.pause(); video.removeAttribute('src'); [...video.querySelectorAll('track')].forEach(t => t.remove()); video.load(); $('#psub').textContent = '';
   $('#player').classList.add('hide');
   document.body.style.overflow = '';
@@ -2080,12 +2082,22 @@ go(S.token ? 'home' : 'login', null, false);
     try {
       const r = await fetch(location.pathname.replace(/[^/]*$/, '') + 'index.html?b=' + Date.now(), { cache: 'no-store' });
       const m = (await r.text()).match(/<meta name="build" content="([^"]+)"/);
-      if (m && m[1] !== mine && !P) location.replace(location.pathname.replace(/[^/]*$/, '') + '?v=' + m[1]);
+      if (m && m[1] !== mine && !P) show(m[1]);
     } catch (e) {}
     busy = false;
   };
+  // a new version is out: a box that can't be closed, only "update now"
+  const show = (v) => {
+    if (document.getElementById('updbox')) return;
+    const d = document.createElement('div'); d.id = 'updbox';
+    d.innerHTML = `<div><img src="madar-logo.png" alt=""><b>تحديث جديد</b><p>نزلت نسخة جديدة من Phoenix، لازم تحدّث عشان تكمل.</p><button>تحديث الآن</button></div>`;
+    d.querySelector('button').onclick = () => location.replace(location.pathname.replace(/[^/]*$/, '') + '?v=' + v);
+    document.body.appendChild(d);
+  };
   setTimeout(check, 2500);
+  setInterval(() => { if (!document.hidden) check(); }, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  window.webUpdCheck = check;
 })();
 // web only: help people put Phoenix on the home screen (iPhone has no one-tap install, Android Chrome does)
 (() => {
