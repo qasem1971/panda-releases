@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219041107">
+<meta name="build" content="20261219225853">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -58,9 +58,10 @@ h2{font-size:20px;font-weight:700;margin:22px 0 10px}
 @media (min-width:1000px){
 main.admin{display:grid;grid-template-columns:360px minmax(0,1fr);gap:8px 28px;align-items:start;max-width:1440px;margin:0 auto}
 main.admin>.ahead{grid-column:1/-1}
-main.admin #nf{grid-column:1;grid-row:2/span 5;position:sticky;top:16px;margin:0!important}
+main.admin #nf{grid-column:1;grid-row:2/span 12;position:sticky;top:16px;margin:0!important}
 main.admin #nf>div{grid-template-columns:minmax(0,1fr)!important}
-main.admin .sechead,main.admin #fillall,main.admin #uq,main.admin #ulist{grid-column:2}
+main.admin .sechead,main.admin .acol{grid-column:2}
+main.admin .srvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}main.admin .srvs .lib{margin:0!important}
 main.admin .sechead{margin-top:0}
 main.admin #ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 main.admin #ulist .lib{margin:0!important}
@@ -119,6 +120,28 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 #ptr.ready{color:#fff;background:var(--acc)}
 #ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
 #a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:30;display:flex;align-items:center;gap:12px;background:#1c1b20f5;border:1px solid var(--acc);border-radius:16px;padding:12px;box-shadow:0 10px 30px #000a;animation:dslide .3s ease-out}#player:not(.hide)~#a2hs{display:none}
+/* admin dashboard extras */
+.srvs .lib{margin-bottom:10px}.srvs .lib small{word-break:normal;overflow-wrap:anywhere}
+.atools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:38px;font-weight:700;color:var(--dim)}
+.chip b{color:var(--fg,#fff);margin-inline-start:4px}.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1002}.chip.on b{color:#1a1002}
+.bulk{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1d1710;border:1px solid var(--acc);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.bulk .btn{min-height:38px;padding:0 14px}
+.acard{position:relative;padding-inline-end:52px}.acard.pk{border-color:var(--acc)}
+.acard .pick{position:absolute;top:14px;inset-inline-end:14px}.acard .pick input{width:22px;height:22px;accent-color:var(--acc)}
+.acard .playing{color:#9fd8ff}
+.mini{border:1px solid #ff8a9877;background:none;color:#ff8a98;border-radius:8px;padding:2px 8px;font-size:12px;margin-inline-start:6px}
+.amodal{position:fixed;inset:0;background:#000a;z-index:40;display:grid;place-items:center;padding:16px}
+.amodal>div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(460px,100%);display:grid;gap:12px;max-height:92vh;overflow:auto}
+.libpick{display:grid;gap:8px;max-height:40vh;overflow:auto;padding:4px 0}.libpick label{display:flex;gap:10px;align-items:center}.libpick input{width:20px;height:20px;accent-color:var(--acc)}
+#atoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;transition:.25s;z-index:60;background:#221a10;border:1px solid var(--acc);border-radius:12px;padding:12px 18px;font-weight:700;pointer-events:none;max-width:90vw}
+#atoast.on{opacity:1;transform:translate(-50%,0)}
+/* message from the owner, shown to clients */
+#notice{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);z-index:70;width:min(560px,94vw);display:grid;gap:8px}
+#notice>div{display:flex;gap:10px;align-items:flex-start;background:#221a10f2;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px #000a;line-height:1.6}
+#notice span[dir]{flex:1;white-space:pre-line}#notice button{background:none;border:0;color:var(--dim);font-size:18px;min-height:0;padding:0 4px}
+
 #updbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#updbox>div{background:#16130f;border:1px solid var(--acc);border-radius:20px;padding:26px 22px;max-width:340px;width:100%;text-align:center}#updbox img{width:72px;height:72px;margin-bottom:10px}#updbox b{display:block;font-size:20px;margin-bottom:8px}#updbox p{color:var(--dim);margin:0 0 18px;line-height:1.7}#updbox button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1206;font-weight:800;font-size:17px}#nav.hide~#a2hs{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}#a2hs img{width:44px;height:44px;border-radius:11px;flex:none}#a2hs div{flex:1;display:grid;gap:3px;font-size:13px;line-height:1.5}#a2hs div>b{font-size:14.5px}#a2hs .x{background:none;border:0;color:#aaa;font-size:18px;padding:4px 6px}#a2hs .go{background:var(--acc);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;color:#1a1002}
 #embers{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 100%,#3a1c0699,transparent 70%),radial-gradient(ellipse 50% 40% at 50% 38%,#f39c1f14,transparent 70%),#08080a}
 .login form{background:#14131699!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -420,6 +443,12 @@ async function syncServers() {
   let urls;
   try { urls = await resolveLink(cred.link, await loadGroups(true)); } catch (e) { return false; }
   if (!urls || !urls.length) return false;
+  // servers the admin added from the dashboard are listed in the client's own preferences ("xsrv")
+  const prefsOf = new Map();
+  await Promise.all(servers.map(async k => { try { prefsOf.set(k, await readPrefs(k, k.userId, true)); } catch (e) {} }));
+  const extra = [];
+  for (const p of prefsOf.values()) { try { JSON.parse(p.xsrv || '[]').forEach(u => extra.push(normalize(u))); } catch (e) {} }
+  urls = [...new Set(urls.concat(extra))];
   let changed = false;
   const keep = servers.filter(x => urls.includes(x.server));
   if (keep.length !== servers.length) changed = true;
@@ -428,7 +457,7 @@ async function syncServers() {
   let migP = null;
   const migs = () => migP || (migP = (async () => {
     const m = {};
-    for (const k of keep) { try { Object.assign(m, JSON.parse((await readPrefs(k, k.userId, true)).mig || '{}')); } catch (e) {} }
+    for (const k of keep) { try { Object.assign(m, JSON.parse((prefsOf.get(k) || await readPrefs(k, k.userId, true)).mig || '{}')); } catch (e) {} }
     return m;
   })());
   const migDone = [];
@@ -606,11 +635,58 @@ function mergeSections(libs) {
   return out;
 }
 
+/* ---------------- Owner -> all clients: a message and the servers paused for maintenance ----------------
+   Kept in each server's branding settings (anyone can read them) as a CSS comment, so Jellyfin's own
+   web page is not affected: /*panda-cfg:BASE64-JSON*\/  ->  { msg: {id, text}, down: [server urls] } */
+const CFG_RE = /\/\*panda-cfg:([A-Za-z0-9+/=]*)\*\//;
+const b64e = t => btoa(unescape(encodeURIComponent(t)));
+const b64d = t => decodeURIComponent(escape(atob(t)));
+async function readCfg(srv) {
+  const b = await api('/Branding/Configuration', { fresh: true, timeout: 12000 }, srv);
+  const m = ((b && b.CustomCss) || '').match(CFG_RE);
+  try { return m ? JSON.parse(b64d(m[1])) : {}; } catch (e) { return {}; }
+}
+async function writeCfg(a, patch) {
+  const b = (await api('/Branding/Configuration', { fresh: true }, a)) || {};
+  let cur = {}; const m = (b.CustomCss || '').match(CFG_RE);
+  if (m) { try { cur = JSON.parse(b64d(m[1])); } catch (e) {} }
+  const next = Object.assign(cur, patch);
+  const css = (b.CustomCss || '').replace(CFG_RE, '').trim();
+  b.CustomCss = (css ? css + '\n' : '') + `/*panda-cfg:${b64e(JSON.stringify(next))}*/`;
+  await api('/System/Configuration/branding', { method: 'POST', body: b }, a);
+}
+let DOWN = new Set(store.get('down') || []);
+const isDown = srv => DOWN.has(migKey(srv.server)) && servers.some(x => !DOWN.has(migKey(x.server)));   // never all of them
+// client: read the owner's message, his own message ("note") and the paused servers, then show what is new
+async function loadNotices() {
+  let cfg = null;
+  for (const s2 of (servers.length ? servers : [S])) { try { cfg = await readCfg(s2); break; } catch (e) {} }
+  if (cfg) { DOWN = new Set((cfg.down || []).map(migKey)); store.set('down', [...DOWN]); }
+  let note = null;
+  try { const p = await readPrefs(S, S.userId, true); note = p.note ? JSON.parse(p.note) : null; } catch (e) {}
+  const list = [cfg && cfg.msg, note].filter(n => n && n.text);
+  const seen = store.get('noticeSeen') || {};
+  const show = list.filter(n => (seen[n.id] || 0) < 3);
+  if (!show.length) return;
+  show.forEach(n => { seen[n.id] = (seen[n.id] || 0) + 1; });
+  const ids = new Set(list.map(n => String(n.id)));
+  Object.keys(seen).forEach(k => { if (!ids.has(k)) delete seen[k]; });
+  store.set('noticeSeen', seen);
+  let el = document.getElementById('notice');
+  if (!el) { el = document.createElement('div'); el.id = 'notice'; document.body.appendChild(el); }
+  el.innerHTML = show.map(n => `<div><span class="ni">📢</span><span dir="auto">${esc(n.text)}</span><button aria-label="إغلاق">✕</button></div>`).join('');
+  el.querySelectorAll('button').forEach(b => { b.onclick = () => { b.parentNode.remove(); if (!el.children.length) el.remove(); }; });
+  clearTimeout(loadNotices.t); loadNotices.t = setTimeout(() => el.remove(), 15000);
+}
+
 /* ---------------- Admin dashboard (owner only) ----------------
    Log in with a Jellyfin administrator account (same username/password on every server):
    the app recognises it and opens the dashboard instead of the library. */
 let ADMIN = [];          // [{server, token, userId, serverName}]
 let ADMIN_FAILED = [];
+let ADMIN_X = [];        // servers added from the dashboard (not in the shipped list)
+let ADMIN_TPL = {};      // server -> 'all' | [library ids] given to clients
+let ADMIN_CRED = null;
 async function adminLogin(user, pw) {
   const groups = await loadGroups(true);
   const urls = [...new Set(Object.values(groups).flat())];
@@ -627,7 +703,128 @@ async function adminLogin(user, pw) {
   }));
   ADMIN = res.filter(r => r.ok).map(r => r.a);
   ADMIN_FAILED = res.filter(r => !r.ok);
+  ADMIN_CRED = { user, pw };
+  // the servers added from the dashboard, and the library choice per server
+  ADMIN_X = []; ADMIN_TPL = {};
+  for (const a of ADMIN) {
+    try {
+      const p = await readPrefs(a, a.userId, true);
+      JSON.parse(p.axsrv || '[]').forEach(u => { if (!ADMIN_X.includes(u)) ADMIN_X.push(u); });
+      Object.assign(ADMIN_TPL, JSON.parse(p.atpl || '{}'));
+    } catch (e) {}
+  }
+  const more = ADMIN_X.filter(u => !urls.includes(u));
+  const res2 = await Promise.all(more.map(u => adminJoin(u, user, pw)));
+  res2.forEach(r => { if (r.ok) ADMIN.push(r.a); else ADMIN_FAILED.push(r); });
   if (!ADMIN.length) throw new Error('تعذّر دخول لوحة التحكم: ' + ADMIN_FAILED.map(r => r.why).join('، '));
+}
+async function adminJoin(url, user, pw) {
+  const a = { server: url };
+  try {
+    const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: user, Pw: pw } }, a);
+    if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'ليس أدمن' };
+    a.token = r.AccessToken; a.userId = r.User.Id; a.serverName = '';
+    try { a.serverName = (await api('/System/Info', {}, a)).ServerName; } catch (x) {}
+    return { ok: true, a };
+  } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'كلمة مرور خاطئة' : x.message }; }
+}
+async function saveAdminMeta() {
+  await Promise.allSettled(ADMIN.map(a => writePrefs(a, a.userId, { axsrv: JSON.stringify(ADMIN_X), atpl: JSON.stringify(ADMIN_TPL) })));
+}
+const libId = v => String(v || '').replace(/-/g, '').toLowerCase();
+function folderPolicy(a) {
+  const t = ADMIN_TPL[migKey(a.server)];
+  if (!t) return {};
+  return t === 'all' ? { EnableAllFolders: true, EnabledFolders: [] } : { EnableAllFolders: false, EnabledFolders: t };
+}
+function foldersOk(a, pol) {
+  const t = ADMIN_TPL[migKey(a.server)];
+  if (!t || !pol) return true;
+  if (t === 'all') return !!pol.EnableAllFolders;
+  const have = new Set((pol.EnabledFolders || []).map(libId));
+  return !pol.EnableAllFolders && t.length === have.size && t.every(i => have.has(libId(i)));
+}
+// give a client his account on server a (new, or one he never signed into) and tell his app about it
+async function giveServer(x, a, ex) {
+  const others = x.on.filter(o => o.a !== a);
+  if (ex) {
+    if (!ex.LastLoginDate) {
+      const pw = tempPw();
+      await setPassword(a, ex.Id, '', pw);
+      if (others.length) await addMig({ on: others }, [a], pw);
+    }
+  } else {
+    const pw = tempPw();
+    const p0 = ((others[0] || x.on[0] || {}).u || {}).Policy || {};
+    const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, [a]);
+    if (!r[0] || !r[0].ok) throw new Error((r[0] && r[0].why) || 'فشل');
+    if (others.length) await addMig({ on: others }, [a], pw);
+  }
+  if (ADMIN_X.map(migKey).includes(migKey(a.server)) && others.length) await addXsrv({ on: others }, [a.server]);
+}
+async function addXsrv(x, urls) {   // list the new servers in the client's preferences, so his app joins them
+  await Promise.all(x.on.map(async o => {
+    const cur = await readPrefs(o.a, o.u.Id, true).catch(() => ({}));
+    let l = []; try { l = JSON.parse(cur.xsrv || '[]'); } catch (e) {}
+    urls.forEach(u => { if (!l.includes(u)) l.push(u); });
+    await writePrefs(o.a, o.u.Id, { xsrv: JSON.stringify(l) });
+  }));
+}
+// what is wrong with a client's accounts (see "فحص النواقص")
+function issuesOf(x) {
+  const out = [];
+  if (!x.on.length) return out;
+  for (const a of ADMIN) if (!x.on.some(o => o.a === a)) out.push({ t: 'missing', a });
+  for (const o of x.on) {
+    if (!o.u.LastLoginDate && x.on.some(q => q.a !== o.a && q.u.LastLoginDate)) out.push({ t: 'nologin', a: o.a, o });
+    if (!foldersOk(o.a, o.u.Policy)) out.push({ t: 'libs', a: o.a, o });
+  }
+  const dis = x.on.filter(o => o.u.Policy && o.u.Policy.IsDisabled);
+  if (!isExpired(x.expires) && dis.length && dis.length < x.on.length) out.push({ t: 'partly' });
+  const exps = new Set(x.on.map(o => (subFromPolicy(o.u.Policy) || {}).expires || ''));
+  if (exps.size > 1) out.push({ t: 'exp' });
+  return out;
+}
+const ISSUE_TXT = { missing: 'ناقص على', nologin: 'ما دخل على', libs: 'مكتبات مختلفة على', partly: 'موقوف في بعض السيرفرات', exp: 'تاريخ الانتهاء مختلف بين السيرفرات' };
+async function fixClient(x) {
+  for (const i of issuesOf(x)) {
+    if (i.t === 'missing') await giveServer(x, i.a, null);
+    else if (i.t === 'nologin') await giveServer(x, i.a, i.o.u);
+    else if (i.t === 'libs') await adminPolicy(i.a, i.o.u, folderPolicy(i.a));
+    else if (i.t === 'partly') await Promise.all(x.on.filter(o => o.u.Policy && o.u.Policy.IsDisabled).map(o => adminPolicy(o.a, o.u, { IsDisabled: false })));
+    else if (i.t === 'exp') {
+      const ds = x.on.map(o => (subFromPolicy(o.u.Policy) || {}).expires || '').filter(Boolean).sort();
+      x.expires = ds.length ? ds[ds.length - 1] : '';
+      await Promise.all(x.on.map(o => adminSetSub(o.a, o.u, { expires: x.expires, devices: x.devices || 0 })));
+    }
+  }
+}
+// dashboard numbers per server: up/down, people watching, transcodes, free space
+async function adminStatus() {
+  const res = await Promise.all(ADMIN.map(async a => {
+    const g = pth => api(pth, { fresh: true, timeout: 15000 }, a).catch(() => null);
+    const [info, sess, dev, stor] = await Promise.all([g('/System/Info'), g('/Sessions?ActiveWithinSeconds=960'), g('/Devices'), g('/System/Info/Storage')]);
+    return { a, ok: !!info, info, sess: sess || [], dev: (dev && dev.Items) || [], stor };
+  }));
+  let cfg = {};
+  for (const a of ADMIN) { try { cfg = await readCfg(a); break; } catch (e) {} }
+  return { res, cfg };
+}
+function freeSpace(stor) {
+  if (!stor) return null;
+  const fs = [];
+  (stor.Libraries || []).forEach(l => (l.Folders || []).forEach(f => { if (f.FreeSpace > 0) fs.push(f.FreeSpace); }));
+  if (!fs.length && stor.ProgramDataFolder && stor.ProgramDataFolder.FreeSpace > 0) fs.push(stor.ProgramDataFolder.FreeSpace);
+  return fs.length ? Math.min(...fs) : null;
+}
+const gb = n => n >= 1099511627776 ? (n / 1099511627776).toFixed(1) + ' TB' : Math.round(n / 1073741824) + ' GB';
+function ago(iso) {
+  if (!iso) return 'ما دخل أبد';
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 2) return 'الحين';
+  if (m < 60) return `قبل ${m} دقيقة`;
+  const h = Math.round(m / 60); if (h < 24) return `قبل ${h} ساعة`;
+  const d = Math.round(h / 24); return d < 60 ? `قبل ${d} يوم` : `قبل ${Math.round(d / 30)} شهر`;
 }
 const adminName = a => a.serverName || a.server.replace(/^https?:\/\//, '');
 async function adminUsers() {
@@ -688,8 +885,8 @@ async function adminCreate(name, pw, o, only) {
   return Promise.all(targets.map(async a => {
     try {
       const u = await api('/Users/New', { method: 'POST', body: { Name: name, Password: pw } }, a);
-      await adminPolicy(a, u, Object.assign(clientPolicy(o), subPolicy({}, { expires: o.expires, devices: o.sessions })));
-      await writePrefs(a, u.Id, { expires: o.expires || '', devices: o.sessions || 0 }).catch(() => {});
+      await adminPolicy(a, u, Object.assign(clientPolicy(o), folderPolicy(a), subPolicy({}, { expires: o.expires, devices: o.sessions })));
+      await writePrefs(a, u.Id, { expires: o.expires || '', devices: o.sessions || 0, xsrv: ADMIN_X.length ? JSON.stringify(ADMIN_X) : '' }).catch(() => {});
       return { a, ok: true };
     } catch (x) { return { a, ok: false, why: /400/.test(x.message) ? 'الاسم موجود أو غير صالح' : x.message }; }
   }));
@@ -832,7 +1029,10 @@ let deviceId = store.get('device');
 if (!deviceId) { deviceId = 'sahra-' + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('device', deviceId); }
 const stack = [];
 
-const authHeader = (srv = S) => `MediaBrowser Client="Panda", Device="${navigator.userAgent.includes('iPhone') ? 'iPhone' : (window.SahraNative ? (window.SahraNative.isTv && window.SahraNative.isTv() ? 'Android TV' : 'Android') : 'Web')}", DeviceId="${deviceId}", Version="1.0.0"` + (srv.token ? `, Token="${srv.token}"` : '');
+// the app's version as the server sees it (shown on the admin dashboard): Android build number, or the web page's build
+const APP_VER = (() => { try { if (window.SahraNative && window.SahraNative.version) return window.SahraNative.version(); } catch (e) {}
+  const b = (document.querySelector('meta[name="build"]') || {}).content || ''; return b ? 'web-' + b.slice(0, 8) : '1.0.0'; })();
+const authHeader = (srv = S) => `MediaBrowser Client="Panda", Device="${navigator.userAgent.includes('iPhone') ? 'iPhone' : (window.SahraNative ? (window.SahraNative.isTv && window.SahraNative.isTv() ? 'Android TV' : 'Android') : 'Web')}", DeviceId="${deviceId}", Version="${APP_VER}"` + (srv.token ? `, Token="${srv.token}"` : '');
 const sameSrv = (a, b) => a && b && a.server === b.server && a.userId === b.userId;
 const idxOf = srv => servers.findIndex(x => sameSrv(x, srv));
 const unifiedOn = () => servers.length > 1; // merged library is always on
@@ -870,7 +1070,13 @@ async function apiRaw(path, opt = {}, srv = S) {
   const h = { 'Authorization': authHeader(srv), 'X-Emby-Authorization': authHeader(srv) };
   if (srv.token) h['X-Emby-Token'] = srv.token;
   if (opt.body) h['Content-Type'] = 'application/json';
-  const r = await fetch(srv.server + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  // a server that is down must not hang the app: give up after 30 s (or opt.timeout)
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tm = ctl ? setTimeout(() => ctl.abort(), opt.timeout || 30000) : 0;
+  let r;
+  try { r = await fetch(srv.server + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, signal: ctl ? ctl.signal : undefined }); }
+  catch (e) { throw new Error(e && e.name === 'AbortError' ? 'timeout' : (e && e.message) || 'network'); }
+  finally { clearTimeout(tm); }
   if (r.status === 401 && srv.token && !opt.login) { if (sameSrv(srv, S)) logout(); throw new Error('انتهت الجلسة'); }
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.body = await r.text().catch(() => ''); throw e; }
   const t = await r.text();
@@ -1183,6 +1389,7 @@ const VIEWS = {
       VIEWS._devOk = true;
     }
     syncServers().then(ch => { if (ch && current && current.view === 'home') VIEWS.home(); }).catch(() => {});
+    if (!VIEWS._noticed) { VIEWS._noticed = true; loadNotices().catch(() => {}); }
     if (unifiedOn()) return VIEWS.homeAll();
     app.innerHTML = header('Panda') + '<main id="m">' + loading() + '</main>';
     const m = $('#m');
@@ -1239,6 +1446,7 @@ const VIEWS = {
     const q = `${FIELDS}&Limit=20`;
     const okTypes = ['movies', 'tvshows', 'homevideos', 'mixed', 'musicvideos', 'boxsets'];
     const per = await Promise.all(servers.map(async (srv, k) => {
+      if (isDown(srv)) return { resume: [], nextUp: [], libs: [] };   // paused by the owner (maintenance)
       const safe = pr => pr.catch(() => null);
       const [resume, nextUp, views] = await Promise.all([
         safe(api(`${U(srv)}/Items/Resume?${q}&MediaTypes=Video`, {}, srv)),
@@ -1471,7 +1679,7 @@ const VIEWS = {
     app.innerHTML = `<header><h1><span class="logo">${ICON.logo}</span>لوحة التحكم</h1><button class="btn" id="aout">خروج</button></header>
       <main class="admin">
       <div class="ahead">
-      <p class="cs" style="white-space:normal">متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${esc(ADMIN.map(adminName).join('، '))}${ADMIN_FAILED.length ? ` — <span style="color:#ff8a98">تعذّر: ${esc(ADMIN_FAILED.map(r => r.url.replace(/^https?:\/\//, '') + ' (' + r.why + ')').join('، '))}</span>` : ''}</p>
+      <p class="cs" id="aconn" style="white-space:normal">متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${esc(ADMIN.map(adminName).join('، '))}${ADMIN_FAILED.length ? ` — <span style="color:#ff8a98">تعذّر: ${esc(ADMIN_FAILED.map(r => r.url.replace(/^https?:\/\//, '') + ' (' + r.why + ')').join('، '))}</span>` : ''}</p>
       ${window.SahraNative && window.SahraNative.setBeta ? `<label class="toggle" style="display:flex;gap:10px;align-items:center;margin:6px 0 4px"><input type="checkbox" id="beta"> <span>هذا الجهاز يستلم <b>النسخ التجريبية</b> قبل العملاء</span></label>` : ''}
       </div>
       <form id="nf" class="login" style="min-height:0;display:block;margin:10px 0"><div style="display:grid;gap:12px;background:var(--panel);padding:18px;border-radius:18px;border:1px solid var(--line)">
@@ -1486,10 +1694,14 @@ const VIEWS = {
         <button class="btn p" style="justify-content:center" id="nbtn">إنشاء على كل السيرفرات</button>
         <div id="nres" class="cs" style="white-space:pre-line"></div>
       </div></form>
-      <div class="sechead"><h2>العملاء <span class="cs" id="ucount"></span></h2><button class="seeall" id="rel">تحديث</button></div>
-      <button class="btn p" id="fillall" style="display:none;width:100%;margin-bottom:10px"></button>
-      <input type="search" id="uq" placeholder="بحث عن عميل…" style="width:100%;margin-bottom:10px">
-      <div id="ulist">${loading()}</div>
+      <div class="sechead acol"><h2>السيرفرات</h2><button class="seeall" id="addsrv">+ إضافة سيرفر جديد</button></div>
+      <div id="srvs" class="acol srvs">${loading()}</div>
+      <div class="acol atools"><button class="btn p" id="chk">🔍 فحص النواقص</button><button class="btn" id="bcast">📢 رسالة لكل العملاء</button><button class="btn" id="csv">⬇️ تصدير Excel</button></div>
+      <div class="sechead acol"><h2>العملاء <span class="cs" id="ucount"></span></h2><button class="seeall" id="rel">تحديث</button></div>
+      <div class="acol chips" id="uf"></div>
+      <input type="search" id="uq" class="acol" placeholder="بحث عن عميل…" style="width:100%;margin-bottom:10px">
+      <div id="bulk" class="acol bulk" style="display:none"></div>
+      <div id="ulist" class="acol">${loading()}</div>
       <div id="modal"></div>
       </main>`;
     const opts = () => ({ sessions: +$('#ns').value, bitrate: +$('#nb').value, expires: +$('#nd').value ? addMonths('', +$('#nd').value) : '' });
@@ -1516,90 +1728,284 @@ const VIEWS = {
       if (ok === res.length) { $('#nn').value = ''; $('#np').value = ''; }
       list();
     };
-    let users = [];
+    let users = [], stat = { res: [], cfg: {} }, filt = store.get('aFilt') || 'all';
+    const picked = new Set();
+    const toast = t => {
+      let el = $('#atoast'); if (!el) { el = document.createElement('div'); el.id = 'atoast'; document.body.appendChild(el); }
+      el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2800);
+    };
+    const shell = (title, body, btns) => `<div class="amodal"><div><b style="font-size:18px">${title}</b>${body}<div class="err" id="merr"></div><div class="acts" style="margin:0">${btns}</div></div></div>`;
+    const closeM = () => { $('#modal').innerHTML = ''; };
+    const modal = (title, body, okText, onOk) => {
+      $('#modal').innerHTML = shell(title, body, `<button class="btn p" id="mok">${okText}</button><button class="btn" id="mno">إلغاء</button>`);
+      $('#mno').onclick = closeM;
+      $('#mok').onclick = async () => { $('#mok').disabled = true; try { await onOk(); closeM(); list(); } catch (x) { $('#merr').textContent = x.message; $('#mok').disabled = false; } };
+    };
+    // a job over many clients: progress bar, then a report with "try again" for the ones that failed
+    const runJob = (title, items, label, work, after) => {
+      $('#modal').innerHTML = shell(title, `<progress id="jp" max="${items.length}" value="0" style="width:100%;height:14px"></progress><p class="cs" id="jt">0 / ${items.length}</p><div id="jr" class="cs" style="white-space:normal;max-height:42vh;overflow:auto;line-height:1.7"></div>`,
+        `<button class="btn p" id="jretry" style="display:none">إعادة المحاولة للفاشلين</button><button class="btn" id="jclose" disabled>انتظر…</button>`);
+      (async () => {
+        const fails = []; let n = 0;
+        for (const it of items) {
+          try { await work(it); } catch (e) { fails.push({ it, why: e.message }); }
+          $('#jp').value = ++n; $('#jt').textContent = `${n} / ${items.length}`;
+        }
+        $('#jr').innerHTML = fails.length
+          ? `✅ تم: ${items.length - fails.length}<br>❌ فشل: ${fails.length}<br>` + fails.map(f => `<span dir="auto">${esc(label(f.it))}</span> — ${esc(f.why)}`).join('<br>')
+          : `✅ تم الكل (${items.length})`;
+        if (after) await after().catch(() => {});
+        $('#jclose').disabled = false; $('#jclose').textContent = 'إغلاق';
+        $('#jclose').onclick = () => { closeM(); list(); };
+        if (fails.length) { $('#jretry').style.display = ''; $('#jretry').onclick = () => runJob(title, fails.map(f => f.it), label, work, after); }
+      })();
+    };
+    // clients: who is watching, last seen, last device
+    const annotate = () => {
+      for (const x of users) {
+        const ids = new Set(x.on.map(o => o.u.Id));
+        x.seen = x.on.map(o => o.u.LastActivityDate || '').sort().pop() || '';
+        x.devs = stat.res.flatMap(r => r.dev.filter(d => ids.has(d.LastUserId)).map(d => ({ d, a: r.a }))).sort((p, q) => String(q.d.DateLastActivity || '').localeCompare(String(p.d.DateLastActivity || '')));
+        x.play = stat.res.flatMap(r => r.sess.filter(se => ids.has(se.UserId) && se.NowPlayingItem).map(se => ({ se, a: r.a })));
+        x.issues = issuesOf(x);
+      }
+    };
+    const devName = d => `${d.Name || ''} · ${d.AppName === 'Panda' ? 'Phoenix' : (d.AppName || '')} ${d.AppVersion && d.AppVersion !== '1.0.0' ? d.AppVersion : ''}`.trim();
+    const FILTERS = [
+      ['all', 'الكل', () => true],
+      ['soon', 'تنتهي خلال 7 أيام', x => x.expires && !isExpired(x.expires) && daysLeft(x.expires) <= 7],
+      ['exp', 'منتهية', x => isExpired(x.expires)],
+      ['off', 'موقوفة', x => x.on.length && x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled)],
+      ['play', 'يشاهدون الآن', x => x.play && x.play.length],
+      ['iss', 'فيها نواقص', x => x.issues && x.issues.length]
+    ];
+    const renderSrv = () => {
+      $('#aconn').textContent = `متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${ADMIN.map(adminName).join('، ')}`;
+      const down = new Set((stat.cfg.down || []).map(migKey));
+      $('#srvs').innerHTML = stat.res.map((r, i) => {
+        const play = r.sess.filter(se => se.NowPlayingItem).length;
+        const tr = r.sess.filter(se => se.NowPlayingItem && se.PlayState && se.PlayState.PlayMethod === 'Transcode').length;
+        const free = freeSpace(r.stor);
+        const isD = down.has(migKey(r.a.server));
+        const tpl = ADMIN_TPL[migKey(r.a.server)];
+        return `<div class="lib srv"><span dir="auto">${esc(adminName(r.a))}</span>
+          <small>${r.ok ? '🟢 شغّال' : '🔴 ما يرد'}${r.info && r.info.Version ? ' · Jellyfin ' + esc(r.info.Version) : ''}</small>
+          <small>▶️ يشاهدون الآن: ${play} · 🔄 تحويل: ${tr}${free !== null ? ' · 💾 فاضي ' + gb(free) : ''}</small>
+          <small>📚 المكتبات: ${tpl ? (tpl === 'all' ? 'الكل' : tpl.length + ' مختارة') : 'الكل'}</small>
+          ${isD ? '<small style="color:#ffb86b">⏸ موقوف مؤقتاً للعملاء</small>' : ''}
+          <div class="acts" style="margin:10px 0 0;gap:8px"><button class="btn" data-s="libs" data-i="${i}">المكتبات</button><button class="btn" data-s="down" data-i="${i}">${isD ? '▶️ رجّعه للعملاء' : '⏸ إيقاف مؤقت'}</button></div></div>`;
+      }).join('') + ADMIN_FAILED.map(f => `<div class="lib srv"><span dir="ltr">${esc((f.url || '').replace(/^https?:\/\//, ''))}</span><small style="color:#ff8a98">🔴 تعذّر الدخول: ${esc(f.why)}</small></div>`).join('');
+    };
     const render = () => {
       const qv = ($('#uq').value || '').toLowerCase();
-      const shown = users.filter(x => x.name.toLowerCase().includes(qv));
+      $('#uf').innerHTML = FILTERS.map(([k, l, f]) => { const n = users.filter(f).length; return k !== 'all' && !n ? '' : `<button class="chip${filt === k ? ' on' : ''}" data-f="${k}">${l} <b>${n}</b></button>`; }).join('');
+      const ff = (FILTERS.find(f => f[0] === filt) || FILTERS[0])[2];
+      const shown = users.filter(x => x.name.toLowerCase().includes(qv) && ff(x));
       $('#ucount').textContent = '(' + users.length + ')';
-      const short = users.filter(x => x.on.length && (x.on.length < ADMIN.length || x.on.some(o => !o.u.LastLoginDate && x.on.some(q => q.a !== o.a && q.u.LastLoginDate)))).length;
-      $('#fillall').style.display = short ? '' : 'none';
-      $('#fillall').textContent = 'إضافة سيرفر لكل العملاء';
-      $('#ulist').innerHTML = shown.length ? shown.map((x, i) => {
+      const iss = users.filter(x => x.issues && x.issues.length).length;
+      $('#chk').textContent = iss ? `🔍 فحص النواقص (${iss})` : '🔍 فحص النواقص ✓';
+      $('#ulist').innerHTML = shown.length ? shown.map(x => {
         const idx = users.indexOf(x);
         const disabled = x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled);
         const partly = !disabled && x.on.some(o => o.u.Policy && o.u.Policy.IsDisabled);
-        const missing = ADMIN.length - x.on.length;
         const sess = x.devices || 0;
-        return `<div class="lib" style="margin-bottom:10px"><span dir="ltr">${esc(x.name)}</span>
-          <small>${disabled ? '⛔ موقوف' : partly ? '⚠️ موقوف في بعض السيرفرات' : '✅ فعّال'} · على ${x.on.length}/${ADMIN.length} سيرفرات · ${sess === 1 ? 'جهاز واحد في نفس الوقت' : sess ? sess + ' أجهزة في نفس الوقت' : 'أجهزة بدون حد'}</small>
-          <small style="color:${isExpired(x.expires) ? '#ff8a98' : x.expires && daysLeft(x.expires) <= 5 ? '#ffb86b' : 'var(--dim)'}">📅 ${esc(subText(x.expires))}</small>
+        const col = isExpired(x.expires) ? '#ff8a98' : x.expires && daysLeft(x.expires) <= 7 ? '#ffb86b' : '#7ddc8f';
+        const d0 = x.devs && x.devs[0];
+        return `<div class="lib acard${picked.has(x.name) ? ' pk' : ''}"><label class="pick"><input type="checkbox" data-pick="${idx}"${picked.has(x.name) ? ' checked' : ''}></label><span dir="ltr">${esc(x.name)}</span>
+          <small>${disabled ? '⛔ موقوف' : partly ? '⚠️ موقوف في بعض السيرفرات' : '✅ فعّال'} · على ${x.on.length}/${ADMIN.length} سيرفرات · ${sess === 1 ? 'جهاز واحد' : sess ? sess + ' أجهزة' : 'أجهزة بدون حد'}</small>
+          <small style="color:${col}">📅 ${esc(subText(x.expires))}</small>
+          <small>🕒 آخر ظهور: ${esc(ago(x.seen))}${d0 ? ' · 📱 <span dir="auto">' + esc(devName(d0.d)) + '</span>' : ''}</small>
+          ${(x.play || []).map((p, j) => `<small class="playing">▶️ يشاهد: <b dir="auto">${esc(p.se.NowPlayingItem.SeriesName ? p.se.NowPlayingItem.SeriesName + ' · ' + p.se.NowPlayingItem.Name : p.se.NowPlayingItem.Name)}</b> · <span dir="auto">${esc(p.se.DeviceName || '')}</span> <button class="mini" data-stop="${idx}:${j}">إيقاف البث</button></small>`).join('')}
+          ${x.issues && x.issues.length ? `<small style="color:#ffb86b">⚠️ ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، '))}</small>` : ''}
           <div class="acts" style="margin:10px 0 0;gap:8px">
-            <button class="btn p" data-a="renew" data-i="${idx}">تمديد</button>
+            <button class="btn p" data-a="r1" data-i="${idx}">+شهر</button>
+            <button class="btn" data-a="r3" data-i="${idx}">+3 شهور</button>
+            <button class="btn" data-a="r12" data-i="${idx}">+سنة</button>
+            <button class="btn" data-a="renew" data-i="${idx}">تاريخ…</button>
             <button class="btn" data-a="toggle" data-i="${idx}">${disabled ? 'تفعيل' : 'إيقاف'}</button>
             <button class="btn" data-a="pw" data-i="${idx}">كلمة المرور</button>
             <button class="btn" data-a="dev" data-i="${idx}">الأجهزة</button>
-            ${missing ? `<button class="btn p" data-a="fill" data-i="${idx}">إضافة للسيرفرات الناقصة (${missing})</button>` : ''}
+            <button class="btn" data-a="msg" data-i="${idx}">💬 رسالة</button>
+            ${x.issues && x.issues.length ? `<button class="btn p" data-a="fix" data-i="${idx}">صلّح النواقص</button>` : ''}
             <button class="btn" data-a="del" data-i="${idx}" style="color:#ff8a98">حذف</button>
           </div></div>`;
       }).join('') : '<p class="empty">لا يوجد عملاء</p>';
+      renderBulk();
+    };
+    const renderBulk = () => {
+      for (const n of [...picked]) if (!users.some(x => x.name === n)) picked.delete(n);
+      const el = $('#bulk');
+      if (!picked.size) { el.style.display = 'none'; return; }
+      el.style.display = '';
+      el.innerHTML = `<b>محدد ${picked.size}</b><button class="btn p" data-b="1">+شهر</button><button class="btn" data-b="3">+3 شهور</button><button class="btn" data-b="12">+سنة</button><button class="btn" data-b="off">إيقاف</button><button class="btn" data-b="on">تفعيل</button><button class="btn" data-b="msg">💬 رسالة</button><button class="btn" data-b="all">تحديد الظاهرين</button><button class="btn" data-b="none">إلغاء التحديد</button>`;
     };
     const list = async () => {
       $('#ulist').innerHTML = loading();
-      users = await adminUsers();
+      [users, stat] = await Promise.all([adminUsers(), adminStatus()]);
       // auto-stop accounts whose subscription is over
       const due = users.filter(x => isExpired(x.expires) && x.on.some(o => !(o.u.Policy && o.u.Policy.IsDisabled)));
       if (due.length) {
         await Promise.allSettled(due.flatMap(x => x.on.map(o => adminPolicy(o.a, o.u, { IsDisabled: true }).then(() => { o.u.Policy.IsDisabled = true; }))));
         $('#nres').textContent = `⛔ تم إيقاف ${due.length} عميل انتهى اشتراكهم: ${due.map(x => x.name).join('، ')}`;
       }
-      render();
+      annotate(); renderSrv(); render();
+    };
+    const renew = async (x, m) => {
+      const iso = addMonths(x.expires, m);
+      const r = await Promise.allSettled(x.on.map(o => adminSetSub(o.a, o.u, { expires: iso, devices: x.devices || 0 }, { IsDisabled: false })));
+      if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+      x.expires = iso;
+    };
+    const setOn = async (x, on) => {
+      const r = await Promise.allSettled(x.on.map(o => adminPolicy(o.a, o.u, on ? { IsDisabled: false, LoginAttemptsBeforeLockout: 10 } : { IsDisabled: true })));
+      if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+    };
+    const sendNote = async (x, text) => {
+      const v = text ? JSON.stringify({ id: Date.now(), text }) : '';
+      const r = await Promise.allSettled(x.on.map(o => writePrefs(o.a, o.u.Id, { note: v })));
+      if (r.every(z => z.status === 'rejected')) throw new Error('فشل');
+    };
+    const msgModal = (title, targets) => {
+      modal(title, `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="مثال: تم تجديد اشتراكك، شكراً لك"></textarea><p class="cs" style="white-space:normal">تطلع للعميل داخل التطبيق أول ما يفتحه (3 مرات). خلها فاضية عشان تمسح الرسالة.</p>`, 'إرسال', async () => {
+        const t = $('#mtx').value.trim(), fails = [];
+        for (const x of targets) { try { await sendNote(x, t); } catch (e) { fails.push(x.name); } }
+        if (fails.length) throw new Error('ما وصلت لـ: ' + fails.join('، '));
+        toast(t ? `💬 انرسلت لـ ${targets.length}` : 'انمسحت الرسالة');
+      });
     };
     $('#uq').oninput = render;
     $('#rel').onclick = list;
-    $('#fillall').onclick = () => {
-      // pick a server; every client who doesn't have an account on it gets one, and a client whose account
-      // there was never used (his app couldn't sign in) gets a one-time password his app picks up by itself
-      const needs = (x, a) => x.on.length && (!x.on.some(o => o.a === a) || x.on.some(o => o.a === a && !o.u.LastLoginDate && x.on.some(q => q.a !== a && q.u.LastLoginDate)));
-      const opts = ADMIN.map((a, i) => ({ i, n: users.filter(x => needs(x, a)).length })).filter(o => o.n);
-      if (!opts.length) return;
-      opts.sort((a, b) => b.n - a.n);
-      modal('إضافة سيرفر لكل العملاء', `<select id="fsrv" style="width:100%">${opts.map(o => `<option value="${o.i}">${esc(adminName(ADMIN[o.i]))} (${o.n} عميل)</option>`).join('')}</select><p class="cs" id="fprog" dir="ltr"></p>`, 'إضافة', async () => {
-        const a = ADMIN[+$('#fsrv').value];
-        const todo = (await adminUsers()).filter(x => needs(x, a));
-        const fails = [];
-        let done = 0;
-        for (const x of todo) {
-          const pw = tempPw();   // the client's app replaces it with his own password the next time it opens
-          const here = x.on.find(o => o.a === a);
-          if (here) {
-            // account exists but was never used: reset it to a one-time password and leave that for his app
-            try {
-              await setPassword(a, here.u.Id, '', pw);
-              await addMig({ on: x.on.filter(o => o.a !== a) }, [a], pw);
-            } catch (e) { fails.push(x.name + ': ' + e.message); }
-          } else {
-            const p0 = x.on[0].u.Policy || {};
-            const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, [a]);
-            if (r[0] && r[0].ok) await addMig(x, [a], pw);
-            else fails.push(x.name + ': ' + (r[0] && r[0].why));
-          }
-          $('#fprog').textContent = `${++done} / ${todo.length}`;
+    $('#uf').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filt = b.dataset.f; store.set('aFilt', filt); render(); };
+    $('#bulk').onclick = async e => {
+      const b = e.target.closest('[data-b]'); if (!b) return;
+      const v = b.dataset.b, sel = users.filter(x => picked.has(x.name));
+      if (v === 'none') { picked.clear(); return render(); }
+      if (v === 'all') { const qv = ($('#uq').value || '').toLowerCase(), ff = (FILTERS.find(f => f[0] === filt) || FILTERS[0])[2]; users.filter(x => x.name.toLowerCase().includes(qv) && ff(x)).forEach(x => picked.add(x.name)); return render(); }
+      if (v === 'msg') return msgModal(`رسالة لـ ${sel.length} عميل`, sel);
+      const lbl = { 1: 'تمديد شهر', 3: 'تمديد 3 شهور', 12: 'تمديد سنة', off: 'إيقاف', on: 'تفعيل' }[v];
+      runJob(`${lbl} لـ ${sel.length} عميل`, sel, x => x.name, x => v === 'off' ? setOn(x, false) : v === 'on' ? setOn(x, true) : renew(x, +v), async () => picked.clear());
+    };
+    $('#ulist').addEventListener('change', e => {
+      const c = e.target.closest('[data-pick]'); if (!c) return;
+      const x = users[+c.dataset.pick]; if (!x) return;
+      if (c.checked) picked.add(x.name); else picked.delete(x.name);
+      c.closest('.acard').classList.toggle('pk', c.checked); renderBulk();
+    });
+    // ---- servers: add one for everybody, library choice, pause for maintenance
+    const pickLibs = (libs, cur) => `<div class="libpick">${libs.map(l => `<label><input type="checkbox" value="${esc(l.ItemId)}"${!cur || cur === 'all' || cur.map(libId).includes(libId(l.ItemId)) ? ' checked' : ''}> <span dir="auto">${esc(l.Name)}</span></label>`).join('')}</div>`;
+    const readPick = () => { const all = [...document.querySelectorAll('.libpick input')]; const on = all.filter(c => c.checked).map(c => c.value); return on.length === all.length ? 'all' : on; };
+    $('#addsrv').onclick = () => {
+      $('#modal').innerHTML = shell('إضافة سيرفر جديد', `<p class="cs" style="white-space:normal">حط رابط السيرفر الجديد. لازم يكون فيه حساب أدمن <b>بنفس اسم وكلمة مرور</b> الأدمن اللي داخل فيه الحين.</p>
+        <input type="url" id="surl" dir="ltr" placeholder="https://server.example.com/jellyfin" style="width:100%"><div id="sstep"></div>`,
+        `<button class="btn p" id="sgo">اتصال</button><button class="btn" id="mno">إلغاء</button>`);
+      $('#mno').onclick = closeM;
+      let a = null;
+      $('#sgo').onclick = async () => {
+        $('#merr').textContent = '';
+        if (!a) {
+          const url = normalize($('#surl').value || '');
+          if (!/^https?:\/\/[^/]+\.[^/]+/.test(url)) return $('#merr').textContent = 'اكتب رابط السيرفر';
+          if (ADMIN.some(x => migKey(x.server) === migKey(url))) return $('#merr').textContent = 'هذا السيرفر موجود أصلاً';
+          $('#sgo').disabled = true; $('#sgo').textContent = 'جارٍ الاتصال…';
+          const r = await adminJoin(url, ADMIN_CRED.user, ADMIN_CRED.pw);
+          $('#sgo').disabled = false; $('#sgo').textContent = 'اتصال';
+          if (!r.ok) return $('#merr').textContent = 'ما قدرت أدخل: ' + r.why + '\nتأكد إن فيه أدمن بنفس الاسم وكلمة المرور.';
+          a = r.a;
+          const libs = await api('/Library/VirtualFolders', { fresh: true }, a).catch(() => []);
+          const n = users.filter(x => x.on.length).length;
+          $('#surl').disabled = true;
+          $('#sstep').innerHTML = `<p class="cs" style="white-space:normal">✅ ${esc(adminName(a))}<br>اختر المكتبات اللي تنفتح للعملاء:</p>${pickLibs(libs || [], 'all')}`;
+          $('#sgo').textContent = `إضافة لكل العملاء (${n})`;
+          return;
         }
-        if (fails.length) { list(); throw new Error('ما ضبط لـ ' + fails.length + ': ' + fails.slice(0, 4).join('، ') + (fails.length > 4 ? ' …' : '')); }
+        const tpl = readPick();
+        if (Array.isArray(tpl) && !tpl.length) return $('#merr').textContent = 'اختر مكتبة وحدة على الأقل';
+        ADMIN.push(a);
+        if (!ADMIN_X.map(migKey).includes(migKey(a.server))) ADMIN_X.push(a.server);
+        ADMIN_TPL[migKey(a.server)] = tpl;
+        await saveAdminMeta();
+        const ex = new Map(((await api('/Users', { fresh: true }, a).catch(() => [])) || []).map(u => [(u.Name || '').toLowerCase(), u]));
+        runJob('إضافة ' + esc(adminName(a)) + ' لكل العملاء', users.filter(x => x.on.length), x => x.name, x => giveServer(x, a, ex.get(x.name.toLowerCase()) || null));
+      };
+    };
+    $('#srvs').onclick = async e => {
+      const b = e.target.closest('[data-s]'); if (!b) return;
+      const r = stat.res[+b.dataset.i]; if (!r) return;
+      const a = r.a, key = migKey(a.server);
+      if (b.dataset.s === 'libs') {
+        const libs = await api('/Library/VirtualFolders', { fresh: true }, a).catch(() => null);
+        if (!libs) return toast('ما قدرت أقرأ المكتبات');
+        modal('مكتبات العملاء على ' + esc(adminName(a)), pickLibs(libs, ADMIN_TPL[key]) + `<label class="toggle" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lapply" checked> <span>طبّقها على العملاء الحاليين</span></label>`, 'حفظ', async () => {
+          const tpl = readPick();
+          if (Array.isArray(tpl) && !tpl.length) throw new Error('اختر مكتبة وحدة على الأقل');
+          ADMIN_TPL[key] = tpl; await saveAdminMeta();
+          if ($('#lapply').checked) {
+            const todo = users.flatMap(x => x.on.filter(o => o.a === a).map(o => ({ x, o })));
+            setTimeout(() => runJob('تطبيق المكتبات على ' + esc(adminName(a)), todo, t => t.x.name, t => adminPolicy(a, t.o.u, folderPolicy(a))), 0);
+          }
+        });
+      } else if (b.dataset.s === 'down') {
+        const down = new Set((stat.cfg.down || []).map(migKey)), isD = down.has(key);
+        modal((isD ? 'إرجاع ' : 'إيقاف مؤقت لـ ') + esc(adminName(a)), `<p class="cs" style="white-space:normal">${isD ? 'التطبيقات ترجع تستخدم هالسيرفر.' : 'تطبيقات العملاء تتجاهل هالسيرفر (صيانة أو عطل) لين ترجعه، بدل ما تعلق عليه. حساباتهم تبقى مثل ما هي.'}</p>`, isD ? 'إرجاع' : 'إيقاف مؤقت', async () => {
+          if (isD) down.delete(key); else down.add(key);
+          const list2 = [...down];
+          const res = await Promise.allSettled(ADMIN.map(x => writeCfg(x, { down: list2 })));
+          if (res.every(z => z.status === 'rejected')) throw new Error('فشل الحفظ');
+          stat.cfg.down = list2;
+        });
+      }
+    };
+    $('#chk').onclick = () => {
+      const bad = users.filter(x => x.issues && x.issues.length);
+      if (!bad.length) return modal('فحص النواقص', '<p class="cs" style="white-space:normal">✅ كل العملاء كاملين: موجودين على كل السيرفرات، داخلين عليها، ومكتباتهم صح.</p>', 'تمام', async () => {});
+      modal('فحص النواقص', `<div class="cs" style="white-space:normal;max-height:45vh;overflow:auto;line-height:1.8">${bad.map(x => `<b dir="ltr">${esc(x.name)}</b>: ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، '))}`).join('<br>')}</div>`, `صلّح الكل (${bad.length})`, async () => {
+        setTimeout(() => runJob('تصليح النواقص', bad, x => x.name, fixClient), 0);
       });
     };
-    const modal = (title, body, okText, onOk) => {
-      $('#modal').innerHTML = `<div style="position:fixed;inset:0;background:#000a;z-index:40;display:grid;place-items:center;padding:16px">
-        <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(420px,100%);display:grid;gap:12px">
-          <b style="font-size:18px">${title}</b>${body}<div class="err" id="merr"></div>
-          <div class="acts" style="margin:0"><button class="btn p" id="mok">${okText}</button><button class="btn" id="mno">إلغاء</button></div></div></div>`;
-      $('#mno').onclick = () => $('#modal').innerHTML = '';
-      $('#mok').onclick = async () => { $('#mok').disabled = true; try { await onOk(); $('#modal').innerHTML = ''; list(); } catch (x) { $('#merr').textContent = x.message; $('#mok').disabled = false; } };
+    $('#bcast').onclick = () => {
+      const cur = (stat.cfg.msg && stat.cfg.msg.text) || '';
+      modal('رسالة لكل العملاء', `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="مثال: صيانة الليلة الساعة 2 الفجر لمدة ساعة">${esc(cur)}</textarea><p class="cs" style="white-space:normal">تطلع لكل العملاء داخل التطبيق (3 مرات لكل واحد). خلها فاضية عشان تمسحها.</p>`, 'نشر', async () => {
+        const t = $('#mtx').value.trim();
+        const msg = t ? { id: Date.now(), text: t } : null;
+        const res = await Promise.allSettled(ADMIN.map(x => writeCfg(x, { msg })));
+        if (res.every(z => z.status === 'rejected')) throw new Error('فشل النشر');
+        toast(t ? '📢 انشرت الرسالة' : 'انمسحت الرسالة');
+      });
     };
-    $('#ulist').onclick = e => {
+    $('#csv').onclick = () => {
+      const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = [['الاسم', 'الحالة', 'ينتهي', 'باقي (يوم)', 'الأجهزة', 'السيرفرات', 'آخر ظهور', 'آخر جهاز', 'نواقص']].concat(users.map(x => [
+        x.name, x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled) ? 'موقوف' : 'فعّال', x.expires || 'بدون انتهاء', x.expires ? daysLeft(x.expires) : '',
+        x.devices || 'بدون حد', x.on.map(o => adminName(o.a)).join(' + '), x.seen ? x.seen.slice(0, 16).replace('T', ' ') : '', x.devs && x.devs[0] ? devName(x.devs[0].d) : '',
+        (x.issues || []).map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، ')]));
+      const csv = '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
+      if (window.SahraNative) {   // the Android app can't save a download: show it to copy
+        return modal('تصدير العملاء', `<textarea rows="8" dir="ltr" style="width:100%" readonly>${esc(csv.slice(1))}</textarea><p class="cs" style="white-space:normal">انسخ النص والصقه في Excel، أو صدّر من الكمبيوتر أو الآيفون عشان ينزل ملف.</p>`, 'تمام', async () => {});
+      }
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const l = document.createElement('a'); l.href = url; l.download = `phoenix-clients-${ymd(new Date())}.csv`; document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    };
+    $('#ulist').onclick = async e => {
+      const st = e.target.closest('[data-stop]');
+      if (st) {
+        const [i, j] = st.dataset.stop.split(':').map(Number), x = users[i], p = x && x.play[j]; if (!p) return;
+        st.disabled = true;
+        try { await api(`/Sessions/${p.se.Id}/Playing/Stop`, { method: 'POST' }, p.a); x.play.splice(j, 1); toast('⏹ انوقف البث'); render(); }
+        catch (x2) { st.disabled = false; toast('ما قدرت أوقفه: ' + x2.message); }
+        return;
+      }
       const b = e.target.closest('[data-a]'); if (!b) return;
       const x = users[+b.dataset.i]; if (!x) return;
       const nm = `<span dir="ltr">${esc(x.name)}</span>`;
+      if (/^r\d+$/.test(b.dataset.a)) {
+        const m = +b.dataset.a.slice(1);
+        b.disabled = true;
+        try { await renew(x, m); toast(`✅ ${x.name}: ${subText(x.expires)}`); render(); } catch (x2) { b.disabled = false; toast(x2.message); }
+        return;
+      }
+      if (b.dataset.a === 'msg') return msgModal('رسالة لـ ' + nm, [x]);
+      if (b.dataset.a === 'fix') return runJob('تصليح ' + nm, [x], y => y.name, fixClient);
       if (b.dataset.a === 'renew') {
         const opt = (m, l) => `<option value="${m}">${l}</option>`;
         modal('تمديد اشتراك ' + nm, `<p class="cs" style="white-space:normal">الحالي: ${esc(subText(x.expires))}<br>التمديد يبدأ من تاريخ الانتهاء الحالي، أو من اليوم إذا كان منتهي.</p>
@@ -1631,15 +2037,6 @@ const VIEWS = {
           const pw = $('#mpw').value; if (!pw) throw new Error('اكتب كلمة المرور');
           const r = await Promise.allSettled(x.on.map(o => setPassword(o.a, o.u.Id, '', pw)));
           if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
-        });
-      } else if (b.dataset.a === 'fill') {
-        const miss = ADMIN.filter(a => !x.on.some(o => o.a === a));
-        const p0 = x.on[0] && x.on[0].u.Policy || {};
-        modal('إضافة ' + nm + ' للسيرفرات الناقصة', `<p class="cs" style="white-space:normal">${esc(miss.map(adminName).join('، '))}<br>اكتب كلمة مرور العميل الحالية عشان تكون نفسها في كل السيرفرات، أو خلها فاضية وتطبيق العميل يحطها بنفسه أول ما يفتح:</p><input type="text" id="mpw" dir="ltr" autocapitalize="off" placeholder="اختياري">`, 'إضافة', async () => {
-          const typed = $('#mpw').value, pw = typed || tempPw();   // empty: the client's app sets his own password later
-          const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, miss);
-          if (!typed) await addMig(x, r.filter(z => z.ok).map(z => z.a), pw);
-          if (r.some(z => !z.ok)) throw new Error(r.filter(z => !z.ok).map(z => adminName(z.a) + ': ' + z.why).join('، '));
         });
       } else if (b.dataset.a === 'del') {
         modal('حذف ' + nm + '؟', '<p class="cs" style="white-space:normal;color:#ff8a98">ينحذف الحساب من كل السيرفرات، وما ينرجع.</p>', 'حذف نهائي', async () => {
@@ -1882,8 +2279,18 @@ $('#popts').onclick = () => {
   $('#poptb').innerHTML = (a.length ? `<h4>الصوت</h4>` + a.map(st => `<button class="opt${st.Index === P.aud ? ' on' : ''}" data-a="${st.Index}">${esc(nm(st))}</button>`).join('') : '')
     + `<h4>الترجمة</h4><button class="opt${P.sub < 0 ? ' on' : ''}" data-t="-1">بدون ترجمة</button>`
     + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index))}</button>`).join('')
-    + (P.sub >= 0 ? `<h4>توقيت الترجمة</h4><div class="delay"><button data-d="-0.5">−</button><span id="pdel">${P.soff > 0 ? '+' : ''}${(P.soff || 0).toFixed(1)} ث</span><button data-d="0.5">+</button></div>` : '');
+    + (P.sub >= 0 ? `<h4>توقيت الترجمة</h4><div class="delay"><button data-d="-0.5">−</button><span id="pdel">${P.soff > 0 ? '+' : ''}${(P.soff || 0).toFixed(1)} ث</span><button data-d="0.5">+</button></div><div id="pdbg" dir="ltr" style="font:11px/1.5 monospace;color:#9a8f80;margin-top:8px;word-break:break-all"></div>` : '');
   $('#popt').classList.remove('hide');
+  // temporary readout to find the iPhone subtitle offset: the player's clock vs the subtitle file
+  clearInterval(window.__dbgT);
+  window.__dbgT = setInterval(() => {
+    const el = $('#pdbg'); if (!el || !P || $('#popt').classList.contains('hide')) { clearInterval(window.__dbgT); return; }
+    const sk = video.seekable, rng = []; for (let i = 0; i < (sk ? sk.length : 0); i++) rng.push(sk.start(i).toFixed(1) + '-' + sk.end(i).toFixed(1));
+    const t = video.currentTime - (P.base || 0) - (P.soff || 0);
+    const c = (P.cues || []).filter(x => x.s <= t).pop();
+    let sd = ''; try { const d = video.getStartDate && video.getStartDate(); sd = d && !isNaN(d) ? d.toISOString().slice(11, 19) : ''; } catch (e) {}
+    el.textContent = `t=${video.currentTime.toFixed(1)} base=${(P.base || 0).toFixed(1)} seek=${rng.join(',')} dur=${(video.duration || 0).toFixed(0)} sd=${sd} cues=${(P.cues || []).length} sub=${P.sub} last=${c ? c.s.toFixed(1) : '-'} ${location.hostname.slice(0, 8)} ${(document.querySelector('meta[name=build]') || {}).content || ''}`;
+  }, 500);
 };
 $('#poptb').onclick = (ev) => {
   const d = ev.target.closest('[data-d]');
