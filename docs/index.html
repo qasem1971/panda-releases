@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219031811">
+<meta name="build" content="20261219033008">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -297,6 +297,7 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 .pe .th i{position:absolute;bottom:0;left:0;height:3px;background:var(--acc)}.pe .th .ok{position:absolute;top:4px;right:4px;background:var(--acc);color:#1a1002;border-radius:50%;width:18px;height:18px;font-size:11px;display:grid;place-items:center;font-style:normal}
 .pe .tx{min-width:0;flex:1}.pe .tx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pe .tx small{display:block;color:#9c9cab;font-size:11px;margin:2px 0}
 .pe .tx p{margin:0;color:#b8b8c6;font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#psub{position:absolute;left:4%;right:4%;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:1;text-align:center;white-space:pre-line;pointer-events:none;font-family:'SubNaskh','Noto Naskh Arabic',sans-serif;font-size:min(5.4vw,34px);line-height:1.35;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000,0 2px 2px #000}#player.idle #psub{bottom:calc(env(safe-area-inset-bottom) + 24px)}#popt .delay{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}#popt .delay button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;width:54px;height:40px;font:inherit;font-size:20px}#popt .delay span{flex:1;text-align:center;font-size:15px}
 #popt{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#1d1d27;z-index:9;border-radius:18px 18px 0 0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -10px 40px #000a}#popt .pephd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}#popt h4{margin:6px 16px;color:#9c9cab;font-size:13px}#popt .opt{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:12px 18px;text-align:start}#popt .opt.on{color:var(--acc);font-weight:700}#popt .opt.on::after{content:'✓';margin-inline-start:auto}
 #pnext{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 70px);right:16px;z-index:2;background:#1d1d27ee;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px}#pnext button{background:var(--acc);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:#1a1002}#pnext .no{background:#ffffff22;color:#fff}
 .spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
@@ -322,6 +323,7 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
     <button class="ib" id="popts" aria-label="الصوت والترجمة"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h2M11 11h6"/></svg></button>
     <button class="ib" id="peps" aria-label="الحلقات" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M19 8v10H7"/></svg></button></div>
   <video id="video" playsinline controls autoplay preload="auto" crossorigin="anonymous"></video>
+  <div id="psub" dir="auto"></div>
   <div id="pnext" class="hide"></div>
   <div id="popt" class="hide"><div class="pephd"><b>الصوت والترجمة</b><button class="ib" id="poptx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="poptb"></div></div>
   <aside id="pep" class="hide" dir="ltr"><div class="pephd"><b>الحلقات</b><button class="ib" id="pepx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pseas"></div><div id="plist"></div></aside>
@@ -1742,11 +1744,11 @@ async function play(id, startTicks) {
   const pick = sl === 'off' ? null : (sl && subs.find(st => (st.Language || '').slice(0, 2).toLowerCase() === sl.slice(0, 2))) || subs.find(st => /^ar/i.test(st.Language || '')) || subs.find(st => st.IsDefault) || null;
   P.subs = subs; P.sub = pick ? pick.Index : -1;
   let src0 = canHls ? P.hls : P.direct;
-  // HLS (iPhone): the server puts the subtitles in the stream itself, on the same clock as the picture,
-  // so they can't drift; a separate .vtt file does not line up with HLS timestamps
-  if (canHls && pick) src0 += `&SubtitleStreamIndex=${pick.Index}&SubtitleMethod=Hls`;
   P.src0 = src0;
-  if (!canHls) addSubTracks();
+  // subtitles are drawn by us over the picture, on the film's own clock (see subTick), with a per-film delay setting
+  P.soff = +(store.get('soff:' + id) || 0); P.base = 0; P.cues = [];
+  $('#psub').textContent = '';
+  if (pick) loadCues(pick.Index);
   P.eps = it.Type === 'Episode' && it.SeriesId ? await seriesEpisodes(it.SeriesId) : [];
   P.cur = id;
   $('#peps').style.display = P.eps.length ? '' : 'none';
@@ -1757,6 +1759,38 @@ async function play(id, startTicks) {
   progT = setInterval(() => report('/Progress'), 10000);
   poke();
 }
+// ---- our own subtitle renderer (same timing on every device, Naskh font, adjustable delay)
+function vttTime(t) { const p = t.trim().split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; }
+function parseVtt(txt) {
+  const out = [];
+  for (const blk of txt.replace(/\r/g, '').split(/\n\n+/)) {
+    const lines = blk.split('\n'); const i = lines.findIndex(l => l.includes('-->')); if (i < 0) continue;
+    const [a, b] = lines[i].split('-->'); const text = lines.slice(i + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+    if (text) out.push({ s: vttTime(a), e: vttTime(b.trim().split(/\s+/)[0]), text });
+  }
+  return out.sort((x, y) => x.s - y.s);
+}
+async function loadCues(idx) {
+  const me = P; if (!me) return;
+  try {
+    const r = await fetch(`${S.server}/Videos/${me.id}/${me.ms}/Subtitles/${idx}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`);
+    const cues = parseVtt(await r.text());
+    if (P === me) { me.cues = cues; subTick(); }
+  } catch (e) {}
+}
+function subTick() {
+  if (!P || !P.cues) return;
+  const t = (video.currentTime || 0) - (P.base || 0) - (P.soff || 0);
+  const c = P.cues; let lo = 0, hi = c.length - 1, hit = null;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m].s <= t) { if (t < c[m].e) { hit = c[m]; } lo = m + 1; } else hi = m - 1; }
+  if (!hit) for (let k = Math.max(0, hi - 3); k <= hi; k++) if (c[k] && c[k].s <= t && t < c[k].e) hit = c[k];
+  const txt = hit ? hit.text : '';
+  const el = $('#psub'); if (el.textContent !== txt) el.textContent = txt;
+}
+let subRaf = 0;
+const subLoop = () => { subTick(); subRaf = !video.paused && P ? requestAnimationFrame(subLoop) : 0; };
+video.addEventListener('playing', () => { if (!subRaf) subRaf = requestAnimationFrame(subLoop); });
+video.addEventListener('seeked', subTick);
 function addSubTracks() {   // separate .vtt files: for direct play (no HLS), where the clocks match
   if (!P) return;
   [...video.querySelectorAll('track')].forEach(t => t.remove());
@@ -1768,16 +1802,17 @@ function addSubTracks() {   // separate .vtt files: for direct play (no HLS), wh
     video.appendChild(t);
   });
 }
-video.textTracks.addEventListener('addtrack', (e) => {
-  if (!P || P.sub < 0) return;
-  const t = e.track; if (t && (t.kind === 'subtitles' || t.kind === 'captions')) setTimeout(() => { [...video.textTracks].forEach(x => { if (x.kind === 'subtitles' || x.kind === 'captions') x.mode = x === t ? 'showing' : 'disabled'; }); }, 50);
+video.textTracks.addEventListener('addtrack', (e) => { if (e.track) e.track.mode = 'disabled'; });   // we draw subtitles ourselves: no doubles
+video.addEventListener('loadedmetadata', () => {
+  if (!P) return;
+  // an HLS stream may not start its clock at 0: measure where it starts and count the film's time from there
+  P.base = video.seekable && video.seekable.length ? video.seekable.start(0) : 0;
+  if (P.start > 5 && video.currentTime - P.base < 1) video.currentTime = P.base + P.start;
 });
-video.addEventListener('loadedmetadata', () => { if (P && P.start > 5 && video.currentTime < 1) video.currentTime = P.start; });
 video.addEventListener('error', () => {
   if (!P || P.fallback) return;
   P.fallback = true; P.method = 'Transcode';
   video.src = canHls ? P.direct : P.mp4;
-  if (canHls) addSubTracks();
   video.play().catch(() => {});
 });
 video.addEventListener('pause', () => report('/Progress'));
@@ -1811,18 +1846,21 @@ $('#popts').onclick = () => {
   const nm = st => st.DisplayTitle || st.Title || st.Language || ('صوت ' + st.Index);
   $('#poptb').innerHTML = (a.length ? `<h4>الصوت</h4>` + a.map(st => `<button class="opt${st.Index === P.aud ? ' on' : ''}" data-a="${st.Index}">${esc(nm(st))}</button>`).join('') : '')
     + `<h4>الترجمة</h4><button class="opt${P.sub < 0 ? ' on' : ''}" data-t="-1">بدون ترجمة</button>`
-    + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index))}</button>`).join('');
+    + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index))}</button>`).join('')
+    + (P.sub >= 0 ? `<h4>توقيت الترجمة</h4><div class="delay"><button data-d="-0.5">−</button><span id="pdel">${P.soff > 0 ? '+' : ''}${(P.soff || 0).toFixed(1)} ث</span><button data-d="0.5">+</button></div>` : '');
   $('#popt').classList.remove('hide');
 };
 $('#poptb').onclick = (ev) => {
+  const d = ev.target.closest('[data-d]');
+  if (d && P) {   // + = subtitles later, − = earlier; remembered for this film
+    P.soff = Math.round(((P.soff || 0) + +d.dataset.d) * 10) / 10; store.set('soff:' + P.id, P.soff);
+    $('#pdel').textContent = `${P.soff > 0 ? '+' : ''}${P.soff.toFixed(1)} ث`; subTick(); return;
+  }
   const b = ev.target.closest('.opt'); if (!b || !P) return;
   if (b.dataset.t !== undefined) {
     const k = +b.dataset.t, st = (P.subs || []).find(x => x.Index === k);
     store.set('slang', k < 0 ? 'off' : ((st && st.Language) || '').toLowerCase());
-    if (k !== P.sub) {
-      if (canHls) switchEp(P.id, Math.floor((video.currentTime || 0) * TICK));   // the stream carries the subtitles: reopen it
-      else { const i = (P.subs || []).indexOf(st); [...video.textTracks].forEach((t, j) => { t.mode = j === i ? 'showing' : 'disabled'; }); P.sub = k; }
-    }
+    if (k !== P.sub) { P.sub = k; P.cues = []; $('#psub').textContent = ''; if (k >= 0) loadCues(k); }
   } else {
     const idx = +b.dataset.a; const st = (P.auds || []).find(x => x.Index === idx);
     if (st && idx !== P.aud) {
@@ -1858,7 +1896,7 @@ function closePlayer() {
   api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
   clearInterval(P.nt); $('#pep').classList.add('hide'); $('#pnext').classList.add('hide'); $('#popt').classList.add('hide');
   P = null;
-  video.pause(); video.removeAttribute('src'); [...video.querySelectorAll('track')].forEach(t => t.remove()); video.load();
+  video.pause(); video.removeAttribute('src'); [...video.querySelectorAll('track')].forEach(t => t.remove()); video.load(); $('#psub').textContent = '';
   $('#player').classList.add('hide');
   document.body.style.overflow = '';
   if (current && current.view !== 'login') setTimeout(() => go(current.view, current.arg, false), 400);
