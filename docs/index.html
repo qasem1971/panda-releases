@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219035214">
+<meta name="build" content="20261219035742">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1653,7 +1653,8 @@ const VIEWS = {
   settings() {
     $('#nav').classList.remove('hide');
     app.innerHTML = header('حسابي') + `<main>
-      <div class="lib" style="margin-top:10px">${esc(S.userName || '')}<small>✓ متصل</small><small>الاشتراك: ${esc(subText(store.get('expires') || ''))}</small>${window.SahraNative && window.SahraNative.version ? `<small dir="ltr" style="text-align:end">Panda ${esc(window.SahraNative.version())}</small>` : ''}</div>
+      <div class="lib" style="margin-top:10px">${esc(S.userName || '')}<small>✓ متصل</small><small>الاشتراك: ${esc(subText(store.get('expires') || ''))}</small></div>
+      <h2>الإصدار</h2><div class="lib ver">${appVersion()}</div>
       <h2>الجودة</h2><select id="q" style="width:100%">${[['0','تلقائي (الأصلي إن أمكن)'],['60000000','4K 60Mbps'],['20000000','عالية 20Mbps'],['8000000','متوسطة 8Mbps'],['3000000','منخفضة 3Mbps']].map(([v, l]) => `<option value="${v}"${String(store.get('bitrate') || 0) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
       <div class="acts"><button class="btn" id="out">تسجيل الخروج</button></div></main>`;
     $('#q').onchange = e => store.set('bitrate', +e.target.value);
@@ -1664,6 +1665,14 @@ const VIEWS = {
   }
 };
 
+// the app's version: the Android build's own number, or on the web the date of the page's build
+function appVersion() {
+  if (window.SahraNative && window.SahraNative.version) return `Phoenix <bdi dir="ltr">${esc(window.SahraNative.version())}</bdi>`
+    + (window.SahraNative.isBeta && window.SahraNative.isBeta() ? '<small>نسخة تجريبية</small>' : '');
+  const b = (document.querySelector('meta[name="build"]') || {}).content || '';
+  const m = b.match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/);
+  return `Phoenix <small>نسخة الويب${m ? ` · <bdi dir="ltr">${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}</bdi>` : ''}</small>`;
+}
 function logout() { servers = []; saveServers(); store.del('cred'); store.del('expires'); store.del('homeHtml9'); setNavSections([]); API_CACHE.clear(); S = { userName: S.userName }; store.set('session', S); stack.length = 0; go('login', null, false); }
 
 /* ---------- player ---------- */
