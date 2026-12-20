@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261219231824">
+<meta name="build" content="20261220192045">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -120,6 +120,28 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 #ptr.ready{color:#fff;background:var(--acc)}
 #ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
 #a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:30;display:flex;align-items:center;gap:12px;background:#1c1b20f5;border:1px solid var(--acc);border-radius:16px;padding:12px;box-shadow:0 10px 30px #000a;animation:dslide .3s ease-out}#player:not(.hide)~#a2hs{display:none}
+/* moving banner of the newest additions */
+.hero{position:relative;height:min(56vw,460px);margin:12px 0 6px;border-radius:18px;overflow:hidden;background:#111}
+.hero .hs{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;text-align:start;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;border-radius:inherit;color:#fff}
+.hero .hs.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.hero .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 8s linear}
+.hero .hs.on img{transform:scale(1)}
+.hero .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000e 0%,#000a 30%,#0000 62%),linear-gradient(to left,#000b 0%,#0000 55%)}
+.hero .hi{position:absolute;z-index:1;inset:auto 0 0 0;padding:22px 24px 34px;display:grid;gap:6px;justify-items:start;max-width:640px}
+.hero .hnew{background:var(--acc);color:#1a1002;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
+.hero .hi b{font-size:clamp(22px,4.2vw,40px);line-height:1.15;text-shadow:0 2px 12px #000}
+.hero .hi small{color:#ddd;font-size:14px}
+.hero .hi p{margin:0;color:#ccc;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .hbtn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;font-weight:800;border-radius:10px;padding:8px 16px;font-size:14px}
+.hero .hbtn svg{width:16px;height:16px}
+.hero .hs:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.hero .hs:focus-visible .hbtn{background:var(--acc)}
+.hero .hdots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.hero .hdots i{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
+.hero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.hero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 6s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:600px){.hero{height:62vw;min-height:240px;margin-inline:-16px;border-radius:0}.hero .hi{padding:16px 16px 30px}.hero .hi p{display:none}}
+html.rail .hero{height:min(44vw,62vh)}
+
 /* admin dashboard extras */
 .srvs .lib{margin-bottom:10px}.srvs .lib small{word-break:normal;overflow-wrap:anywhere}
 .atools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
@@ -1148,6 +1170,87 @@ function header(title, back) {
 }
 const loading = () => '<div class="spin"></div>';
 
+/* ---- moving banner of the newest additions (top of home): big picture, name, story; turns every 7 s ---- */
+function heroArt(it) {
+  const srv = servers[it._k ?? -1] || S;
+  if (it.BackdropImageTags && it.BackdropImageTags.length) return img(it.Id, 'Backdrop', it.BackdropImageTags[0], 1080, srv);
+  if (it.ParentBackdropItemId && it.ParentBackdropImageTags && it.ParentBackdropImageTags.length) return img(it.ParentBackdropItemId, 'Backdrop', it.ParentBackdropImageTags[0], 1080, srv);
+  return '';
+}
+function heroHtml(items) {
+  const list = (items || []).filter(heroArt).slice(0, 8);
+  if (list.length < 2) return '';
+  const typeTxt = it => ({ Movie: 'فيلم', Series: 'مسلسل', Episode: 'حلقة جديدة' }[it.Type] || '');
+  return `<section id="hero" class="hero" aria-label="الأحدث">${list.map((it, i) => {
+    const ep = it.Type === 'Episode';
+    const name = ep ? (it.SeriesName || it.Name) : it.Name;
+    const meta = [typeTxt(it), ep ? `م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''}` : it.ProductionYear, it.CommunityRating ? '★ ' + (+it.CommunityRating).toFixed(1) : ''].filter(Boolean).join(' · ');
+    const story = String(it.Overview || '').replace(/\s+/g, ' ').slice(0, 220);
+    return `<button class="hs${i ? '' : ' on'}" tabindex="${i ? -1 : 0}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${it._k ?? -1}">
+      <img alt="" decoding="async" ${i ? 'loading="lazy" ' : ''}src="${esc(heroArt(it))}">
+      <div class="hi"><span class="hnew">جديد</span><b dir="auto">${esc(name)}</b><small>${esc(meta)}</small>${story ? `<p dir="auto">${esc(story)}${it.Overview && it.Overview.length > 220 ? '…' : ''}</p>` : ''}<span class="hbtn">${ICON.play}التفاصيل</span></div></button>`;
+  }).join('')}<div class="hdots">${list.map((_, i) => `<i class="${i ? '' : 'on'}" data-hd="${i}"></i>`).join('')}</div></section>`;
+}
+// the same moving banner at the top of a section page, with that section's newest additions
+async function sectionHero(parts) {
+  const box = $('#shero'); if (!box) return;
+  const q = `${FIELDS}&Limit=12&GroupItems=true`;
+  const got = await Promise.all(parts.map(async pt => {
+    const srv = servers[pt.k] || S;
+    if (pt.k >= 0 && isDown(srv)) return [];
+    const types = { movies: 'Movie', tvshows: 'Series' }[pt.ct];
+    const scope = pt.id ? `ParentId=${pt.id}` : (types ? `IncludeItemTypes=${types}` : '');
+    const r = await api(`${U(srv)}/Items/Latest?${scope}&${q}`, {}, srv).catch(() => null);
+    return tagItems(r || [], pt.k);
+  }));
+  if (document.getElementById('shero') !== box) return;   // page changed meanwhile
+  box.outerHTML = heroHtml(dedupe(got.flat().sort(byAdded)));
+}
+function heroGo(h, to, rel) {
+  const sl = [...h.querySelectorAll('.hs')], dots = [...h.querySelectorAll('.hdots i')];
+  if (sl.length < 2) return;
+  const cur = Math.max(0, sl.findIndex(x => x.classList.contains('on')));
+  const n = rel ? (cur + to + sl.length) % sl.length : to;
+  const hadFocus = h.contains(document.activeElement);
+  sl.forEach((x, i) => { x.classList.toggle('on', i === n); x.tabIndex = i === n ? 0 : -1; });
+  dots.forEach((x, i) => { x.classList.remove('on'); if (i === n) { void x.offsetWidth; x.classList.add('on'); } });   // restart the dot's timer bar
+  h._next = Math.max(Date.now(), h._hold || 0) + HERO_MS;
+  const im = sl[(n + 1) % sl.length].querySelector('img[loading="lazy"]'); if (im) im.loading = 'eager';   // next picture ready
+  if (hadFocus) sl[n].focus({ preventScroll: true });
+}
+const HERO_MS = 6000;
+setInterval(() => {
+  const h = document.getElementById('hero');
+  if (!h || document.hidden || !h.getBoundingClientRect().height) return;
+  if (h.getBoundingClientRect().bottom < 0) return;   // scrolled away
+  const now = Date.now();
+  if (!h._next) { h._next = now + HERO_MS; return; }
+  if (now < h._next || now < (h._hold || 0)) return;
+  heroGo(h, 1, true);
+}, 250);
+document.addEventListener('click', e => {
+  const d = e.target.closest && e.target.closest('#hero [data-hd]');
+  if (d) { e.stopPropagation(); e.preventDefault(); const h = d.closest('#hero'); h._hold = Date.now() + 4000; heroGo(h, +d.dataset.hd); }
+}, true);
+// TV remote: left/right change the picture while the banner has focus
+document.addEventListener('keydown', e => {
+  const h = document.getElementById('hero');
+  if (!h || !h.contains(document.activeElement) || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  h._hold = Date.now() + 4000;
+  heroGo(h, e.key === 'ArrowLeft' ? 1 : -1, true);   // right-to-left layout
+}, true);
+// phone: swipe
+let heroX = null;
+document.addEventListener('touchstart', e => { heroX = e.target.closest && e.target.closest('#hero') ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (heroX === null) return;
+  const dx = e.changedTouches[0].clientX - heroX; heroX = null;
+  const h = document.getElementById('hero'); if (!h || Math.abs(dx) < 45) return;
+  h._hold = Date.now() + 4000; h._swiped = Date.now();
+  heroGo(h, dx > 0 ? 1 : -1, true);
+}, { passive: true });
+document.addEventListener('click', e => { const h = document.getElementById('hero'); if (h && h._swiped && Date.now() - h._swiped < 400 && h.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
 function card(it, wide) {
   let id = it.Id, tag = it.ImageTags?.Primary, type = 'Primary', name = it.Name, sub = it.ProductionYear || '';
   if (it.Type === 'Episode') {
@@ -1405,7 +1508,8 @@ const VIEWS = {
       const latest = await Promise.all(libs.slice(0, 6).map(l => api(`${U()}/Items/Latest?ParentId=${l.Id}&${q}&GroupItems=true`).then(items => ({ l, items })).catch(() => ({ l, items: [] }))));
       setNavSections(libs.map(l => ({ attr: `data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}"`, name: l.Name, ct: l.CollectionType || '' })));
       setNavBg(sectionBg({ parts: latest.map(x => ({ latest: x.items || [] })) }));
-      let html = row('متابعة المشاهدة', resume.Items);   // series poster, not the episode still
+      let html = heroHtml(dedupe(latest.flatMap(x => x.items || []).sort(byAdded)));
+      html += row('متابعة المشاهدة', resume.Items);   // series poster, not the episode still
       html += libs.length && SHOW_SECTION_TILES ? `<h2>المكتبات</h2><div class="libs">${libs.map(l => `<button class="lib" data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}">${esc(l.Name)}<small>${esc({movies:'أفلام',tvshows:'مسلسلات',boxsets:'مجموعات',homevideos:'فيديوهات'}[l.CollectionType] || 'مكتبة')}</small></button>`).join('')}</div>` : '';
       html += latest.map(({ l, items }) => items && items.length ? `<h2>الأحدث في <b class="secname" dir="auto">${esc(l.Name)}</b></h2><div class="row">${items.map(i => card(i)).join('')}</div>` : '').join('');
       m.innerHTML = subBanner() + (html || '<p class="empty">لا يوجد محتوى بعد</p>');
@@ -1468,7 +1572,8 @@ const VIEWS = {
     setNavSections(sections.map((sec, i) => ({ attr: `data-merged="sec-${i}" data-name="${esc(sec.name)}"`, name: sec.name, ct: sec.ct })));
     setNavBg(sectionBg({ parts: sections.flatMap(sec => sec.parts) }));
     const typeName = ct => ({ movies: 'أفلام', tvshows: 'مسلسلات', boxsets: 'مجموعات', homevideos: 'فيديوهات' }[ct] || 'قسم');
-    let html = row('متابعة المشاهدة', resume);
+    let html = heroHtml(dedupe(sections.flatMap(sec => sec.parts.flatMap(pt => pt.latest || [])).sort(byAdded)));
+    html += row('متابعة المشاهدة', resume);
     if (SHOW_SECTION_TILES) html += `<h2>الأقسام</h2><div class="libs">
       ${sections.map((sec, i) => { const bg = sectionBg(sec); return `<button class="lib${bg ? ' hasbg' : ''}" data-merged="sec-${i}" data-name="${esc(sec.name)}"${bg ? ` style="--bg:url('${esc(bg)}')"` : ''}>${esc(sec.name)}<small>${esc(typeName(sec.ct))}</small></button>`; }).join('')}</div>`;
     html += sections.map((sec, i) => {
@@ -1501,7 +1606,7 @@ const VIEWS = {
     if (!parts.length) { app.innerHTML = header(a.name, true) + '<main><p class="empty">ارجع للرئيسية وافتح القسم من جديد</p></main>'; return; }
     const st = Object.assign({ sort: 'DateCreated', starts: parts.map(() => 0), totals: parts.map(() => Infinity), items: [] }, a.state || {});
     a.state = st;
-    app.innerHTML = header(a.name, true) + `<main><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
     const cmp = {
       SortName: (x, y) => (x.SortName || x.Name || '').localeCompare(y.SortName || y.Name || ''),
       DateCreated: byAdded,
@@ -1530,13 +1635,14 @@ const VIEWS = {
     $('#sort').onchange = e => { st.sort = e.target.value; st.starts = parts.map(() => 0); st.totals = parts.map(() => Infinity); st.items = []; load(); };
     st.starts = parts.map(() => 0); st.totals = parts.map(() => Infinity); st.items = [];
     load();
+    sectionHero(parts);
   },
 
   async library(a) {
     const sorts = { DateCreated: 'الأحدث إضافة', SortName: 'الاسم', PremiereDate: 'سنة الإصدار', CommunityRating: 'التقييم' };
     const st = Object.assign({ sort: 'DateCreated', start: 0, items: [] }, a.state || {});
     a.state = st;
-    app.innerHTML = header(a.name, true) + `<main><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
     const types = { movies: 'Movie', tvshows: 'Series', boxsets: 'BoxSet' }[a.ct];
     const load = async () => {
       $('#lm').innerHTML = loading();
@@ -1551,6 +1657,7 @@ const VIEWS = {
     $('#sort').onchange = e => { st.sort = e.target.value; st.start = 0; st.items = []; load(); };
     if (st.items.length) { st.start = 0; st.items = []; }
     load().catch(x => $('#lm').innerHTML = `<p class="empty">${esc(x.message)}</p>`);
+    sectionHero([{ k: servers.findIndex(x => sameSrv(x, S)), id: a.id, ct: a.ct }]);
   },
 
   async item(id) {
