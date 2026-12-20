@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220192045">
+<meta name="build" content="20261220205031">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -121,26 +121,31 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 #ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
 #a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:30;display:flex;align-items:center;gap:12px;background:#1c1b20f5;border:1px solid var(--acc);border-radius:16px;padding:12px;box-shadow:0 10px 30px #000a;animation:dslide .3s ease-out}#player:not(.hide)~#a2hs{display:none}
 /* moving banner of the newest additions */
-.hero{position:relative;height:min(56vw,460px);margin:12px 0 6px;border-radius:18px;overflow:hidden;background:#111}
-.hero .hs{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;text-align:start;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;border-radius:inherit;color:#fff}
-.hero .hs.on{opacity:1;visibility:visible;transition:opacity .9s ease}
-.hero .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 8s linear}
-.hero .hs.on img{transform:scale(1)}
-.hero .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000e 0%,#000a 30%,#0000 62%),linear-gradient(to left,#000b 0%,#0000 55%)}
-.hero .hi{position:absolute;z-index:1;inset:auto 0 0 0;padding:22px 24px 34px;display:grid;gap:6px;justify-items:start;max-width:640px}
-.hero .hnew{background:var(--acc);color:#1a1002;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
-.hero .hi b{font-size:clamp(22px,4.2vw,40px);line-height:1.15;text-shadow:0 2px 12px #000}
-.hero .hi small{color:#ddd;font-size:14px}
-.hero .hi p{margin:0;color:#ccc;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hero .hbtn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;font-weight:800;border-radius:10px;padding:8px 16px;font-size:14px}
-.hero .hbtn svg{width:16px;height:16px}
-.hero .hs:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.hero .hs:focus-visible .hbtn{background:var(--acc)}
-.hero .hdots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
-.hero .hdots i{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
-.hero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.hero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 6s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (max-width:600px){.hero{height:62vw;min-height:240px;margin-inline:-16px;border-radius:0}.hero .hi{padding:16px 16px 30px}.hero .hi p{display:none}}
-html.rail .hero{height:min(44vw,62vh)}
+.nhero{position:relative;height:min(56vw,460px);margin:12px 0 6px;border-radius:18px;overflow:hidden;background:#111}
+.nhero .hs{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;text-align:start;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s;border-radius:inherit;color:#fff}
+.nhero .hs.on{opacity:1;visibility:visible;transition:opacity 1.2s ease;z-index:1}
+.nhero .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 8s linear}
+.nhero .hs.on img{transform:scale(1)}
+.nhero .htr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s ease;background:#000;color-scheme:dark}.nhero .htr.on{opacity:1;visibility:visible}.nhero .htr-pre{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;pointer-events:none}.nhero .htr-old{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none}.nhero .trdbg{position:absolute;z-index:3;left:12px;top:12px;background:#000b;color:#ffd27a;font-size:13px;padding:4px 10px;border-radius:8px;pointer-events:none}
+.nhero .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000e 0%,#000a 30%,#0000 62%),linear-gradient(to left,#000b 0%,#0000 55%)}
+.nhero .hi{position:absolute;z-index:1;inset:auto 0 0 0;padding:22px 24px 34px;display:grid;gap:6px;justify-items:start;max-width:640px}
+.nhero .hnew{background:var(--acc);color:#1a1002;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
+.nhero .hi b{font-size:clamp(22px,4.2vw,40px);line-height:1.15;text-shadow:0 2px 12px #000}
+.nhero .hi small{color:#ddd;font-size:14px}
+.nhero .hi p{margin:0;color:#ccc;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nhero .hbtn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;font-weight:800;border-radius:10px;padding:8px 16px;font-size:14px}
+.nhero .hbtn svg{width:16px;height:16px}
+.nhero .hs:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.nhero .hs:focus-visible .hbtn{background:var(--acc)}
+.nhero .hdots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.nhero .hdots i{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
+.nhero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.nhero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 8.8s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:600px){.nhero{height:62vw;min-height:240px;margin-inline:-16px;border-radius:0}.nhero .hi{padding:16px 16px 30px}.nhero .hi p{display:none}}
+html.rail .nhero{height:72vh;width:100vw;margin:0 calc((100% - 100vw) / 2 + 38px) 8px 0;border-radius:0}
+html.rail body:has(#nav.hide) .nhero{margin-right:calc((100% - 100vw) / 2)}
+html.rail .nhero .hs:after{background:linear-gradient(to top,var(--bg,#0b0b0b) 0%,#000a 28%,#0000 60%),linear-gradient(to left,#000c 0%,#0000 50%)}
+html.rail .nhero .hi{padding:0 5vw 7vh 124px;max-width:52vw}
+html.rail .nhero .hdots{bottom:3vh}
 
 /* admin dashboard extras */
 .srvs .lib{margin-bottom:10px}.srvs .lib small{word-break:normal;overflow-wrap:anywhere}
@@ -298,6 +303,8 @@ html.rail .menubtn{display:none}
 /* TV home: logo + "Panda" in the middle of the screen (the pill on the left is not counted) */
 html.rail header.brand{margin-left:-76px}
 html.rail header.brand h1{justify-content:center}
+/* TV home: no Phoenix logo bar, the moving banner starts at the top */
+html.rail header.brand{display:none}
 html.rail main{padding-inline:24px}
 html.rail .hero{margin-inline:-24px;padding-inline:24px;margin-left:-100px;padding-left:100px}
 /* TV login: a wide two-part screen — big logo on one side, large form on the other */
@@ -327,6 +334,11 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 /* player */
 #player{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
 #player video{flex:1;width:100%;height:100%;background:#000}
+/* iPhone: keep the video's own control bar (seek bar) clear of the home-bar swipe at the screen edge,
+   otherwise dragging the seek bar moves the whole app */
+#player{padding-bottom:max(env(safe-area-inset-bottom),0px);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media (orientation:landscape) and (hover:none){#player{padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}}
+#player video{min-height:0}
 #player .top{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:linear-gradient(#000c,transparent);z-index:2;transition:opacity .3s}
 #player .top b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #player.idle .top{opacity:0}
@@ -1181,7 +1193,7 @@ function heroHtml(items) {
   const list = (items || []).filter(heroArt).slice(0, 8);
   if (list.length < 2) return '';
   const typeTxt = it => ({ Movie: 'فيلم', Series: 'مسلسل', Episode: 'حلقة جديدة' }[it.Type] || '');
-  return `<section id="hero" class="hero" aria-label="الأحدث">${list.map((it, i) => {
+  return `<section id="hero" class="nhero" aria-label="الأحدث">${list.map((it, i) => {
     const ep = it.Type === 'Episode';
     const name = ep ? (it.SeriesName || it.Name) : it.Name;
     const meta = [typeTxt(it), ep ? `م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''}` : it.ProductionYear, it.CommunityRating ? '★ ' + (+it.CommunityRating).toFixed(1) : ''].filter(Boolean).join(' · ');
@@ -1206,25 +1218,131 @@ async function sectionHero(parts) {
   if (document.getElementById('shero') !== box) return;   // page changed meanwhile
   box.outerHTML = heroHtml(dedupe(got.flat().sort(byAdded)));
 }
+/* trailer in the banner: after the picture shows for a moment, the film's trailer (YouTube, muted) plays for 5 s,
+   then the banner moves on. It goes through our own page on GitHub Pages, because YouTube refuses pages with no web address
+   (the Android app runs from file://). If it doesn't start within 7 s, the picture just stays. */
+const TRAILER_MS = 8000;
+const trDebug = () => {};   // (status line removed)
+function heroStopTrailer(h, later, keepPre) {
+  h.querySelectorAll('.htr').forEach(v => {
+    const kill = () => {
+      if (v._off) v._off();
+      if (v.tagName === 'VIDEO') { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
+      v.remove();
+    };
+    if (later) { v.classList.remove('htr'); v.classList.add('htr-old'); setTimeout(kill, later); }   // keeps playing while its slide fades out
+    else kill();
+  });
+  clearTimeout(h._trT); h._trOn = false;
+  if (!later && !keepPre) heroDropPre(h);
+}
+/* the banner plays 5 s from the film itself (muted). The server copies the picture as it is (no re-encoding),
+   so it costs the server almost nothing; it plays every time the film comes round again. */
+const CLIP_POS = new Map();   // where last round's clip started, per film
+const CLIP_SKIP = new Set();   // films whose clip can't play (HEVC, too heavy): picture only
+async function heroClipSrc(slide) {
+  const k = +slide.dataset.srv, srv = servers[k] || S;
+  let it = await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources`, {}, srv).catch(() => null);
+  if (it && it.Type === 'Series') {   // a series: its newest episode
+    const r = await api(`${U(srv)}/Items?ParentId=${it.Id}&IncludeItemTypes=Episode&Recursive=true&SortBy=DateCreated&SortOrder=Descending&Limit=1&Fields=MediaSources`, {}, srv).catch(() => null);
+    it = r && r.Items && r.Items[0];
+  }
+  const ms = it && it.MediaSources && it.MediaSources[0];
+  if (!ms) return { why: 'ما لقيت الملف' };
+  const v = (ms.MediaStreams || []).find(x => x.Type === 'Video');
+  if (!v || !/^(h264|avc)/i.test(v.Codec || '')) return { why: 'الصورة ' + ((v && v.Codec) || '?') + ' (يحتاج تحويل)' };
+  const br = ms.Bitrate || v.BitRate || 0;
+  if (br > 16000000) return { why: 'الملف ثقيل ' + Math.round(br / 1e6) + 'Mbps' };
+  const ticks = it.RunTimeTicks || ms.RunTimeTicks || 0;
+  // a different scene every round: somewhere between 15% and 80% of the film (no opening titles, no ending)
+  const prev = CLIP_POS.get(slide.dataset.item) || 0;
+  let f = 0.15 + Math.random() * 0.65;
+  if (Math.abs(f - prev) < 0.12) f = f > 0.5 ? f - 0.3 : f + 0.3;   // not too close to last time's scene
+  CLIP_POS.set(slide.dataset.item, f);
+  const start = Math.round(ticks * f);
+  const sess = 'hero' + Date.now().toString(36);
+  const q = `api_key=${srv.token}&DeviceId=${encodeURIComponent(deviceId)}&MediaSourceId=${ms.Id}&PlaySessionId=${sess}&Static=false&VideoCodec=h264&AudioCodec=aac&AudioBitrate=96000&MaxAudioChannels=2&AllowVideoStreamCopy=true&AllowAudioStreamCopy=false&EnableAutoStreamCopy=true&VideoBitrate=${Math.max(br, 4000000) + 2000000}&MaxStreamingBitrate=${Math.max(br, 4000000) + 3000000}&StartTimeTicks=${start}`;
+  return { url: `${srv.server}/Videos/${it.Id}/stream.mp4?${q}`, srv, sess };
+}
+const CLIP_WAIT = 600;    // the picture alone, then the clip (the next film's clip is already loading by then)
+// a muted <video> for a slide's clip, loading straight away; shown only once it really plays
+function clipVideo(c, cls) {
+  const v = document.createElement('video');
+  v.className = cls; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+  v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true;
+  v._off = () => api(`/Videos/ActiveEncodings?deviceId=${encodeURIComponent(deviceId)}&playSessionId=${c.sess}`, { method: 'DELETE' }, c.srv).catch(() => {});
+  v.src = c.url;
+  return v;
+}
+// while one clip plays, the next film's clip starts loading (hidden), so it shows almost at once
+async function heroPrepNext(h, slide) {
+  const sl = [...h.querySelectorAll('.hs')];
+  const nx = sl[(sl.indexOf(slide) + 1) % sl.length];
+  if (!nx || nx === slide || nx.querySelector('.htr-pre') || CLIP_SKIP.has(nx.dataset.item)) return;
+  const c = await heroClipSrc(nx).catch(e => ({ why: e.message }));
+  if (!c.url) { CLIP_SKIP.add(nx.dataset.item); return; }
+  if (!h.isConnected || !slide.classList.contains('on')) { api(`/Videos/ActiveEncodings?deviceId=${encodeURIComponent(deviceId)}&playSessionId=${c.sess}`, { method: 'DELETE' }, c.srv).catch(() => {}); return; }
+  const v = clipVideo(c, 'htr-pre');
+  nx.insertBefore(v, nx.querySelector('.hi'));
+  v.play().catch(() => {});
+  v.addEventListener('playing', () => { if (!nx.classList.contains('on')) v.pause(); }, { once: true });   // ready and waiting
+}
+function heroDropPre(h, keep) {
+  h.querySelectorAll('.htr-pre').forEach(v => { if (v.parentNode === keep) return; if (v._off) v._off(); try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} v.remove(); });
+}
+function heroTrailer(h, slide) {
+  heroStopTrailer(h, 0, true);
+  heroDropPre(h, slide);
+  if (!slide || store.get('noTrailers')) return;
+  const id = slide.dataset.item;
+  if (CLIP_SKIP.has(id)) return;
+  h._trOn = true;
+  h._next = Date.now() + CLIP_WAIT + 12000 + TRAILER_MS;           // wait for it, don't move on meanwhile
+  h._trT = setTimeout(async () => {
+    if (!slide.classList.contains('on') || !h.isConnected) return;
+    let v = slide.querySelector('.htr-pre');
+    if (v) { v.className = 'htr'; }
+    else {
+      const c = await heroClipSrc(slide).catch(e => ({ why: e.message }));
+      if (!slide.classList.contains('on') || !h.isConnected) return;
+      if (!c.url) { CLIP_SKIP.add(id); h._next = Date.now() + 2500; h._trOn = false; return; }
+      v = clipVideo(c, 'htr');
+      slide.insertBefore(v, slide.querySelector('.hi'));
+    }
+    let started = false;
+    const go = () => {
+      if (started) return; started = true; v.classList.add('on'); h._next = Date.now() + TRAILER_MS;
+      heroPrepNext(h, slide);
+    };
+    v.addEventListener('playing', go);
+    v.addEventListener('error', () => { if (!started) { heroStopTrailer(h); h._next = Date.now() + 1500; } });
+    v.play().then(() => { if (!v.paused && v.readyState >= 3) go(); }).catch(() => {});
+    h._trT = setTimeout(() => { if (!started) { heroStopTrailer(h); h._next = Date.now() + 1500; } }, 12000);
+  }, CLIP_WAIT);
+}
 function heroGo(h, to, rel) {
   const sl = [...h.querySelectorAll('.hs')], dots = [...h.querySelectorAll('.hdots i')];
   if (sl.length < 2) return;
   const cur = Math.max(0, sl.findIndex(x => x.classList.contains('on')));
   const n = rel ? (cur + to + sl.length) % sl.length : to;
   const hadFocus = h.contains(document.activeElement);
+  heroStopTrailer(h, 1400);
   sl.forEach((x, i) => { x.classList.toggle('on', i === n); x.tabIndex = i === n ? 0 : -1; });
   dots.forEach((x, i) => { x.classList.remove('on'); if (i === n) { void x.offsetWidth; x.classList.add('on'); } });   // restart the dot's timer bar
   h._next = Math.max(Date.now(), h._hold || 0) + HERO_MS;
+  heroTrailer(h, sl[n]);
   const im = sl[(n + 1) % sl.length].querySelector('img[loading="lazy"]'); if (im) im.loading = 'eager';   // next picture ready
   if (hadFocus) sl[n].focus({ preventScroll: true });
 }
 const HERO_MS = 6000;
 setInterval(() => {
   const h = document.getElementById('hero');
-  if (!h || document.hidden || !h.getBoundingClientRect().height) return;
-  if (h.getBoundingClientRect().bottom < 0) return;   // scrolled away
+  if (!h || !h.getBoundingClientRect().height) return;
+  if (document.hidden || h.getBoundingClientRect().bottom < 0) { if (h._trOn) { heroStopTrailer(h); h._next = 0; } return; }   // away: stop the trailer
   const now = Date.now();
-  if (!h._next) { h._next = now + HERO_MS; return; }
+  if (!h._next) { h._next = now + HERO_MS; heroTrailer(h, h.querySelector('.hs.on')); return; }
+  const pl = document.getElementById('player');
+  if (pl && !pl.classList.contains('hide')) { if (h._trOn) heroStopTrailer(h); h._next = now + HERO_MS; return; }   // a film is playing
   if (now < h._next || now < (h._hold || 0)) return;
   heroGo(h, 1, true);
 }, 250);
