@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin"><title>trailer</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#p,iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}</style></head>
+<body><div id="p"></div>
+<script>
+// Phoenix: a film's trailer inside the moving banner (muted). Tells the app when it really plays.
+var q = new URLSearchParams(location.search), v = q.get('v'), start = +(q.get('s') || 0);
+function tell(s) { try { parent.postMessage({ ptr: s, v: v }, '*'); } catch (e) {} }
+function onYouTubeIframeAPIReady() {
+  new YT.Player('p', { videoId: v, playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: start },
+    events: { onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+              onStateChange: function (e) { tell(e.data); },
+              onError: function () { tell('err'); } } });
+}
+</script>
+<script src="https://www.youtube.com/iframe_api" onerror="tell('err')"></script>
+</body></html>
