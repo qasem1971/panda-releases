@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220212524">
+<meta name="build" content="20261221015133">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -139,7 +139,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 .nhero .hs:focus-visible .hbtn{background:var(--acc)}
 .nhero .hdots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .nhero .hdots i{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
-.nhero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.nhero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 8.8s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nhero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.nhero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 6s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:600px){.nhero{height:62vw;min-height:240px;margin-inline:-16px;border-radius:0}.nhero .hi{padding:16px 16px 30px}.nhero .hi p{display:none}}
 html.rail .nhero{height:72vh;width:100vw;margin:0 calc((100% - 100vw) / 2 + 38px) 8px 0;border-radius:0}
 html.rail body:has(#nav.hide) .nhero{margin-right:calc((100% - 100vw) / 2)}
@@ -191,6 +191,8 @@ label{font-size:14px;color:var(--dim);display:grid;gap:4px}
 /* details */
 .hero{position:relative;margin:0 -16px;min-height:300px;display:flex;align-items:flex-end;padding:0 16px 18px;background:#000 center/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,var(--bg) 96%)}
+.hero .itr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s;pointer-events:none}.hero .itr.on{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+.hero>.dt{position:relative;z-index:2}.hero::after{z-index:1}.hero .itr{z-index:0}.hero:has(.itr.on)::after{background:linear-gradient(#0006 0%,transparent 25%,transparent 45%,var(--bg) 97%)}
 .hero>*{position:relative;z-index:1}
 .dt{display:flex;gap:16px;align-items:flex-end}
 .dt .ph{width:110px;flex:none}
@@ -985,8 +987,8 @@ async function addMig(x, servers, pw) {   // remember the one-time password on e
 /* The subscription lives in the user's Policy, which only an administrator can change
    (the preferences above can be edited by the client himself). Stored as BlockedTags:
    "panda:exp=YYYY-MM-DD" (or "none") and "panda:dev=N". No media carries these tags, so nothing is hidden.
-   The server also enforces the device limit for every app (Jellyfin's MaxActiveSessions),
-   with one spare session so a device that closed without logging out doesn't lock the client out. */
+   The device limit counts only devices that are online now (the app checks it); Jellyfin's own
+   MaxActiveSessions counted every signed-in device, even closed ones, so it is no longer used (set to 0). */
 const TAG = 'panda:';
 const SERVER_DEV_EXTRA = 1;
 function subFromPolicy(pol) {
@@ -1004,7 +1006,7 @@ function subPolicy(pol, sub) {
   const d = +sub.devices || 0;
   const tags = ((pol && pol.BlockedTags) || []).filter(t => !(typeof t === 'string' && t.startsWith(TAG)));
   tags.push(TAG + 'exp=' + (sub.expires || 'none'), TAG + 'dev=' + d);
-  return { BlockedTags: tags, MaxActiveSessions: d ? d + SERVER_DEV_EXTRA : 0 };
+  return { BlockedTags: tags, MaxActiveSessions: 0 };   // the limit counts devices that are online now (checked by the app), not every device ever signed in
 }
 // client side: read my own subscription (Policy first, old preferences only for accounts not moved yet)
 async function mySub(srv, fresh) {
@@ -1120,7 +1122,7 @@ async function apiRaw(path, opt = {}, srv = S) {
 }
 const U = (srv = S) => '/Users/' + srv.userId;
 /* speed: fetch a film's page while the remote/finger is still on its poster, and reuse it when Play is pressed */
-const ITEM_FIELDS = 'Fields=Overview,Genres,People,MediaSources,UserData,ChildCount,Status,EndDate,PremiereDate';
+const ITEM_FIELDS = 'Fields=Overview,Genres,People,MediaSources,UserData,ChildCount,Status,EndDate,PremiereDate,Tags,OriginalLanguage';
 const PRE = new Map();   // server|id -> {t, p: promise}
 let LAST_ITEM = null;    // {key, t, it} of the page on screen
 const itemKey = (id, srv = S) => srv.server + '|' + id;
@@ -1265,6 +1267,59 @@ async function clipAllowed(it, srv) {
   }
   return clipVerdict(it);
 }
+/* film page: once the page is open, a short muted trailer of 3 scenes from the film plays behind the title,
+   cross-fading, then the picture comes back. Same rules as before: family/teen ratings and Arabic only, owner can switch it. */
+const ITEM_SCENE_MS = 5000;
+let ITEM_TR = null;
+function itemTrailerStop() {
+  if (!ITEM_TR) return;
+  ITEM_TR.dead = true; clearTimeout(ITEM_TR.t);
+  ITEM_TR.vids.forEach(v => { if (v._off) v._off(); try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} v.remove(); });
+  ITEM_TR = null;
+}
+setInterval(() => {   // left the page or started the film: stop it
+  if (!ITEM_TR) return;
+  const pl = document.getElementById('player');
+  if (!ITEM_TR.box.isConnected || (pl && !pl.classList.contains('hide')) || document.hidden) itemTrailerStop();
+}, 700);
+async function itemTrailer(it) {
+  itemTrailerStop();
+  if (store.get('noTrailers') || !['Movie', 'Series', 'Episode'].includes(it.Type)) return;
+  const box = document.querySelector('#m .hero'); if (!box) return;
+  const k = servers.findIndex(x => migKey(x.server) === migKey(S.server));
+  const fake = { dataset: { item: it.Id, srv: String(k) } };
+  const tr = ITEM_TR = { box, vids: [], dead: false, t: 0 };
+  const spots = [0.22, 0.48, 0.71].map(f => f + (Math.random() - 0.5) * 0.08);
+  // the page's own item already has what's needed (no extra requests); for a series, its newest episode once
+  let pre = it.MediaSources && it.MediaSources.length ? it : null;
+  const load = async i => {
+    const c = await heroClipSrc(fake, spots[i], pre, true).catch(e => ({ why: e.message }));
+    if (tr.dead || !c.url) return null;
+    const v = clipVideo(c, 'itr'); tr.vids.push(v);
+    box.insertBefore(v, box.firstChild);
+    v.play().catch(() => {});
+    v.addEventListener('playing', () => { if (!v.classList.contains('on')) v.pause(); }, { once: true });   // wait for its turn
+    return v;
+  };
+  let cur = await load(0);   // starts loading right away
+  if (!cur) { ITEM_TR = null; return; }
+  const show = (v, i) => {
+    if (tr.dead) return;
+    tr.started = true;
+    v.classList.add('on'); v.play().catch(() => {});
+    const next = i < spots.length - 1 ? load(i + 1) : null;
+    tr.t = setTimeout(async () => {
+      const prev = v;
+      const nv = next && await next;
+      prev.classList.remove('on');   // fade out (the next one fades in over it)
+      setTimeout(() => { if (prev._off) prev._off(); try { prev.pause(); prev.removeAttribute('src'); prev.load(); } catch (e) {} prev.remove(); }, 1300);
+      if (nv && !tr.dead) show(nv, i + 1); else ITEM_TR = null;   // done: the picture is back
+    }, ITEM_SCENE_MS);
+  };
+  if (cur.readyState >= 3) show(cur, 0);
+  else { cur.addEventListener('canplay', () => { if (!tr.started) show(cur, 0); }, { once: true }); cur.addEventListener('playing', () => { if (!tr.started) show(cur, 0); }, { once: true }); }
+  setTimeout(() => { if (!tr.dead && !tr.started) itemTrailerStop(); }, 12000);   // never started
+}
 // owner: a button on the film page to switch its clip off (or back on) for everybody
 async function clipAdminButton(it) {
   const box = $('#clipadm'); if (!box) return;
@@ -1277,18 +1332,16 @@ async function clipAdminButton(it) {
   const full = await api(`/Users/${a.userId}/Items/${it.Id}`, { fresh: true }, a).catch(() => null);
   if (!full) return;
   const draw = () => {
-    const why = clipVerdict(full);
-    box.innerHTML = `<button class="btn" id="clipbtn">${why ? '▶️ تشغيل المقطع في الشريط' : '⛔ إيقاف المقطع في الشريط'}</button>${why && why !== 'موقوف من الأدمن' ? `<small class="cs" style="display:block;margin-top:6px">المقطع ما يطلع: ${esc(why)}</small>` : ''}`;
+    const why = (full.Tags || []).includes(CLIP_TAG) ? 'موقوف من الأدمن' : '';
+    box.innerHTML = `<button class="btn" id="clipbtn">${why ? '▶️ تشغيل الإعلان' : '⛔ إيقاف الإعلان'}</button>${why && why !== 'موقوف من الأدمن' ? `<small class="cs" style="display:block;margin-top:6px">الإعلان ما يطلع: ${esc(why)}</small>` : ''}`;
     $('#clipbtn').onclick = toggle;
   };
   const toggle = async () => {
     const b = $('#clipbtn'); b.disabled = true;
     const old = (full.Tags || []).slice();
-    const on = !!clipVerdict(full);   // switching it on?
-    let t = old.filter(x => x !== CLIP_TAG && x !== CLIP_ON);
-    full.Tags = t;
-    if (on && clipVerdict(full)) t.push(CLIP_ON);   // still blocked by rating: force it on
-    if (!on) { if (!clipVerdict(full)) t.push(CLIP_TAG); }
+    const on = old.includes(CLIP_TAG);   // switching it back on?
+    const t = old.filter(x => x !== CLIP_TAG && x !== CLIP_ON);
+    if (!on) t.push(CLIP_TAG);
     full.Tags = t;
     try { await api(`/Items/${it.Id}`, { method: 'POST', body: full }, a); CLIP_SKIP.delete(it.Id); draw(); }
     catch (x) { full.Tags = old; b.disabled = false; b.textContent = 'فشل: ' + x.message; }
@@ -1296,12 +1349,12 @@ async function clipAdminButton(it) {
   draw();
 }   // where last round's clip started, per film
 const CLIP_SKIP = new Set();   // films whose clip can't play (HEVC, too heavy): picture only
-async function heroClipSrc(slide) {
+async function heroClipSrc(slide, frac, pre, anyRating) {
   const k = +slide.dataset.srv, srv = servers[k] || S;
-  let it = await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources,Tags,OriginalLanguage`, {}, srv).catch(() => null);
+  let it = pre || await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources,Tags,OriginalLanguage`, {}, srv).catch(() => null);
   if (!it) return { why: 'ما لقيت الملف' };
   const no = await clipAllowed(it, srv);
-  if (no) return { why: no };
+  if (no && !(anyRating && no !== 'موقوف من الأدمن')) return { why: no };   // film page: any rating, only the owner's switch counts
   if (it && it.Type === 'Series') {   // a series: its newest episode
     const r = await api(`${U(srv)}/Items?ParentId=${it.Id}&IncludeItemTypes=Episode&Recursive=true&SortBy=DateCreated&SortOrder=Descending&Limit=1&Fields=MediaSources`, {}, srv).catch(() => null);
     it = r && r.Items && r.Items[0];
@@ -1315,14 +1368,15 @@ async function heroClipSrc(slide) {
   const ticks = it.RunTimeTicks || ms.RunTimeTicks || 0;
   // a different scene every round: somewhere between 15% and 80% of the film (no opening titles, no ending)
   const prev = CLIP_POS.get(slide.dataset.item) || 0;
-  let f = 0.15 + Math.random() * 0.65;
-  if (Math.abs(f - prev) < 0.12) f = f > 0.5 ? f - 0.3 : f + 0.3;   // not too close to last time's scene
+  let f = frac || 0.15 + Math.random() * 0.65;
+  if (!frac && Math.abs(f - prev) < 0.12) f = f > 0.5 ? f - 0.3 : f + 0.3;   // not too close to last time's scene
   CLIP_POS.set(slide.dataset.item, f);
   const start = Math.round(ticks * f);
   const sess = 'hero' + Date.now().toString(36);
   const q = `api_key=${srv.token}&DeviceId=${encodeURIComponent(deviceId)}&MediaSourceId=${ms.Id}&PlaySessionId=${sess}&Static=false&VideoCodec=h264&AudioCodec=aac&AudioBitrate=96000&MaxAudioChannels=2&AllowVideoStreamCopy=true&AllowAudioStreamCopy=false&EnableAutoStreamCopy=true&VideoBitrate=${Math.max(br, 4000000) + 2000000}&MaxStreamingBitrate=${Math.max(br, 4000000) + 3000000}&StartTimeTicks=${start}`;
   return { url: `${srv.server}/Videos/${it.Id}/stream.mp4?${q}`, srv, sess };
 }
+const BANNER_CLIPS = false;
 const CLIP_WAIT = 600;    // the picture alone, then the clip (the next film's clip is already loading by then)
 // a muted <video> for a slide's clip, loading straight away; shown only once it really plays
 function clipVideo(c, cls) {
@@ -1350,6 +1404,7 @@ function heroDropPre(h, keep) {
   h.querySelectorAll('.htr-pre').forEach(v => { if (v.parentNode === keep) return; if (v._off) v._off(); try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} v.remove(); });
 }
 function heroTrailer(h, slide) {
+  if (!BANNER_CLIPS) return;   // the banner shows covers only; the film's own page plays its trailer
   heroStopTrailer(h, 0, true);
   heroDropPre(h, slide);
   if (!slide || store.get('noTrailers')) return;
@@ -1889,6 +1944,7 @@ const VIEWS = {
         b.innerHTML = ICON.check + (on ? 'تعليم كمُشاهَد' : 'تمّت المشاهدة');
       };
       clipAdminButton(it);
+      itemTrailer(it);
       if (isSeries) {
         const seasons = (await api(`/Shows/${it.Id}/Seasons?UserId=${S.userId}&Fields=UserData,ChildCount`)).Items || [];
         const ss = $('#ss');
@@ -2127,6 +2183,9 @@ const VIEWS = {
     const list = async () => {
       $('#ulist').innerHTML = loading();
       [users, stat] = await Promise.all([adminUsers(), adminStatus()]);
+      // accounts from before: drop Jellyfin's signed-in-devices limit (the app counts online devices instead)
+      Promise.allSettled(users.flatMap(x => x.on.filter(o => o.u.Policy && o.u.Policy.MaxActiveSessions > 0)
+        .map(o => adminPolicy(o.a, o.u, { MaxActiveSessions: 0 }).then(() => { o.u.Policy.MaxActiveSessions = 0; })))).catch(() => {});
       // auto-stop accounts whose subscription is over
       const due = users.filter(x => isExpired(x.expires) && x.on.some(o => !(o.u.Policy && o.u.Policy.IsDisabled)));
       if (due.length) {
