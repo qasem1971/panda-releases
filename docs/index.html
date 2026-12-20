@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220205741">
+<meta name="build" content="20261220212524">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1240,11 +1240,68 @@ function heroStopTrailer(h, later, keepPre) {
 }
 /* the banner plays 5 s from the film itself (muted). The server copies the picture as it is (no re-encoding),
    so it costs the server almost nothing; it plays every time the film comes round again. */
-const CLIP_POS = new Map();   // where last round's clip started, per film
+const CLIP_POS = new Map();
+/* no clip for films that aren't family/teen rated, or that the owner switched off ("panda:noclip" tag) */
+const CLIP_TAG = 'panda:noclip', CLIP_ON = 'panda:clip';
+function clipRatingOk(r) {
+  r = String(r || '').trim().toUpperCase();
+  const ok = x => /^(G|PG|PG-13|TV-Y|TV-Y7|TV-Y7-FV|TV-G|TV-PG|TV-14|U|UC|PG12|PG-12|12A?|1[0-3]\+?|[0-9]\+?|ALL|AL|E|E10\+?|APPROVED|PASSED|K-?1[0-3]|K-?[0-9])$/.test(x);
+  return ok(r) || ok(r.replace(/^[A-Z]{2}[-: ]/, ''));
+}
+const isArabic = it => /[\u0600-\u06FF]/.test(String(it.Name || '') + String(it.SeriesName || '')) || /^ar/i.test(String(it.OriginalLanguage || ''));
+// '' = clip allowed, otherwise the reason it isn't
+function clipVerdict(it, tags) {
+  tags = tags || it.Tags || [];
+  if (tags.includes(CLIP_TAG)) return 'موقوف من الأدمن';
+  if (tags.includes(CLIP_ON)) return '';
+  const r = it.CustomRating || it.OfficialRating;
+  if (r) return clipRatingOk(r) ? '' : 'التصنيف ' + r;
+  return isArabic(it) ? '' : 'بدون تصنيف';   // unrated: Arabic TV is fine, foreign films aren't risked
+}
+async function clipAllowed(it, srv) {
+  if (it.Type === 'Episode' && it.SeriesId) {
+    const se = await api(`${U(srv)}/Items/${it.SeriesId}?Fields=Tags,OriginalLanguage`, {}, srv).catch(() => null);
+    if (se) return clipVerdict(Object.assign({}, se, { OfficialRating: it.OfficialRating || se.OfficialRating }), (it.Tags || []).concat(se.Tags || []));
+  }
+  return clipVerdict(it);
+}
+// owner: a button on the film page to switch its clip off (or back on) for everybody
+async function clipAdminButton(it) {
+  const box = $('#clipadm'); if (!box) return;
+  let a = ADMIN.find(x => migKey(x.server) === migKey(S.server));
+  if (!a) {
+    const me = await api(`/Users/${S.userId}`).catch(() => null);
+    if (me && me.Policy && me.Policy.IsAdministrator) a = S;
+  }
+  if (!a || !document.body.contains(box)) return;
+  const full = await api(`/Users/${a.userId}/Items/${it.Id}`, { fresh: true }, a).catch(() => null);
+  if (!full) return;
+  const draw = () => {
+    const why = clipVerdict(full);
+    box.innerHTML = `<button class="btn" id="clipbtn">${why ? '▶️ تشغيل المقطع في الشريط' : '⛔ إيقاف المقطع في الشريط'}</button>${why && why !== 'موقوف من الأدمن' ? `<small class="cs" style="display:block;margin-top:6px">المقطع ما يطلع: ${esc(why)}</small>` : ''}`;
+    $('#clipbtn').onclick = toggle;
+  };
+  const toggle = async () => {
+    const b = $('#clipbtn'); b.disabled = true;
+    const old = (full.Tags || []).slice();
+    const on = !!clipVerdict(full);   // switching it on?
+    let t = old.filter(x => x !== CLIP_TAG && x !== CLIP_ON);
+    full.Tags = t;
+    if (on && clipVerdict(full)) t.push(CLIP_ON);   // still blocked by rating: force it on
+    if (!on) { if (!clipVerdict(full)) t.push(CLIP_TAG); }
+    full.Tags = t;
+    try { await api(`/Items/${it.Id}`, { method: 'POST', body: full }, a); CLIP_SKIP.delete(it.Id); draw(); }
+    catch (x) { full.Tags = old; b.disabled = false; b.textContent = 'فشل: ' + x.message; }
+  };
+  draw();
+}   // where last round's clip started, per film
 const CLIP_SKIP = new Set();   // films whose clip can't play (HEVC, too heavy): picture only
 async function heroClipSrc(slide) {
   const k = +slide.dataset.srv, srv = servers[k] || S;
-  let it = await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources`, {}, srv).catch(() => null);
+  let it = await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources,Tags,OriginalLanguage`, {}, srv).catch(() => null);
+  if (!it) return { why: 'ما لقيت الملف' };
+  const no = await clipAllowed(it, srv);
+  if (no) return { why: no };
   if (it && it.Type === 'Series') {   // a series: its newest episode
     const r = await api(`${U(srv)}/Items?ParentId=${it.Id}&IncludeItemTypes=Episode&Recursive=true&SortBy=DateCreated&SortOrder=Descending&Limit=1&Fields=MediaSources`, {}, srv).catch(() => null);
     it = r && r.Items && r.Items[0];
@@ -1808,7 +1865,7 @@ const VIEWS = {
         if (pos > 0) html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="${pos}">${ICON.play}استكمال من ${esc(fmtTime(pos))}</button><button class="btn" data-play="${esc(it.Id)}" data-pos="0">من البداية</button>`;
         else html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="0">${ICON.play}تشغيل</button>`;
       }
-      html += `<button class="btn" id="watched" data-on="${ud.Played ? 1 : 0}">${ICON.check}${ud.Played ? 'تمّت المشاهدة' : 'تعليم كمُشاهَد'}</button></div>`;
+      html += `<button class="btn" id="watched" data-on="${ud.Played ? 1 : 0}">${ICON.check}${ud.Played ? 'تمّت المشاهدة' : 'تعليم كمُشاهَد'}</button><span id="clipadm"></span></div>`;
       if (nu) html += `<p class="cs nextline">التالي: <b>${esc(nu.Name || '')}</b>${nu.RunTimeTicks ? ' · ' + esc(fmtTime(nu.RunTimeTicks)) : ''}</p>`;
       if (it.Overview) html += `<p class="ov">${esc(it.Overview)}</p>`;
       let castHtml = '';
@@ -1831,6 +1888,7 @@ const VIEWS = {
         b.dataset.on = on ? '0' : '1';
         b.innerHTML = ICON.check + (on ? 'تعليم كمُشاهَد' : 'تمّت المشاهدة');
       };
+      clipAdminButton(it);
       if (isSeries) {
         const seasons = (await api(`/Shows/${it.Id}/Seasons?UserId=${S.userId}&Fields=UserData,ChildCount`)).Items || [];
         const ss = $('#ss');
