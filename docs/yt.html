@@ -12,8 +12,9 @@ function onYouTubeIframeAPIReady() {
   new YT.Player('p', { videoId: v, playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: start },
     events: { onReady: function (e) { e.target.mute(); e.target.playVideo(); },
               onStateChange: function (e) { tell(e.data); },
-              onError: function () { tell('err'); } } });
+              onError: function (e) { tell('err' + (e && e.data)); } } });
 }
 </script>
-<script src="https://www.youtube.com/iframe_api" onerror="tell('err')"></script>
+<script src="https://www.youtube.com/iframe_api" onerror="tell('err-load')"></script>
+<script>tell('page');</script>
 </body></html>
