@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220205031">
+<meta name="build" content="20261220205741">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -358,6 +358,7 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 #psub{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;box-sizing:border-box;padding:0 4% 0;text-align:center;white-space:pre-line;font-family:'SubNaskh','Noto Naskh Arabic',sans-serif;font-weight:700;font-size:22px;line-height:1.25;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,-1px -2px 0 #000,1px 2px 0 #000}#popt .delay{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}#popt .delay button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;width:54px;height:40px;font:inherit;font-size:20px}#popt .delay span{flex:1;text-align:center;font-size:15px}
 #popt{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#1d1d27;z-index:9;border-radius:18px 18px 0 0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -10px 40px #000a}#popt .pephd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}#popt h4{margin:6px 16px;color:#9c9cab;font-size:13px}#popt .opt{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:12px 18px;text-align:start}#popt .opt.on{color:var(--acc);font-weight:700}#popt .opt.on::after{content:'✓';margin-inline-start:auto}
 #pnext{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 70px);right:16px;z-index:2;background:#1d1d27ee;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px}#pnext button{background:var(--acc);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:#1a1002}#pnext .no{background:#ffffff22;color:#fff}
+#pwait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}#pwait .spin{margin:0;width:54px;height:54px;border-width:4px;border-color:#fff3;border-top-color:var(--acc)}
 .spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
 @keyframes s{to{transform:rotate(360deg)}}
 .empty{color:var(--dim);text-align:center;padding:40px 0}
@@ -382,6 +383,7 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
     <button class="ib" id="peps" aria-label="الحلقات" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M19 8v10H7"/></svg></button></div>
   <video id="video" playsinline controls autoplay preload="auto" crossorigin="anonymous"></video>
   <div id="psub" dir="auto"></div>
+  <div id="pwait" class="hide"><div class="spin"></div></div>
   <div id="pnext" class="hide"></div>
   <div id="popt" class="hide"><div class="pephd"><b>الصوت والترجمة</b><button class="ib" id="poptx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="poptb"></div></div>
   <aside id="pep" class="hide" dir="ltr"><div class="pephd"><b>الحلقات</b><button class="ib" id="pepx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pseas"></div><div id="plist"></div></aside>
@@ -2319,7 +2321,7 @@ async function setSrc(url) {
       const Hls = await loadHlsJs();
       if (Hls && Hls.isSupported()) {
         video.disableRemotePlayback = true;   // needed for Managed Media Source on iPhone
-        const h = new Hls({ startPosition: P.start > 5 ? P.start : -1, maxBufferLength: 40, backBufferLength: 30 });
+        const h = new Hls({ startPosition: P.start > 5 ? P.start : -1, maxBufferLength: 40, backBufferLength: 30, maxBufferHole: 1, nudgeMaxRetry: 10, fragLoadingMaxRetry: 6, fragLoadingRetryDelay: 800, manifestLoadingMaxRetry: 4 });
         let tries = 0;
         h.on(Hls.Events.ERROR, (ev, d) => {
           if (!d.fatal || !P || P.hlsObj !== h) return;
@@ -2482,6 +2484,38 @@ let subRaf = 0;
 const subLoop = () => { subTick(); subRaf = !video.paused && P ? requestAnimationFrame(subLoop) : 0; };
 video.addEventListener('playing', () => { if (!subRaf) subRaf = requestAnimationFrame(subLoop); });
 video.addEventListener('seeked', subTick);
+/* seeking: a spinner while the new part loads; if the picture stays frozen, nudge the player, then reload at that spot */
+let seekDog = 0, seekAt = 0;
+const pwait = on => { const el = document.getElementById('pwait'); if (el) el.classList.toggle('hide', !on); };
+function seekWatch() {
+  clearTimeout(seekDog);
+  if (!P) return;
+  seekAt = video.currentTime;
+  const t0 = video.currentTime;
+  seekDog = setTimeout(() => {
+    if (!P || video.paused || video.currentTime > t0 + 0.5) return;
+    if (P.hlsObj) {
+      try { P.hlsObj.stopLoad(); P.hlsObj.startLoad(t0); } catch (e) {}
+      seekDog = setTimeout(() => {
+        if (!P || video.paused || video.currentTime > t0 + 0.5) return;
+        try { P.hlsObj.recoverMediaError(); } catch (e) {}
+        seekDog = setTimeout(() => {   // still frozen: open the stream again from here
+          if (!P || video.paused || video.currentTime > t0 + 0.5) return;
+          P.start = t0; setSrc(P.src0).then(() => video.play().catch(() => {}));
+        }, 5000);
+      }, 4000);
+    } else {
+      seekDog = setTimeout(() => {
+        if (!P || video.paused || video.currentTime > t0 + 0.5) return;
+        const keep = t0; video.load(); video.addEventListener('loadedmetadata', () => { video.currentTime = keep; video.play().catch(() => {}); }, { once: true });
+      }, 4000);
+    }
+  }, 5000);
+}
+video.addEventListener('seeking', () => { pwait(true); seekWatch(); });
+video.addEventListener('waiting', () => pwait(true));
+['playing', 'seeked', 'pause', 'canplay'].forEach(ev => video.addEventListener(ev, () => { if (ev !== 'seeked' || !video.paused) { if (ev === 'playing' || ev === 'canplay' || ev === 'pause') pwait(false); } }));
+video.addEventListener('timeupdate', () => { if (!video.paused && video.currentTime > seekAt + 0.3) { pwait(false); clearTimeout(seekDog); } });
 function addSubTracks() {   // separate .vtt files: for direct play (no HLS), where the clocks match
   if (!P) return;
   [...video.querySelectorAll('track')].forEach(t => t.remove());
@@ -2592,6 +2626,7 @@ function report(kind, extra = {}) {
   api('/Sessions/Playing' + kind, { method: 'POST', body: Object.assign({ ItemId: P.id, MediaSourceId: P.ms, PlaySessionId: P.psid, PlayMethod: P.method, CanSeek: true, IsPaused: video.paused, PositionTicks: Math.floor((video.currentTime || 0) * TICK) }, extra) }).catch(() => {});
 }
 function closePlayer() {
+  clearTimeout(seekDog); pwait(false);
   if (!P) return;
   report('/Stopped');
   clearInterval(progT);
