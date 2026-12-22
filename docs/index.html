@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221015133">
+<meta name="build" content="20261222205400">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,7 +45,7 @@ h2{font-size:20px;font-weight:700;margin:22px 0 10px}
 .ph .ttl{position:absolute;inset:auto 8px 8px;font-weight:700;font-size:14px}
 .ph .bar{position:absolute;inset:auto 0 0;height:4px;background:#0008}
 .ph .bar i{display:block;height:100%;background:var(--acc)}
-.ph .done{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:13px}
+.ph .done{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:13px}
 .cn{font-size:13px;font-weight:500;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
@@ -80,7 +80,7 @@ html.rail main.admin #nf input{min-height:0;font-size:16px;padding:10px 12px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .seeall{background:none;border:0;color:var(--acc);font-size:14px;font-weight:700;min-height:44px;flex:none}
 html.tv h2.sechead .seeall{display:none}
-.lib.hasbg{background:linear-gradient(270deg,#0c0c0ef2 0%,#0c0c0ebb 45%,#0c0c0e44 100%),var(--bg) center/cover no-repeat;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px #000}
+.lib.hasbg{background:linear-gradient(90deg,#0c0c0ef2 0%,#0c0c0ebb 45%,#0c0c0e44 100%),var(--bg) center/cover no-repeat;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px #000}
 .lib.hasbg small{color:#e6dfd2}
 html.rail .lib.hasbg{min-height:118px}
 /* TV rows: about 7 posters across the screen with small even gaps, like the big streaming apps.
@@ -128,7 +128,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 .nhero .hs.on img{transform:scale(1)}
 .nhero .htr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s ease;background:#000;color-scheme:dark}.nhero .htr.on{opacity:1;visibility:visible}.nhero .htr-pre{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;pointer-events:none}.nhero .htr-old{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none}.nhero .trdbg{position:absolute;z-index:3;left:12px;top:12px;background:#000b;color:#ffd27a;font-size:13px;padding:4px 10px;border-radius:8px;pointer-events:none}
 .nhero .hs:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000e 0%,#000a 30%,#0000 62%),linear-gradient(to left,#000b 0%,#0000 55%)}
-.nhero .hi{position:absolute;z-index:1;inset:auto 0 0 0;padding:22px 24px 34px;display:grid;gap:6px;justify-items:start;max-width:640px}
+.nhero .hi{position:absolute;z-index:1;inset:auto 0 0 auto;padding:22px 24px 34px;display:grid;gap:6px;justify-items:end;text-align:right;max-width:640px}
 .nhero .hnew{background:var(--acc);color:#1a1002;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px}
 .nhero .hi b{font-size:clamp(22px,4.2vw,40px);line-height:1.15;text-shadow:0 2px 12px #000}
 .nhero .hi small{color:#ddd;font-size:14px}
@@ -139,13 +139,17 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 .nhero .hs:focus-visible .hbtn{background:var(--acc)}
 .nhero .hdots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .nhero .hdots i{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
-.nhero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.nhero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:right;animation:herobar 6s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nhero .hdots i.on{width:26px;background:#fff5;position:relative;overflow:hidden}.nhero .hdots i.on:after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:herobar 6s linear forwards}@keyframes herobar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:600px){.nhero{height:62vw;min-height:240px;margin-inline:-16px;border-radius:0}.nhero .hi{padding:16px 16px 30px}.nhero .hi p{display:none}}
-html.rail .nhero{height:72vh;width:100vw;margin:0 calc((100% - 100vw) / 2 + 38px) 8px 0;border-radius:0}
-html.rail body:has(#nav.hide) .nhero{margin-right:calc((100% - 100vw) / 2)}
-html.rail .nhero .hs:after{background:linear-gradient(to top,var(--bg,#0b0b0b) 0%,#000a 28%,#0000 60%),linear-gradient(to left,#000c 0%,#0000 50%)}
-html.rail .nhero .hi{padding:0 5vw 7vh 124px;max-width:52vw}
-html.rail .nhero .hdots{bottom:3vh}
+html.rail .nhero{height:100vh;width:100vw;margin:0 0 -36vh calc((100% - 100vw) / 2 - 38px);border-radius:0}
+/* TV: the picture fills the screen top to bottom; the first rows sit over its lower part */
+html.rail .nhero~*{position:relative;z-index:2}
+/* the focusable part of each slide stops where the rows begin, so the remote can move up to it again */
+html.rail .nhero .hs{bottom:36vh}html.rail .nhero .hs img,html.rail .nhero .hs .htr,html.rail .nhero .hs .htr-pre,html.rail .nhero .hs .htr-old{height:auto;bottom:-36vh}html.rail .nhero .hs:after{bottom:-36vh}
+html.rail body:has(#nav.hide) .nhero{margin-left:calc((100% - 100vw) / 2)}
+html.rail .nhero .hs:after{background:linear-gradient(to top,var(--bg,#0b0b0b) 0%,#000d 30%,#0006 50%,#0000 70%),linear-gradient(to left,#000c 0%,#0000 50%)}
+html.rail .nhero .hi{padding:0 5vw 5vh 0;max-width:46vw}
+html.rail .nhero .hdots{bottom:38vh}
 
 /* admin dashboard extras */
 .srvs .lib{margin-bottom:10px}.srvs .lib small{word-break:normal;overflow-wrap:anywhere}
@@ -379,16 +383,16 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 </nav>
 <div id="drawer" class="hide"><div class="dbg" data-close></div><aside class="dpanel" id="dpanel" dir="ltr"></aside></div>
 <div id="player" class="hide">
-  <div class="top"><button class="ib" id="pclose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="ptitle"></b>
-    <button class="ib" id="pzoom" aria-label="تكبير الصورة"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <button class="ib" id="popts" aria-label="الصوت والترجمة"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h2M11 11h6"/></svg></button>
-    <button class="ib" id="peps" aria-label="الحلقات" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M19 8v10H7"/></svg></button></div>
+  <div class="top"><button class="ib" id="pclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="ptitle"></b>
+    <button class="ib" id="pzoom" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" id="popts" aria-label="Audio & Subtitles"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h2M11 11h6"/></svg></button>
+    <button class="ib" id="peps" aria-label="Episodes" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M19 8v10H7"/></svg></button></div>
   <video id="video" playsinline controls autoplay preload="auto" crossorigin="anonymous"></video>
   <div id="psub" dir="auto"></div>
   <div id="pwait" class="hide"><div class="spin"></div></div>
   <div id="pnext" class="hide"></div>
-  <div id="popt" class="hide"><div class="pephd"><b>الصوت والترجمة</b><button class="ib" id="poptx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="poptb"></div></div>
-  <aside id="pep" class="hide" dir="ltr"><div class="pephd"><b>الحلقات</b><button class="ib" id="pepx" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pseas"></div><div id="plist"></div></aside>
+  <div id="popt" class="hide"><div class="pephd"><b>Audio & Subtitles</b><button class="ib" id="poptx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="poptb"></div></div>
+  <aside id="pep" class="hide" dir="ltr"><div class="pephd"><b>Episodes</b><button class="ib" id="pepx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pseas"></div><div id="plist"></div></aside>
 </div>
 <script>
 {
@@ -536,7 +540,7 @@ async function syncServers() {
 /* Libraries with the same (or nearly the same) name on different servers become one section,
    e.g. "Movies Arabic" + "Movie Arbic". Numbers must match exactly (2025 ≠ 2026). */
 let SECTIONS = [];
-// Section tiles ("الأقسام") on the home screen. Hidden for now - the side menu lists the sections.
+// Section tiles ("Sections") on the home screen. Hidden for now - the side menu lists the sections.
 // Set to true to bring them back.
 const SHOW_SECTION_TILES = false;
 function normName(n) {
@@ -712,7 +716,7 @@ async function loadNotices() {
   store.set('noticeSeen', seen);
   let el = document.getElementById('notice');
   if (!el) { el = document.createElement('div'); el.id = 'notice'; document.body.appendChild(el); }
-  el.innerHTML = show.map(n => `<div><span class="ni">📢</span><span dir="auto">${esc(n.text)}</span><button aria-label="إغلاق">✕</button></div>`).join('');
+  el.innerHTML = show.map(n => `<div><span class="ni">📢</span><span dir="auto">${esc(n.text)}</span><button aria-label="Close">✕</button></div>`).join('');
   el.querySelectorAll('button').forEach(b => { b.onclick = () => { b.parentNode.remove(); if (!el.children.length) el.remove(); }; });
   clearTimeout(loadNotices.t); loadNotices.t = setTimeout(() => el.remove(), 15000);
 }
@@ -724,50 +728,55 @@ let ADMIN = [];          // [{server, token, userId, serverName}]
 let ADMIN_FAILED = [];
 let ADMIN_X = [];        // servers added from the dashboard (not in the shipped list)
 let ADMIN_TPL = {};      // server -> 'all' | [library ids] given to clients
+let ADMIN_PEND = {};     // 'name|server' -> when the client's app was told to join that server (waiting for him to open it)
+const pendKey = (name, a) => String(name).toLowerCase() + '|' + migKey(a.server);
+let pendSaveT = 0;
+const pendSave = () => { clearTimeout(pendSaveT); pendSaveT = setTimeout(() => saveAdminMeta().catch(() => {}), 1500); };
 let ADMIN_CRED = null;
 async function adminLogin(user, pw) {
   const groups = await loadGroups(true);
   const urls = [...new Set(Object.values(groups).flat())];
-  if (!urls.length) throw new Error('لا توجد سيرفرات في القائمة');
+  if (!urls.length) throw new Error('No servers in the list');
   const res = await Promise.all(urls.map(async url => {
     const a = { server: url };
     try {
       const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: user, Pw: pw } }, a);
-      if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'ليس أدمن' };
+      if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'not an admin' };
       a.token = r.AccessToken; a.userId = r.User.Id; a.serverName = '';
       try { a.serverName = (await api('/System/Info', {}, a)).ServerName; } catch (x) {}
       return { ok: true, a };
-    } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'كلمة مرور خاطئة' : x.message }; }
+    } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'wrong password' : x.message }; }
   }));
   ADMIN = res.filter(r => r.ok).map(r => r.a);
   ADMIN_FAILED = res.filter(r => !r.ok);
   ADMIN_CRED = { user, pw };
   // the servers added from the dashboard, and the library choice per server
-  ADMIN_X = []; ADMIN_TPL = {};
+  ADMIN_X = []; ADMIN_TPL = {}; ADMIN_PEND = {};
   for (const a of ADMIN) {
     try {
       const p = await readPrefs(a, a.userId, true);
       JSON.parse(p.axsrv || '[]').forEach(u => { if (!ADMIN_X.includes(u)) ADMIN_X.push(u); });
       Object.assign(ADMIN_TPL, JSON.parse(p.atpl || '{}'));
+      Object.assign(ADMIN_PEND, JSON.parse(p.apend || '{}'));
     } catch (e) {}
   }
   const more = ADMIN_X.filter(u => !urls.includes(u));
   const res2 = await Promise.all(more.map(u => adminJoin(u, user, pw)));
   res2.forEach(r => { if (r.ok) ADMIN.push(r.a); else ADMIN_FAILED.push(r); });
-  if (!ADMIN.length) throw new Error('تعذّر دخول لوحة التحكم: ' + ADMIN_FAILED.map(r => r.why).join('، '));
+  if (!ADMIN.length) throw new Error('Couldn’t open the dashboard: ' + ADMIN_FAILED.map(r => r.why).join(', '));
 }
 async function adminJoin(url, user, pw) {
   const a = { server: url };
   try {
     const r = await api('/Users/AuthenticateByName', { method: 'POST', login: true, body: { Username: user, Pw: pw } }, a);
-    if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'ليس أدمن' };
+    if (!r.User || !r.User.Policy || !r.User.Policy.IsAdministrator) return { ok: false, url, why: 'not an admin' };
     a.token = r.AccessToken; a.userId = r.User.Id; a.serverName = '';
     try { a.serverName = (await api('/System/Info', {}, a)).ServerName; } catch (x) {}
     return { ok: true, a };
-  } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'كلمة مرور خاطئة' : x.message }; }
+  } catch (x) { return { ok: false, url, why: /401/.test(x.message) ? 'wrong password' : x.message }; }
 }
 async function saveAdminMeta() {
-  await Promise.allSettled(ADMIN.map(a => writePrefs(a, a.userId, { axsrv: JSON.stringify(ADMIN_X), atpl: JSON.stringify(ADMIN_TPL) })));
+  await Promise.allSettled(ADMIN.map(a => writePrefs(a, a.userId, { axsrv: JSON.stringify(ADMIN_X), atpl: JSON.stringify(ADMIN_TPL), apend: JSON.stringify(ADMIN_PEND) })));
 }
 const libId = v => String(v || '').replace(/-/g, '').toLowerCase();
 function folderPolicy(a) {
@@ -790,13 +799,15 @@ async function giveServer(x, a, ex) {
       const pw = tempPw();
       await setPassword(a, ex.Id, '', pw);
       if (others.length) await addMig({ on: others }, [a], pw);
+      ADMIN_PEND[pendKey(x.name, a)] = new Date().toISOString(); pendSave();
     }
   } else {
     const pw = tempPw();
     const p0 = ((others[0] || x.on[0] || {}).u || {}).Policy || {};
     const r = await adminCreate(x.name, pw, { sessions: x.devices || 0, bitrate: p0.RemoteClientBitrateLimit || 0, expires: x.expires }, [a]);
-    if (!r[0] || !r[0].ok) throw new Error((r[0] && r[0].why) || 'فشل');
+    if (!r[0] || !r[0].ok) throw new Error((r[0] && r[0].why) || 'Failed');
     if (others.length) await addMig({ on: others }, [a], pw);
+    ADMIN_PEND[pendKey(x.name, a)] = new Date().toISOString(); pendSave();
   }
   if (ADMIN_X.map(migKey).includes(migKey(a.server)) && others.length) await addXsrv({ on: others }, [a.server]);
 }
@@ -808,13 +819,13 @@ async function addXsrv(x, urls) {   // list the new servers in the client's pref
     await writePrefs(o.a, o.u.Id, { xsrv: JSON.stringify(l) });
   }));
 }
-// what is wrong with a client's accounts (see "فحص النواقص")
+// what is wrong with a client's accounts (see "Check for gaps")
 function issuesOf(x) {
   const out = [];
   if (!x.on.length) return out;
   for (const a of ADMIN) if (!x.on.some(o => o.a === a)) out.push({ t: 'missing', a });
   for (const o of x.on) {
-    if (!o.u.LastLoginDate && x.on.some(q => q.a !== o.a && q.u.LastLoginDate)) out.push({ t: 'nologin', a: o.a, o });
+    if (!o.u.LastLoginDate && x.on.some(q => q.a !== o.a && q.u.LastLoginDate) && !ADMIN_PEND[pendKey(x.name, o.a)]) out.push({ t: 'nologin', a: o.a, o });
     if (!foldersOk(o.a, o.u.Policy)) out.push({ t: 'libs', a: o.a, o });
   }
   const dis = x.on.filter(o => o.u.Policy && o.u.Policy.IsDisabled);
@@ -823,7 +834,7 @@ function issuesOf(x) {
   if (exps.size > 1) out.push({ t: 'exp' });
   return out;
 }
-const ISSUE_TXT = { missing: 'ناقص على', nologin: 'ما دخل على', libs: 'مكتبات مختلفة على', partly: 'موقوف في بعض السيرفرات', exp: 'تاريخ الانتهاء مختلف بين السيرفرات' };
+const ISSUE_TXT = { missing: 'missing on', nologin: 'never signed in on', libs: 'different libraries on', partly: 'suspended on some servers', exp: 'end date differs between servers' };
 async function fixClient(x) {
   for (const i of issuesOf(x)) {
     if (i.t === 'missing') await giveServer(x, i.a, null);
@@ -857,12 +868,12 @@ function freeSpace(stor) {
 }
 const gb = n => n >= 1099511627776 ? (n / 1099511627776).toFixed(1) + ' TB' : Math.round(n / 1073741824) + ' GB';
 function ago(iso) {
-  if (!iso) return 'ما دخل أبد';
+  if (!iso) return 'never';
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (m < 2) return 'الحين';
-  if (m < 60) return `قبل ${m} دقيقة`;
-  const h = Math.round(m / 60); if (h < 24) return `قبل ${h} ساعة`;
-  const d = Math.round(h / 24); return d < 60 ? `قبل ${d} يوم` : `قبل ${Math.round(d / 30)} شهر`;
+  if (m < 2) return 'now';
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60); if (h < 24) return `${h} h ago`;
+  const d = Math.round(h / 24); return d < 60 ? `${d} days ago` : `${Math.round(d / 30)} months ago`;
 }
 const adminName = a => a.serverName || a.server.replace(/^https?:\/\//, '');
 async function adminUsers() {
@@ -926,7 +937,7 @@ async function adminCreate(name, pw, o, only) {
       await adminPolicy(a, u, Object.assign(clientPolicy(o), folderPolicy(a), subPolicy({}, { expires: o.expires, devices: o.sessions })));
       await writePrefs(a, u.Id, { expires: o.expires || '', devices: o.sessions || 0, xsrv: ADMIN_X.length ? JSON.stringify(ADMIN_X) : '' }).catch(() => {});
       return { a, ok: true };
-    } catch (x) { return { a, ok: false, why: /400/.test(x.message) ? 'الاسم موجود أو غير صالح' : x.message }; }
+    } catch (x) { return { a, ok: false, why: /400/.test(x.message) ? 'Name already exists or is not valid' : x.message }; }
   }));
 }
 
@@ -943,9 +954,9 @@ function addMonths(fromIso, months) {
   const d = new Date(base); d.setMonth(d.getMonth() + months); return ymd(d);
 }
 function subText(iso) {
-  if (!iso) return 'بدون انتهاء';
+  if (!iso) return 'No end date';
   const n = daysLeft(iso);
-  return n < 0 ? `انتهى في ${iso}` : n === 0 ? `ينتهي اليوم (${iso})` : `ينتهي ${iso} — باقي ${n} يوم`;
+  return n < 0 ? `Ended ${iso}` : n === 0 ? `Ends today (${iso})` : `Ends ${iso} — ${n} days left`;
 }
 const prefsUrl = uid => `/DisplayPreferences/${SUB_ID}?userId=${uid}&client=sahra`;
 async function readPrefs(srv, uid, fresh) {
@@ -1079,7 +1090,7 @@ function subBanner() {
   const iso = store.get('expires') || '';
   if (!iso || isExpired(iso) || daysLeft(iso) > 5) return '';
   const n = daysLeft(iso);
-  return `<div style="background:#f5821f22;border:1px solid #f5821f66;border-radius:14px;padding:12px 14px;margin:6px 0 4px">⏳ اشتراكك ${n === 0 ? 'ينتهي اليوم' : `ينتهي بعد ${n} ${n === 1 ? 'يوم' : 'أيام'}`} — تواصل معنا للتجديد</div>`;
+  return `<div style="background:#f5821f22;border:1px solid #f5821f66;border-radius:14px;padding:12px 14px;margin:6px 0 4px">⏳ Your subscription ${n === 0 ? 'ends today' : `ends in ${n} ${n === 1 ? 'day' : 'days'}`} — contact us to renew</div>`;
 }
 const tagItems = (items, k) => (items || []).map(i => Object.assign(i, { _k: k }));
 function dedupe(items) {
@@ -1115,7 +1126,7 @@ async function apiRaw(path, opt = {}, srv = S) {
   try { r = await fetch(srv.server + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, signal: ctl ? ctl.signal : undefined }); }
   catch (e) { throw new Error(e && e.name === 'AbortError' ? 'timeout' : (e && e.message) || 'network'); }
   finally { clearTimeout(tm); }
-  if (r.status === 401 && srv.token && !opt.login) { if (sameSrv(srv, S)) logout(); throw new Error('انتهت الجلسة'); }
+  if (r.status === 401 && srv.token && !opt.login) { if (sameSrv(srv, S)) logout(); throw new Error('Session expired'); }
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.body = await r.text().catch(() => ''); throw e; }
   const t = await r.text();
   return t ? JSON.parse(t) : null;
@@ -1173,16 +1184,16 @@ const FIELDS = 'Fields=PrimaryImageAspectRatio,ProductionYear,Overview,UserData,
 function pandaSvg(px) { return `<img src="madar-logo.png" width="${px}" height="${px}" alt="" style="display:block">`; }
 const ICON = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
-  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>',
   logo: pandaSvg(26),
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
-const fmtTime = t => { if (!t) return ''; const m = Math.round(t / TICK / 60); return m >= 60 ? `${Math.floor(m/60)} س` + (m%60 ? ` ${m%60} د` : '') : `${m} د`; };
+const fmtTime = t => { if (!t) return ''; const m = Math.round(t / TICK / 60); return m >= 60 ? `${Math.floor(m/60)} h` + (m%60 ? ` ${m%60} min` : '') : `${m} min`; };
 
 function header(title, back) {
   const brand = !back && title === 'Panda';
-  return `<header${brand ? ' class="brand"' : ''}>${back ? `<button class="ib" data-back aria-label="رجوع">${ICON.back}</button>` : ''}<h1>${back ? '' : `<span class="logo">${ICON.logo}</span>`}${brand ? '<span class="wm" dir="ltr"><span class="pw">PH<span class="po">O</span>ENIX</span></span>' : esc(title)}</h1>${back ? '' : `<button class="ib menubtn" data-menu aria-label="القائمة">${ICON.menu}</button>`}</header>`;
+  return `<header${brand ? ' class="brand"' : ''}>${back ? `<button class="ib" data-back aria-label="Back">${ICON.back}</button>` : ''}<h1>${back ? '' : `<span class="logo">${ICON.logo}</span>`}${brand ? '<span class="wm" dir="ltr"><span class="pw">PH<span class="po">O</span>ENIX</span></span>' : esc(title)}</h1>${back ? '' : `<button class="ib menubtn" data-menu aria-label="Menu">${ICON.menu}</button>`}</header>`;
 }
 const loading = () => '<div class="spin"></div>';
 
@@ -1196,15 +1207,15 @@ function heroArt(it) {
 function heroHtml(items) {
   const list = (items || []).filter(heroArt).slice(0, 8);
   if (list.length < 2) return '';
-  const typeTxt = it => ({ Movie: 'فيلم', Series: 'مسلسل', Episode: 'حلقة جديدة' }[it.Type] || '');
-  return `<section id="hero" class="nhero" aria-label="الأحدث">${list.map((it, i) => {
+  const typeTxt = it => ({ Movie: 'Movie', Series: 'Series', Episode: 'New episode' }[it.Type] || '');
+  return `<section id="hero" class="nhero" aria-label="Latest">${list.map((it, i) => {
     const ep = it.Type === 'Episode';
     const name = ep ? (it.SeriesName || it.Name) : it.Name;
-    const meta = [typeTxt(it), ep ? `م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''}` : it.ProductionYear, it.CommunityRating ? '★ ' + (+it.CommunityRating).toFixed(1) : ''].filter(Boolean).join(' · ');
+    const meta = [typeTxt(it), ep ? `S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''}` : it.ProductionYear, it.CommunityRating ? '★ ' + (+it.CommunityRating).toFixed(1) : ''].filter(Boolean).join(' · ');
     const story = String(it.Overview || '').replace(/\s+/g, ' ').slice(0, 220);
     return `<button class="hs${i ? '' : ' on'}" tabindex="${i ? -1 : 0}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${it._k ?? -1}">
       <img alt="" decoding="async" ${i ? 'loading="lazy" ' : ''}src="${esc(heroArt(it))}">
-      <div class="hi"><span class="hnew">جديد</span><b dir="auto">${esc(name)}</b><small>${esc(meta)}</small>${story ? `<p dir="auto">${esc(story)}${it.Overview && it.Overview.length > 220 ? '…' : ''}</p>` : ''}<span class="hbtn">${ICON.play}التفاصيل</span></div></button>`;
+      <div class="hi"><span class="hnew">New</span><b dir="auto">${esc(name)}</b><small>${esc(meta)}</small>${story ? `<p dir="auto">${esc(story)}${it.Overview && it.Overview.length > 220 ? '…' : ''}</p>` : ''}<span class="hbtn">${ICON.play}Details</span></div></button>`;
   }).join('')}<div class="hdots">${list.map((_, i) => `<i class="${i ? '' : 'on'}" data-hd="${i}"></i>`).join('')}</div></section>`;
 }
 // the same moving banner at the top of a section page, with that section's newest additions
@@ -1224,7 +1235,7 @@ async function sectionHero(parts) {
 }
 /* trailer in the banner: after the picture shows for a moment, the film's trailer (YouTube, muted) plays for 5 s,
    then the banner moves on. It goes through our own page on GitHub Pages, because YouTube refuses pages with no web address
-   (the Android app runs from file://). If it doesn't start within 7 s, the picture just stays. */
+   (the Android app runs from file://). If it doesn’t start within 7 s, the picture just stays. */
 const TRAILER_MS = 8000;
 const trDebug = () => {};   // (status line removed)
 function heroStopTrailer(h, later, keepPre) {
@@ -1254,11 +1265,11 @@ const isArabic = it => /[\u0600-\u06FF]/.test(String(it.Name || '') + String(it.
 // '' = clip allowed, otherwise the reason it isn't
 function clipVerdict(it, tags) {
   tags = tags || it.Tags || [];
-  if (tags.includes(CLIP_TAG)) return 'موقوف من الأدمن';
+  if (tags.includes(CLIP_TAG)) return 'switched off by admin';
   if (tags.includes(CLIP_ON)) return '';
   const r = it.CustomRating || it.OfficialRating;
-  if (r) return clipRatingOk(r) ? '' : 'التصنيف ' + r;
-  return isArabic(it) ? '' : 'بدون تصنيف';   // unrated: Arabic TV is fine, foreign films aren't risked
+  if (r) return clipRatingOk(r) ? '' : 'Rated ' + r;
+  return isArabic(it) ? '' : 'not rated';   // unrated: Arabic TV is fine, foreign films aren't risked
 }
 async function clipAllowed(it, srv) {
   if (it.Type === 'Episode' && it.SeriesId) {
@@ -1332,8 +1343,8 @@ async function clipAdminButton(it) {
   const full = await api(`/Users/${a.userId}/Items/${it.Id}`, { fresh: true }, a).catch(() => null);
   if (!full) return;
   const draw = () => {
-    const why = (full.Tags || []).includes(CLIP_TAG) ? 'موقوف من الأدمن' : '';
-    box.innerHTML = `<button class="btn" id="clipbtn">${why ? '▶️ تشغيل الإعلان' : '⛔ إيقاف الإعلان'}</button>${why && why !== 'موقوف من الأدمن' ? `<small class="cs" style="display:block;margin-top:6px">الإعلان ما يطلع: ${esc(why)}</small>` : ''}`;
+    const why = (full.Tags || []).includes(CLIP_TAG) ? 'switched off by admin' : '';
+    box.innerHTML = `<button class="btn" id="clipbtn">${why ? '▶️ Turn trailer on' : '⛔ Turn trailer off'}</button>${why && why !== 'switched off by admin' ? `<small class="cs" style="display:block;margin-top:6px">Trailer hidden: ${esc(why)}</small>` : ''}`;
     $('#clipbtn').onclick = toggle;
   };
   const toggle = async () => {
@@ -1344,7 +1355,7 @@ async function clipAdminButton(it) {
     if (!on) t.push(CLIP_TAG);
     full.Tags = t;
     try { await api(`/Items/${it.Id}`, { method: 'POST', body: full }, a); CLIP_SKIP.delete(it.Id); draw(); }
-    catch (x) { full.Tags = old; b.disabled = false; b.textContent = 'فشل: ' + x.message; }
+    catch (x) { full.Tags = old; b.disabled = false; b.textContent = 'Failed: ' + x.message; }
   };
   draw();
 }   // where last round's clip started, per film
@@ -1352,19 +1363,19 @@ const CLIP_SKIP = new Set();   // films whose clip can't play (HEVC, too heavy):
 async function heroClipSrc(slide, frac, pre, anyRating) {
   const k = +slide.dataset.srv, srv = servers[k] || S;
   let it = pre || await api(`${U(srv)}/Items/${slide.dataset.item}?Fields=MediaSources,Tags,OriginalLanguage`, {}, srv).catch(() => null);
-  if (!it) return { why: 'ما لقيت الملف' };
+  if (!it) return { why: 'file not found' };
   const no = await clipAllowed(it, srv);
-  if (no && !(anyRating && no !== 'موقوف من الأدمن')) return { why: no };   // film page: any rating, only the owner's switch counts
+  if (no && !(anyRating && no !== 'switched off by admin')) return { why: no };   // film page: any rating, only the owner's switch counts
   if (it && it.Type === 'Series') {   // a series: its newest episode
     const r = await api(`${U(srv)}/Items?ParentId=${it.Id}&IncludeItemTypes=Episode&Recursive=true&SortBy=DateCreated&SortOrder=Descending&Limit=1&Fields=MediaSources`, {}, srv).catch(() => null);
     it = r && r.Items && r.Items[0];
   }
   const ms = it && it.MediaSources && it.MediaSources[0];
-  if (!ms) return { why: 'ما لقيت الملف' };
+  if (!ms) return { why: 'file not found' };
   const v = (ms.MediaStreams || []).find(x => x.Type === 'Video');
-  if (!v || !/^(h264|avc)/i.test(v.Codec || '')) return { why: 'الصورة ' + ((v && v.Codec) || '?') + ' (يحتاج تحويل)' };
+  if (!v || !/^(h264|avc)/i.test(v.Codec || '')) return { why: 'Video ' + ((v && v.Codec) || '?') + ' (needs conversion)' };
   const br = ms.Bitrate || v.BitRate || 0;
-  if (br > 16000000) return { why: 'الملف ثقيل ' + Math.round(br / 1e6) + 'Mbps' };
+  if (br > 16000000) return { why: 'File too heavy ' + Math.round(br / 1e6) + 'Mbps' };
   const ticks = it.RunTimeTicks || ms.RunTimeTicks || 0;
   // a different scene every round: somewhere between 15% and 80% of the film (no opening titles, no ending)
   const prev = CLIP_POS.get(slide.dataset.item) || 0;
@@ -1464,13 +1475,14 @@ document.addEventListener('click', e => {
   const d = e.target.closest && e.target.closest('#hero [data-hd]');
   if (d) { e.stopPropagation(); e.preventDefault(); const h = d.closest('#hero'); h._hold = Date.now() + 4000; heroGo(h, +d.dataset.hd); }
 }, true);
+document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#hero') && document.documentElement.classList.contains('rail')) window.scrollTo({ top: 0, behavior: 'smooth' }); });
 // TV remote: left/right change the picture while the banner has focus
 document.addEventListener('keydown', e => {
   const h = document.getElementById('hero');
   if (!h || !h.contains(document.activeElement) || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
   e.preventDefault(); e.stopImmediatePropagation();
   h._hold = Date.now() + 4000;
-  heroGo(h, e.key === 'ArrowLeft' ? 1 : -1, true);   // right-to-left layout
+  heroGo(h, e.key === 'ArrowRight' ? 1 : -1, true);
 }, true);
 // phone: swipe
 let heroX = null;
@@ -1480,14 +1492,14 @@ document.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - heroX; heroX = null;
   const h = document.getElementById('hero'); if (!h || Math.abs(dx) < 45) return;
   h._hold = Date.now() + 4000; h._swiped = Date.now();
-  heroGo(h, dx > 0 ? 1 : -1, true);
+  heroGo(h, dx < 0 ? 1 : -1, true);
 }, { passive: true });
 document.addEventListener('click', e => { const h = document.getElementById('hero'); if (h && h._swiped && Date.now() - h._swiped < 400 && h.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
 function card(it, wide) {
   let id = it.Id, tag = it.ImageTags?.Primary, type = 'Primary', name = it.Name, sub = it.ProductionYear || '';
   if (it.Type === 'Episode') {
     name = it.SeriesName || it.Name;
-    sub = `م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''} · ${it.Name}`;
+    sub = `S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''} · ${it.Name}`;
     if (wide) {
       if (it.ImageTags?.Primary) { id = it.Id; tag = it.ImageTags.Primary; }
       else if (it.ParentThumbItemId) { id = it.ParentThumbItemId; tag = it.ParentThumbImageTag; type = 'Thumb'; }
@@ -1505,7 +1517,7 @@ function card(it, wide) {
   const stag = '';
   return `<button class="card${wide ? ' wide' : ''}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${k}">
     <div class="ph">${hasImg ? `<img loading="lazy" decoding="async" alt="" src="${esc(img(id, type, tag, wide ? 300 : 330, srv))}">` : `<span class="ttl">${esc(name)}</span>`}
-    ${it.Type === 'Episode' && !wide ? `<span class="epb">م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''}</span>` : ''}
+    ${it.Type === 'Episode' && !wide ? `<span class="epb">S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''}</span>` : ''}
     ${pct ? `<div class="bar"><i style="width:${Math.min(100, +pct || 0)}%"></i></div>` : ''}
     ${ud.Played && it.Type !== 'Series' ? `<span class="done">${ICON.check}</span>` : ''}
     ${it.Type === 'Series' && ud.UnplayedItemCount ? `<span class="done" style="width:auto;padding:0 7px;border-radius:11px">${+ud.UnplayedItemCount}</span>` : ''}</div>
@@ -1647,11 +1659,11 @@ const VIEWS = {
     const codes = Object.keys(groups);
     app.innerHTML = `<div class="login"><form id="lf" autocomplete="on">
       <span class="logo">${pandaSvg(60)}</span>
-      <h1 dir="ltr" class="wordmark"><span class="pw">PH<span class="po">O</span>ENIX</span><span class="ps">CINEMATIC STREAMING</span></h1><p>سجّل دخولك لمشاهدة مكتبتك</p>
+      <h1 dir="ltr" class="wordmark"><span class="pw">PH<span class="po">O</span>ENIX</span><span class="ps">CINEMATIC STREAMING</span></h1><p>Sign in to watch your library</p>
 
-      <label>اسم المستخدم<input type="text" id="usr" dir="ltr" autocomplete="username" autocapitalize="off" required value="${esc(S.userName || '')}"></label>
-      <label>كلمة المرور<input type="password" id="pwd" dir="ltr" autocomplete="current-password"></label>
-      <button class="btn p" style="justify-content:center" id="go">دخول</button>
+      <label>Username<input type="text" id="usr" dir="ltr" autocomplete="username" autocapitalize="off" required value="${esc(S.userName || '')}"></label>
+      <label>Password<input type="password" id="pwd" dir="ltr" autocomplete="current-password"></label>
+      <button class="btn p" style="justify-content:center" id="go">Sign in</button>
       <div class="err" id="err"></div></form></div>`;
     $('#lf').onsubmit = async e => {
       e.preventDefault();
@@ -1659,7 +1671,7 @@ const VIEWS = {
       // no code to type: use the saved one (older installs) or the default group
       const link = store.get('link') || (groups.panda ? 'panda' : (Object.keys(groups)[0] || 'panda'));
       const user = $('#usr').value.trim(), pw = $('#pwd').value;
-      err.textContent = 'جارٍ الاتصال…'; btn.disabled = true;
+      err.textContent = 'Connecting…'; btn.disabled = true;
       try {
         const urls = await resolveLink(link, groups);
         if (!urls.length) throw new Error('nolink');
@@ -1681,13 +1693,13 @@ const VIEWS = {
           const bad401 = results.some(r => /401/.test(r.code || ''));
           const bad403 = results.some(r => /403/.test(r.code || ''));
           const e2 = new Error(bad403 ? 'blocked' : bad401 ? 'auth' : 'net');
-          if (!bad403) e2.detail = results.map((r, i) => (i + 1) + ': ' + (r.code || '؟')).join(' • ');
+          if (!bad403) e2.detail = results.map((r, i) => (i + 1) + ': ' + (r.code || '?')).join(' • ');
           throw e2;
         }
         // a Jellyfin administrator goes to the dashboard, not the library
         if (results.some(r => r.ok && r.admin)) {
           ADMIN = results.filter(r => r.ok && r.admin).map(r => r.srv);
-          ADMIN_FAILED = results.filter(r => !(r.ok && r.admin)).map(r => ({ url: r.srv.server, why: r.ok ? 'ليس أدمن' : (/401/.test(r.code || '') ? 'كلمة مرور خاطئة' : (r.code || 'تعذّر الاتصال')) }));
+          ADMIN_FAILED = results.filter(r => !(r.ok && r.admin)).map(r => ({ url: r.srv.server, why: r.ok ? 'not an admin' : (/401/.test(r.code || '') ? 'wrong password' : (r.code || 'can’t connect')) }));
           btn.disabled = false;
           go('admin', null, false);
           return;
@@ -1696,21 +1708,21 @@ const VIEWS = {
         if (busy) {
           // free the sessions we just opened and explain
           await Promise.all(good.map(g => api('/Sessions/Logout', { method: 'POST' }, g).catch(() => {})));
-          const e3 = new Error('inuse'); e3.detail = busy.others.join('، '); throw e3;
+          const e3 = new Error('inuse'); e3.detail = busy.others.join(', '); throw e3;
         }
         servers = good; saveServers();
         store.set('link', link);
         store.set('cred', { link, user, pw });
         const failed = results.length - good.length;
-        if (failed) store.set('loginNote', `تعذّر الدخول إلى ${failed} من ${results.length} سيرفرات`); else store.del('loginNote');
+        if (failed) store.set('loginNote', `Couldn’t sign in to ${failed} of ${results.length} servers`); else store.del('loginNote');
         useServer(good[0]);
       } catch (x) {
         btn.disabled = false;
-        err.textContent = x.message === 'inuse' ? `⚠️ هذا الحساب مستخدم حالياً على جهاز آخر${x.detail ? ' (' + x.detail + ')' : ''}.\nاقفل التطبيق هناك، وجرّب بعد دقيقتين.`
-          : x.message === 'blocked' ? 'حسابك موقوف أو مستخدم حالياً على جهاز آخر.\nإذا الحساب مفتوح على جهاز ثاني اقفله هناك وجرّب بعد دقيقتين، وإلا تواصل معنا.'
-          : x.message === 'auth' ? 'اسم المستخدم أو كلمة المرور غير صحيحة'
-          : x.message === 'nolink' ? 'تعذّر الوصول لقائمة السيرفرات. تأكد من اتصالك بالإنترنت.'
-          : 'تعذّر الوصول للسيرفر. تأكد من الرابط واتصالك بالإنترنت.' + (x.detail ? '\n' + x.detail : '');
+        err.textContent = x.message === 'inuse' ? `⚠️ This account is in use on another device${x.detail ? ' (' + x.detail + ')' : ''}.\nClose the app there and try again in two minutes.`
+          : x.message === 'blocked' ? 'Your account is suspended or in use on another device.\nIf it is open on another device, close it there and try again in two minutes; otherwise contact us.'
+          : x.message === 'auth' ? 'Wrong username or password'
+          : x.message === 'nolink' ? 'Couldn’t reach the server list. Check your internet connection.'
+          : 'Couldn’t reach the server. Check the address and your internet connection.' + (x.detail ? '\n' + x.detail : '');
       }
     };
   },
@@ -1741,21 +1753,21 @@ const VIEWS = {
       setNavSections(libs.map(l => ({ attr: `data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}"`, name: l.Name, ct: l.CollectionType || '' })));
       setNavBg(sectionBg({ parts: latest.map(x => ({ latest: x.items || [] })) }));
       let html = heroHtml(dedupe(latest.flatMap(x => x.items || []).sort(byAdded)));
-      html += row('متابعة المشاهدة', resume.Items);   // series poster, not the episode still
-      html += libs.length && SHOW_SECTION_TILES ? `<h2>المكتبات</h2><div class="libs">${libs.map(l => `<button class="lib" data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}">${esc(l.Name)}<small>${esc({movies:'أفلام',tvshows:'مسلسلات',boxsets:'مجموعات',homevideos:'فيديوهات'}[l.CollectionType] || 'مكتبة')}</small></button>`).join('')}</div>` : '';
-      html += latest.map(({ l, items }) => items && items.length ? `<h2>الأحدث في <b class="secname" dir="auto">${esc(l.Name)}</b></h2><div class="row">${items.map(i => card(i)).join('')}</div>` : '').join('');
-      m.innerHTML = subBanner() + (html || '<p class="empty">لا يوجد محتوى بعد</p>');
-    } catch (x) { m.innerHTML = `<p class="empty">تعذّر التحميل: ${esc(x.message)}</p>`; }
+      html += row('Continue Watching', resume.Items);   // series poster, not the episode still
+      html += libs.length && SHOW_SECTION_TILES ? `<h2>Libraries</h2><div class="libs">${libs.map(l => `<button class="lib" data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}">${esc(l.Name)}<small>${esc({movies:'Movies',tvshows:'Series',boxsets:'Collections',homevideos:'Videos'}[l.CollectionType] || 'Library')}</small></button>`).join('')}</div>` : '';
+      html += latest.map(({ l, items }) => items && items.length ? `<h2>Latest in <b class="secname" dir="auto">${esc(l.Name)}</b></h2><div class="row">${items.map(i => card(i)).join('')}</div>` : '').join('');
+      m.innerHTML = subBanner() + (html || '<p class="empty">Nothing here yet</p>');
+    } catch (x) { m.innerHTML = `<p class="empty">Couldn’t load: ${esc(x.message)}</p>`; }
   },
 
   inuse(busy) {
     $('#nav').classList.add('hide');
     app.innerHTML = `<div class="login"><div style="width:min(420px,100%);display:grid;gap:14px;background:var(--panel);padding:28px 22px;border-radius:22px;border:1px solid var(--line);text-align:center">
       <span class="logo" style="width:64px;height:64px;border-radius:18px;margin:0 auto">${pandaSvg(50)}</span>
-      <h1 style="margin:0;font-size:24px">الحساب مستخدم حالياً</h1>
-      <p class="cs" style="white-space:normal;margin:0">هذا الحساب مفتوح الآن على جهاز آخر${busy.others.length ? ': <b dir="auto">' + esc(busy.others.join('، ')) + '</b>' : ''}.<br>اقفل التطبيق هناك، وبعد دقيقتين اضغط «تحقّق مرة ثانية».</p>
-      <button class="btn p" id="recheck2" style="justify-content:center">تحقّق مرة ثانية</button>
-      <button class="btn" id="exout2" style="justify-content:center">تسجيل الخروج</button></div></div>`;
+      <h1 style="margin:0;font-size:24px">Account in use</h1>
+      <p class="cs" style="white-space:normal;margin:0">This account is open on another device right now${busy.others.length ? ': <b dir="auto">' + esc(busy.others.join(', ')) + '</b>' : ''}.<br>Close the app there, then press “Check again” in two minutes.</p>
+      <button class="btn p" id="recheck2" style="justify-content:center">Check again</button>
+      <button class="btn" id="exout2" style="justify-content:center">Sign out</button></div></div>`;
     $('#recheck2').onclick = () => go('home', null, false);
     $('#exout2').onclick = () => logout();
   },
@@ -1765,10 +1777,10 @@ const VIEWS = {
     const iso = store.get('expires') || '';
     app.innerHTML = `<div class="login"><div style="width:min(420px,100%);display:grid;gap:14px;background:var(--panel);padding:28px 22px;border-radius:22px;border:1px solid var(--line);text-align:center">
       <span class="logo" style="width:64px;height:64px;border-radius:18px;margin:0 auto">${pandaSvg(60)}</span>
-      <h1 style="margin:0;font-size:26px">انتهى اشتراكك</h1>
-      <p class="cs" style="white-space:normal;margin:0">انتهى الاشتراك في ${esc(iso)}. تواصل معنا لتجديده، وبعد التجديد اضغط «تحقّق مرة ثانية».</p>
-      <button class="btn p" id="recheck" style="justify-content:center">تحقّق مرة ثانية</button>
-      <button class="btn" id="exout" style="justify-content:center">تسجيل الخروج</button></div></div>`;
+      <h1 style="margin:0;font-size:26px">Your subscription has ended</h1>
+      <p class="cs" style="white-space:normal;margin:0">Your subscription ended on ${esc(iso)}. Contact us to renew it, then press “Check again”.</p>
+      <button class="btn p" id="recheck" style="justify-content:center">Check again</button>
+      <button class="btn" id="exout" style="justify-content:center">Sign out</button></div></div>`;
     $('#recheck').onclick = () => go('home', null, false);
     $('#exout').onclick = () => logout();
   },
@@ -1803,14 +1815,14 @@ const VIEWS = {
     SECTIONS = sections;
     setNavSections(sections.map((sec, i) => ({ attr: `data-merged="sec-${i}" data-name="${esc(sec.name)}"`, name: sec.name, ct: sec.ct })));
     setNavBg(sectionBg({ parts: sections.flatMap(sec => sec.parts) }));
-    const typeName = ct => ({ movies: 'أفلام', tvshows: 'مسلسلات', boxsets: 'مجموعات', homevideos: 'فيديوهات' }[ct] || 'قسم');
+    const typeName = ct => ({ movies: 'Movies', tvshows: 'Series', boxsets: 'Collections', homevideos: 'Videos' }[ct] || 'Section');
     let html = heroHtml(dedupe(sections.flatMap(sec => sec.parts.flatMap(pt => pt.latest || [])).sort(byAdded)));
-    html += row('متابعة المشاهدة', resume);
-    if (SHOW_SECTION_TILES) html += `<h2>الأقسام</h2><div class="libs">
+    html += row('Continue Watching', resume);
+    if (SHOW_SECTION_TILES) html += `<h2>Sections</h2><div class="libs">
       ${sections.map((sec, i) => { const bg = sectionBg(sec); return `<button class="lib${bg ? ' hasbg' : ''}" data-merged="sec-${i}" data-name="${esc(sec.name)}"${bg ? ` style="--bg:url('${esc(bg)}')"` : ''}>${esc(sec.name)}<small>${esc(typeName(sec.ct))}</small></button>`; }).join('')}</div>`;
     html += sections.map((sec, i) => {
       const items = dedupe(sec.parts.flatMap(pt => pt.latest).sort(byAdded)).slice(0, 20);
-      return items.length ? `<h2 class="sechead"><span>الأحدث في <b class="secname" dir="auto">${esc(sec.name)}</b></span><button class="seeall" tabindex="-1" data-merged="sec-${i}" data-name="${esc(sec.name)}">عرض الكل</button></h2><div class="row">${items.map(it => card(it)).join('')}</div>` : '';
+      return items.length ? `<h2 class="sechead"><span>Latest in <b class="secname" dir="auto">${esc(sec.name)}</b></span><button class="seeall" tabindex="-1" data-merged="sec-${i}" data-name="${esc(sec.name)}">See all</button></h2><div class="row">${items.map(it => card(it)).join('')}</div>` : '';
     }).join('');
     const fresh = subBanner() + html;
     store.set('homeHtml9', fresh);
@@ -1830,15 +1842,15 @@ const VIEWS = {
   },
 
   async merged(a) {
-    const sorts = { DateCreated: 'الأحدث إضافة', SortName: 'الاسم', PremiereDate: 'سنة الإصدار', CommunityRating: 'التقييم' };
+    const sorts = { DateCreated: 'Recently added', SortName: 'Name', PremiereDate: 'Release year', CommunityRating: 'Rating' };
     // parts: one entry per server library that belongs to this view
     let parts;
     if (a.type.startsWith('all-')) parts = servers.map((x, k) => ({ k, id: null, ct: a.type === 'all-Movie' ? 'movies' : 'tvshows' }));
     else parts = ((SECTIONS || [])[+a.type.slice(4)] || { parts: [] }).parts;
-    if (!parts.length) { app.innerHTML = header(a.name, true) + '<main><p class="empty">ارجع للرئيسية وافتح القسم من جديد</p></main>'; return; }
+    if (!parts.length) { app.innerHTML = header(a.name, true) + '<main><p class="empty">Go back home and open the section again</p></main>'; return; }
     const st = Object.assign({ sort: 'DateCreated', starts: parts.map(() => 0), totals: parts.map(() => Infinity), items: [] }, a.state || {});
     a.state = st;
-    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="Sort">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
     const cmp = {
       SortName: (x, y) => (x.SortName || x.Name || '').localeCompare(y.SortName || y.Name || ''),
       DateCreated: byAdded,
@@ -1859,9 +1871,9 @@ const VIEWS = {
         st.starts[j] += (r.Items || []).length; st.totals[j] = r.TotalRecordCount || 0;
       }));
       const list = dedupe(st.items.slice().sort(cmp[st.sort]));
-      $('#g').innerHTML = list.map(i => card(i)).join('') || '<p class="empty">فارغة</p>';
-      $('#cnt').textContent = list.length + ' عنصر' + (st.starts.some((v, k) => v < st.totals[k]) ? '+' : '');
-      $('#lm').innerHTML = st.starts.some((v, k) => v < st.totals[k]) ? '<button class="btn more" id="more">تحميل المزيد</button>' : '';
+      $('#g').innerHTML = list.map(i => card(i)).join('') || '<p class="empty">empty</p>';
+      $('#cnt').textContent = list.length + ' items' + (st.starts.some((v, k) => v < st.totals[k]) ? '+' : '');
+      $('#lm').innerHTML = st.starts.some((v, k) => v < st.totals[k]) ? '<button class="btn more" id="more">Load more</button>' : '';
       const mb = $('#more'); if (mb) mb.onclick = load;
     };
     $('#sort').onchange = e => { st.sort = e.target.value; st.starts = parts.map(() => 0); st.totals = parts.map(() => Infinity); st.items = []; load(); };
@@ -1871,19 +1883,19 @@ const VIEWS = {
   },
 
   async library(a) {
-    const sorts = { DateCreated: 'الأحدث إضافة', SortName: 'الاسم', PremiereDate: 'سنة الإصدار', CommunityRating: 'التقييم' };
+    const sorts = { DateCreated: 'Recently added', SortName: 'Name', PremiereDate: 'Release year', CommunityRating: 'Rating' };
     const st = Object.assign({ sort: 'DateCreated', start: 0, items: [] }, a.state || {});
     a.state = st;
-    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="ترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
+    app.innerHTML = header(a.name, true) + `<main><div id="shero"></div><div class="tools"><select id="sort" aria-label="Sort">${Object.entries(sorts).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="cs" id="cnt"></span></div><div class="grid" id="g"></div><div id="lm"></div></main>`;
     const types = { movies: 'Movie', tvshows: 'Series', boxsets: 'BoxSet' }[a.ct];
     const load = async () => {
       $('#lm').innerHTML = loading();
       const order = st.sort === 'SortName' ? 'Ascending' : 'Descending';
       const r = await api(`${U()}/Items?ParentId=${a.id}&SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${types ? 'IncludeItemTypes=' + types + '&Recursive=true' : ''}&${FIELDS}&StartIndex=${st.start}&Limit=60`);
       st.items = st.items.concat(r.Items || []); st.start = st.items.length; st.total = r.TotalRecordCount;
-      $('#g').innerHTML = st.items.map(i => card(i)).join('') || '<p class="empty">فارغة</p>';
-      $('#cnt').textContent = st.total + ' عنصر';
-      $('#lm').innerHTML = st.start < st.total ? '<button class="btn more" id="more">تحميل المزيد</button>' : '';
+      $('#g').innerHTML = st.items.map(i => card(i)).join('') || '<p class="empty">empty</p>';
+      $('#cnt').textContent = st.total + ' items';
+      $('#lm').innerHTML = st.start < st.total ? '<button class="btn more" id="more">Load more</button>' : '';
       const mb = $('#more'); if (mb) mb.onclick = load;
     };
     $('#sort').onchange = e => { st.sort = e.target.value; st.start = 0; st.items = []; load(); };
@@ -1908,27 +1920,27 @@ const VIEWS = {
         if (!nu) firstEp = ((await api(`/Shows/${it.Id}/Episodes?UserId=${S.userId}&Limit=1&${FIELDS}`).catch(() => null)) || {}).Items?.[0] || null;
       }
       const endY = it.EndDate ? new Date(it.EndDate).getFullYear() : 0;
-      const yrs = isSeries ? (it.ProductionYear ? (it.Status === 'Continuing' ? 'منذ ' + it.ProductionYear : endY && endY !== it.ProductionYear ? it.ProductionYear + ' - ' + endY : String(it.ProductionYear)) : '') : it.ProductionYear;
-      const meta = [yrs, isSeries && it.ChildCount ? (it.ChildCount === 1 ? 'موسم واحد' : it.ChildCount === 2 ? 'موسمان' : it.ChildCount + ' مواسم') : '', it.OfficialRating, !isSeries && it.RunTimeTicks && fmtTime(it.RunTimeTicks), it.CommunityRating && '★ ' + it.CommunityRating.toFixed(1), (it.Genres || []).slice(0, 3).join('، ')].filter(Boolean);
-      const statusTag = isSeries && it.Status ? `<span class="stag ${it.Status === 'Continuing' ? 'live' : ''}">${it.Status === 'Continuing' ? 'مستمر' : 'منتهي'}</span>` : '';
+      const yrs = isSeries ? (it.ProductionYear ? (it.Status === 'Continuing' ? 'Since ' + it.ProductionYear : endY && endY !== it.ProductionYear ? it.ProductionYear + ' - ' + endY : String(it.ProductionYear)) : '') : it.ProductionYear;
+      const meta = [yrs, isSeries && it.ChildCount ? (it.ChildCount === 1 ? '1 season' : it.ChildCount === 2 ? '2 seasons' : it.ChildCount + ' seasons') : '', it.OfficialRating, !isSeries && it.RunTimeTicks && fmtTime(it.RunTimeTicks), it.CommunityRating && '★ ' + it.CommunityRating.toFixed(1), (it.Genres || []).slice(0, 3).join(', ')].filter(Boolean);
+      const statusTag = isSeries && it.Status ? `<span class="stag ${it.Status === 'Continuing' ? 'live' : ''}">${it.Status === 'Continuing' ? 'Ongoing' : 'Ended'}</span>` : '';
       const playable = it.MediaType === 'Video' || ['Movie','Episode','Video','MusicVideo'].includes(it.Type);
       let html = `<div class="hero" style="${bd ? `background-image:url('${esc(bd)}')` : ''}"><div class="dt">
         <div class="ph">${it.ImageTags?.Primary ? `<img alt="" src="${esc(img(it.Id, 'Primary', it.ImageTags.Primary))}">` : ''}</div>
-        <div>${it.SeriesName ? `<div class="cs">${esc(it.SeriesName)} · م${esc(it.ParentIndexNumber)} ح${esc(it.IndexNumber)}</div>` : ''}<h1>${esc(it.Name)}</h1><div class="meta">${statusTag}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></div>`;
+        <div>${it.SeriesName ? `<div class="cs">${esc(it.SeriesName)} · S${esc(it.ParentIndexNumber)} E${esc(it.IndexNumber)}</div>` : ''}<h1>${esc(it.Name)}</h1><div class="meta">${statusTag}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></div>`;
       html += '<div class="acts">';
       if (playable && !isSeries) {
-        if (pos > 0) html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="${pos}">${ICON.play}استكمال من ${esc(fmtTime(pos))}</button><button class="btn" data-play="${esc(it.Id)}" data-pos="0">من البداية</button>`;
-        else html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="0">${ICON.play}تشغيل</button>`;
+        if (pos > 0) html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="${pos}">${ICON.play}Resume from ${esc(fmtTime(pos))}</button><button class="btn" data-play="${esc(it.Id)}" data-pos="0">From the start</button>`;
+        else html += `<button class="btn p" data-play="${esc(it.Id)}" data-pos="0">${ICON.play}Play</button>`;
       }
-      html += `<button class="btn" id="watched" data-on="${ud.Played ? 1 : 0}">${ICON.check}${ud.Played ? 'تمّت المشاهدة' : 'تعليم كمُشاهَد'}</button><span id="clipadm"></span></div>`;
-      if (nu) html += `<p class="cs nextline">التالي: <b>${esc(nu.Name || '')}</b>${nu.RunTimeTicks ? ' · ' + esc(fmtTime(nu.RunTimeTicks)) : ''}</p>`;
+      html += `<button class="btn" id="watched" data-on="${ud.Played ? 1 : 0}">${ICON.check}${ud.Played ? 'Watched' : 'Mark as watched'}</button><span id="clipadm"></span></div>`;
+      if (nu) html += `<p class="cs nextline">Next: <b>${esc(nu.Name || '')}</b>${nu.RunTimeTicks ? ' · ' + esc(fmtTime(nu.RunTimeTicks)) : ''}</p>`;
       if (it.Overview) html += `<p class="ov">${esc(it.Overview)}</p>`;
       let castHtml = '';
       const people = (it.People || []).filter(p => ['Actor', 'Director', 'GuestStar'].includes(p.Type));
       const crew = people.filter(p => p.Type === 'Director').concat(people.filter(p => p.Type !== 'Director')).slice(0, 30);
-      if (crew.length) castHtml += `<h2>فريق العمل</h2><div class="row cast">${crew.map(pp => {
+      if (crew.length) castHtml += `<h2>Cast & Crew</h2><div class="row cast">${crew.map(pp => {
         const initials = String(pp.Name || '?').split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase();
-        const role = pp.Type === 'Director' ? 'إخراج' : (pp.Role || '');
+        const role = pp.Type === 'Director' ? 'Director' : (pp.Role || '');
         return `<button class="person" data-person="${esc(pp.Id)}" data-name="${esc(pp.Name)}">
           <div class="face">${pp.PrimaryImageTag ? `<img loading="lazy" alt="" src="${esc(img(pp.Id, 'Primary', pp.PrimaryImageTag, 300))}">` : `<span>${esc(initials)}</span>`}</div>
           <div class="cn" dir="auto">${esc(pp.Name)}</div><div class="cs" dir="auto">${esc(role)}</div></button>`;
@@ -1941,7 +1953,7 @@ const VIEWS = {
         const b = e.currentTarget, on = b.dataset.on === '1';
         await api(`${U()}/PlayedItems/${it.Id}`, { method: on ? 'DELETE' : 'POST' }).catch(() => {});
         b.dataset.on = on ? '0' : '1';
-        b.innerHTML = ICON.check + (on ? 'تعليم كمُشاهَد' : 'تمّت المشاهدة');
+        b.innerHTML = ICON.check + (on ? 'Mark as watched' : 'Watched');
       };
       clipAdminButton(it);
       itemTrailer(it);
@@ -1958,12 +1970,12 @@ const VIEWS = {
             const thumb = tag ? img(e.Id, 'Primary', tag, 360) : (it.BackdropImageTags?.length ? img(it.Id, 'Backdrop', it.BackdropImageTags[0], 360) : '');
             return `<button class="ep2${isNext ? ' next' : ''}${u2.Played ? ' seen' : ''}" data-play="${esc(e.Id)}" data-pos="${u2.PlaybackPositionTicks || 0}">
               <div class="ph">${thumb ? `<img loading="lazy" decoding="async" alt="" src="${esc(thumb)}">` : ''}
-                <span class="num">ح${esc(e.IndexNumber ?? '')}</span>
+                <span class="num">E${esc(e.IndexNumber ?? '')}</span>
                 <span class="pl">${ICON.play}</span>
                 ${p ? `<div class="bar"><i style="width:${Math.min(100, +p || 0)}%"></i></div>` : ''}${u2.Played ? `<span class="done">${ICON.check}</span>` : ''}</div>
-              <div class="eb">${isNext ? '<span class="tagnext">التالي</span>' : ''}<b dir="auto">${esc(e.Name)}</b>
+              <div class="eb">${isNext ? '<span class="tagnext">Next</span>' : ''}<b dir="auto">${esc(e.Name)}</b>
                 <span class="cs">${e.RunTimeTicks ? esc(fmtTime(e.RunTimeTicks)) : ''}</span></div></button>`;
-          }).join('') || '<p class="empty">لا توجد حلقات</p>';
+          }).join('') || '<p class="empty">No episodes</p>';
           if (focusNext) { const n = $('#eps .ep2.next'); if (n) setTimeout(() => n.scrollIntoView({ block: 'nearest', inline: 'nearest' }), 50); }
         };
         ss.innerHTML = seasons.map(se => {
@@ -1989,13 +2001,13 @@ const VIEWS = {
       const r = await api(`${U()}/Items?PersonIds=${a.id}&Recursive=true&IncludeItemTypes=Movie,Series&SortBy=ProductionYear,SortName&SortOrder=Descending&${FIELDS}&Limit=200`);
       const k = idxOf(S);
       const items = (r.Items || []).map(i => Object.assign(i, { _k: k }));
-      $('#m').innerHTML = `<p class="cs">${items.length} عمل</p>` + (items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">لا توجد أعمال في المكتبة</p>');
+      $('#m').innerHTML = `<p class="cs">${items.length} titles</p>` + (items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">Nothing in this library</p>');
     } catch (x) { $('#m').innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
   },
 
   search() {
     $('#nav').classList.remove('hide');
-    app.innerHTML = header('بحث') + `<main><input type="search" id="q" placeholder="ابحث عن فيلم أو مسلسل…" style="width:100%" enterkeyhint="search"><div id="res" style="margin-top:16px"></div></main>`;
+    app.innerHTML = header('Search') + `<main><input type="search" id="q" placeholder="Search for a movie or series…" style="width:100%" enterkeyhint="search"><div id="res" style="margin-top:16px"></div></main>`;
     let t;
     $('#q').oninput = e => {
       clearTimeout(t);
@@ -2007,7 +2019,7 @@ const VIEWS = {
         const all = await Promise.all(list.map((srv, k) => api(`${U(srv)}/Items?searchTerm=${encodeURIComponent(v)}&IncludeItemTypes=Movie,Series,Episode&Recursive=true&${FIELDS}&Limit=48`, {}, srv)
           .then(r => unifiedOn() ? tagItems(r.Items, k) : (r.Items || [])).catch(() => [])));
         const items = dedupe(all.flat());
-        $('#res').innerHTML = items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">لا نتائج</p>';
+        $('#res').innerHTML = items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">No results</p>';
       }, 350);
     };
     $('#q').focus();
@@ -2017,30 +2029,30 @@ const VIEWS = {
     $('#nav').classList.add('hide');
     if (!ADMIN.length) return go('login', null, false);
     const sel = (id, opts, v) => `<select id="${id}" style="width:100%">${opts.map(([val, l]) => `<option value="${val}"${String(val) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
-    app.innerHTML = `<header><h1><span class="logo">${ICON.logo}</span>لوحة التحكم</h1><button class="btn" id="aout">خروج</button></header>
+    app.innerHTML = `<header><h1><span class="logo">${ICON.logo}</span>Dashboard</h1><button class="btn" id="aout">Sign out</button></header>
       <main class="admin">
       <div class="ahead">
-      <p class="cs" id="aconn" style="white-space:normal">متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${esc(ADMIN.map(adminName).join('، '))}${ADMIN_FAILED.length ? ` — <span style="color:#ff8a98">تعذّر: ${esc(ADMIN_FAILED.map(r => r.url.replace(/^https?:\/\//, '') + ' (' + r.why + ')').join('، '))}</span>` : ''}</p>
-      ${window.SahraNative && window.SahraNative.setBeta ? `<label class="toggle" style="display:flex;gap:10px;align-items:center;margin:6px 0 4px"><input type="checkbox" id="beta"> <span>هذا الجهاز يستلم <b>النسخ التجريبية</b> قبل العملاء</span></label>` : ''}
+      <p class="cs" id="aconn" style="white-space:normal">Connected to ${ADMIN.length} of ${ADMIN.length + ADMIN_FAILED.length} servers: ${esc(ADMIN.map(adminName).join(', '))}${ADMIN_FAILED.length ? ` — <span style="color:#ff8a98">Failed: ${esc(ADMIN_FAILED.map(r => r.url.replace(/^https?:\/\//, '') + ' (' + r.why + ')').join(', '))}</span>` : ''}</p>
+      ${window.SahraNative && window.SahraNative.setBeta ? `<label class="toggle" style="display:flex;gap:10px;align-items:center;margin:6px 0 4px"><input type="checkbox" id="beta"> <span>This device gets <b>beta versions</b> before clients</span></label>` : ''}
       </div>
       <form id="nf" class="login" style="min-height:0;display:block;margin:10px 0"><div style="display:grid;gap:12px;background:var(--panel);padding:18px;border-radius:18px;border:1px solid var(--line)">
-        <b style="font-size:18px">إضافة عميل جديد</b>
-        <label>اسم المستخدم<input type="text" id="nn" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
-        <label>كلمة المرور<input type="text" id="np" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
-        <label>مدة الاشتراك${sel('nd', [[1, 'شهر'], [3, '3 شهور'], [6, '6 شهور'], [12, 'سنة'], [0, 'بدون انتهاء']], store.get('aDur') ?? 1)}</label>
+        <b style="font-size:18px">New client</b>
+        <label>Username<input type="text" id="nn" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
+        <label>Password<input type="text" id="np" dir="ltr" autocapitalize="off" autocorrect="off" required></label>
+        <label>Subscription${sel('nd', [[1, '1 month'], [3, '3 months'], [6, '6 months'], [12, '1 year'], [0, 'No end date']], store.get('aDur') ?? 1)}</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <label>أجهزة في نفس الوقت${sel('ns', [[1, 'جهاز واحد'], [2, 'جهازين'], [3, '3 أجهزة'], [5, '5 أجهزة'], [0, 'بدون حد']], store.get('aSess') ?? 1)}</label>
-          <label>حد السرعة${sel('nb', [[0, 'بدون حد'], [40000000, '40 Mbps'], [20000000, '20 Mbps'], [10000000, '10 Mbps'], [6000000, '6 Mbps']], store.get('aBr') ?? 0)}</label>
+          <label>Devices at once${sel('ns', [[1, '1 device'], [2, '2 devices'], [3, '3 devices'], [5, '5 devices'], [0, 'No limit']], store.get('aSess') ?? 1)}</label>
+          <label>Speed limit${sel('nb', [[0, 'No limit'], [40000000, '40 Mbps'], [20000000, '20 Mbps'], [10000000, '10 Mbps'], [6000000, '6 Mbps']], store.get('aBr') ?? 0)}</label>
         </div>
-        <button class="btn p" style="justify-content:center" id="nbtn">إنشاء على كل السيرفرات</button>
+        <button class="btn p" style="justify-content:center" id="nbtn">Create on all servers</button>
         <div id="nres" class="cs" style="white-space:pre-line"></div>
       </div></form>
-      <div class="sechead acol"><h2>السيرفرات</h2><button class="seeall" id="addsrv">+ إضافة سيرفر جديد</button></div>
+      <div class="sechead acol"><h2>Servers</h2><button class="seeall" id="addsrv">+ Add a new server</button></div>
       <div id="srvs" class="acol srvs">${loading()}</div>
-      <div class="acol atools"><button class="btn p" id="chk">🔍 فحص النواقص</button><button class="btn" id="bcast">📢 رسالة لكل العملاء</button><button class="btn" id="csv">⬇️ تصدير Excel</button></div>
-      <div class="sechead acol"><h2>العملاء <span class="cs" id="ucount"></span></h2><button class="seeall" id="rel">تحديث</button></div>
+      <div class="acol atools"><button class="btn p" id="chk">🔍 Check for gaps</button><button class="btn" id="bcast">📢 Message all clients</button><button class="btn" id="csv">⬇️ Export to Excel</button></div>
+      <div class="sechead acol"><h2>Clients <span class="cs" id="ucount"></span></h2><button class="seeall" id="rel">Refresh</button></div>
       <div class="acol chips" id="uf"></div>
-      <input type="search" id="uq" class="acol" placeholder="بحث عن عميل…" style="width:100%;margin-bottom:10px">
+      <input type="search" id="uq" class="acol" placeholder="Search clients…" style="width:100%;margin-bottom:10px">
       <div id="bulk" class="acol bulk" style="display:none"></div>
       <div id="ulist" class="acol">${loading()}</div>
       <div id="modal"></div>
@@ -2060,12 +2072,12 @@ const VIEWS = {
       if (!name || !pw) return;
       store.set('aSess', +$('#ns').value); store.set('aBr', +$('#nb').value); store.set('aDur', +$('#nd').value);
       const o = opts();
-      $('#nbtn').disabled = true; $('#nres').textContent = 'جارٍ الإنشاء…';
+      $('#nbtn').disabled = true; $('#nres').textContent = 'Creating…';
       const res = await adminCreate(name, pw, o);
       $('#nbtn').disabled = false;
       const ok = res.filter(r => r.ok).length;
       $('#nres').innerHTML = res.map(r => `${r.ok ? '✅' : '❌'} ${esc(adminName(r.a))}${r.ok ? '' : ' — ' + esc(r.why)}`).join('<br>') +
-        (ok ? `<br><br><b>أرسل للعميل:</b><br><span dir="ltr" style="display:inline-block;text-align:left">المستخدم: ${esc(name)}<br>كلمة المرور: ${esc(pw)}<br>${esc(subText(o.expires))}</span>` : '');
+        (ok ? `<br><br><b>Send to the client:</b><br><span dir="ltr" style="display:inline-block;text-align:left">Username: ${esc(name)}<br>Password: ${esc(pw)}<br>${esc(subText(o.expires))}</span>` : '');
       if (ok === res.length) { $('#nn').value = ''; $('#np').value = ''; }
       list();
     };
@@ -2078,14 +2090,14 @@ const VIEWS = {
     const shell = (title, body, btns) => `<div class="amodal"><div><b style="font-size:18px">${title}</b>${body}<div class="err" id="merr"></div><div class="acts" style="margin:0">${btns}</div></div></div>`;
     const closeM = () => { $('#modal').innerHTML = ''; };
     const modal = (title, body, okText, onOk) => {
-      $('#modal').innerHTML = shell(title, body, `<button class="btn p" id="mok">${okText}</button><button class="btn" id="mno">إلغاء</button>`);
+      $('#modal').innerHTML = shell(title, body, `<button class="btn p" id="mok">${okText}</button><button class="btn" id="mno">Cancel</button>`);
       $('#mno').onclick = closeM;
       $('#mok').onclick = async () => { $('#mok').disabled = true; try { await onOk(); closeM(); list(); } catch (x) { $('#merr').textContent = x.message; $('#mok').disabled = false; } };
     };
     // a job over many clients: progress bar, then a report with "try again" for the ones that failed
     const runJob = (title, items, label, work, after) => {
       $('#modal').innerHTML = shell(title, `<progress id="jp" max="${items.length}" value="0" style="width:100%;height:14px"></progress><p class="cs" id="jt">0 / ${items.length}</p><div id="jr" class="cs" style="white-space:normal;max-height:42vh;overflow:auto;line-height:1.7"></div>`,
-        `<button class="btn p" id="jretry" style="display:none">إعادة المحاولة للفاشلين</button><button class="btn" id="jclose" disabled>انتظر…</button>`);
+        `<button class="btn p" id="jretry" style="display:none">Retry the failed ones</button><button class="btn" id="jclose" disabled>Please wait…</button>`);
       (async () => {
         const fails = []; let n = 0;
         for (const it of items) {
@@ -2093,10 +2105,10 @@ const VIEWS = {
           $('#jp').value = ++n; $('#jt').textContent = `${n} / ${items.length}`;
         }
         $('#jr').innerHTML = fails.length
-          ? `✅ تم: ${items.length - fails.length}<br>❌ فشل: ${fails.length}<br>` + fails.map(f => `<span dir="auto">${esc(label(f.it))}</span> — ${esc(f.why)}`).join('<br>')
-          : `✅ تم الكل (${items.length})`;
+          ? `✅ Done: ${items.length - fails.length}<br>❌ Failed: ${fails.length}<br>` + fails.map(f => `<span dir="auto">${esc(label(f.it))}</span> — ${esc(f.why)}`).join('<br>')
+          : `✅ All done (${items.length})`;
         if (after) await after().catch(() => {});
-        $('#jclose').disabled = false; $('#jclose').textContent = 'إغلاق';
+        $('#jclose').disabled = false; $('#jclose').textContent = 'Close';
         $('#jclose').onclick = () => { closeM(); list(); };
         if (fails.length) { $('#jretry').style.display = ''; $('#jretry').onclick = () => runJob(title, fails.map(f => f.it), label, work, after); }
       })();
@@ -2108,20 +2120,28 @@ const VIEWS = {
         x.seen = x.on.map(o => o.u.LastActivityDate || '').sort().pop() || '';
         x.devs = stat.res.flatMap(r => r.dev.filter(d => ids.has(d.LastUserId)).map(d => ({ d, a: r.a }))).sort((p, q) => String(q.d.DateLastActivity || '').localeCompare(String(p.d.DateLastActivity || '')));
         x.play = stat.res.flatMap(r => r.sess.filter(se => ids.has(se.UserId) && se.NowPlayingItem).map(se => ({ se, a: r.a })));
+        // servers his app was told to join: done once he signs in there; until then "waiting"
+        x.pending = [];
+        for (const o of x.on) {
+          const k = pendKey(x.name, o.a);
+          if (!ADMIN_PEND[k]) continue;
+          if (o.u.LastLoginDate) { delete ADMIN_PEND[k]; pendSave(); } else x.pending.push(o.a);
+        }
+        x.otherApp = !!(x.devs && x.devs.length && x.devs.every(d => d.d.AppName && d.d.AppName !== 'Panda'));
         x.issues = issuesOf(x);
       }
     };
     const devName = d => `${d.Name || ''} · ${d.AppName === 'Panda' ? 'Phoenix' : (d.AppName || '')} ${d.AppVersion && d.AppVersion !== '1.0.0' ? d.AppVersion : ''}`.trim();
     const FILTERS = [
-      ['all', 'الكل', () => true],
-      ['soon', 'تنتهي خلال 7 أيام', x => x.expires && !isExpired(x.expires) && daysLeft(x.expires) <= 7],
-      ['exp', 'منتهية', x => isExpired(x.expires)],
-      ['off', 'موقوفة', x => x.on.length && x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled)],
-      ['play', 'يشاهدون الآن', x => x.play && x.play.length],
-      ['iss', 'فيها نواقص', x => x.issues && x.issues.length]
+      ['all', 'All', () => true],
+      ['soon', 'Ending within 7 days', x => x.expires && !isExpired(x.expires) && daysLeft(x.expires) <= 7],
+      ['exp', 'Expired', x => isExpired(x.expires)],
+      ['off', 'Suspended', x => x.on.length && x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled)],
+      ['play', 'Watching now', x => x.play && x.play.length],
+      ['iss', 'With gaps', x => x.issues && x.issues.length]
     ];
     const renderSrv = () => {
-      $('#aconn').textContent = `متصل بـ ${ADMIN.length} من ${ADMIN.length + ADMIN_FAILED.length} سيرفرات: ${ADMIN.map(adminName).join('، ')}`;
+      $('#aconn').textContent = `Connected to ${ADMIN.length} of ${ADMIN.length + ADMIN_FAILED.length} servers: ${ADMIN.map(adminName).join(', ')}`;
       const down = new Set((stat.cfg.down || []).map(migKey));
       $('#srvs').innerHTML = stat.res.map((r, i) => {
         const play = r.sess.filter(se => se.NowPlayingItem).length;
@@ -2130,12 +2150,12 @@ const VIEWS = {
         const isD = down.has(migKey(r.a.server));
         const tpl = ADMIN_TPL[migKey(r.a.server)];
         return `<div class="lib srv"><span dir="auto">${esc(adminName(r.a))}</span>
-          <small>${r.ok ? '🟢 شغّال' : '🔴 ما يرد'}${r.info && r.info.Version ? ' · Jellyfin ' + esc(r.info.Version) : ''}</small>
-          <small>▶️ يشاهدون الآن: ${play} · 🔄 تحويل: ${tr}${free !== null ? ' · 💾 فاضي ' + gb(free) : ''}</small>
-          <small>📚 المكتبات: ${tpl ? (tpl === 'all' ? 'الكل' : tpl.length + ' مختارة') : 'الكل'}</small>
-          ${isD ? '<small style="color:#ffb86b">⏸ موقوف مؤقتاً للعملاء</small>' : ''}
-          <div class="acts" style="margin:10px 0 0;gap:8px"><button class="btn" data-s="libs" data-i="${i}">المكتبات</button><button class="btn" data-s="down" data-i="${i}">${isD ? '▶️ رجّعه للعملاء' : '⏸ إيقاف مؤقت'}</button></div></div>`;
-      }).join('') + ADMIN_FAILED.map(f => `<div class="lib srv"><span dir="ltr">${esc((f.url || '').replace(/^https?:\/\//, ''))}</span><small style="color:#ff8a98">🔴 تعذّر الدخول: ${esc(f.why)}</small></div>`).join('');
+          <small>${r.ok ? '🟢 Online' : '🔴 Not responding'}${r.info && r.info.Version ? ' · Jellyfin ' + esc(r.info.Version) : ''}</small>
+          <small>▶️ Watching now: ${play} · 🔄 Transcoding: ${tr}${free !== null ? ' · 💾 Free ' + gb(free) : ''}</small>
+          <small>📚 Libraries: ${tpl ? (tpl === 'all' ? 'All' : tpl.length + ' selected') : 'All'}</small>
+          ${isD ? '<small style="color:#ffb86b">⏸ Paused for clients</small>' : ''}
+          <div class="acts" style="margin:10px 0 0;gap:8px"><button class="btn" data-s="libs" data-i="${i}">Libraries</button><button class="btn" data-s="down" data-i="${i}">${isD ? '▶️ Bring back' : '⏸ Pause'}</button></div></div>`;
+      }).join('') + ADMIN_FAILED.map(f => `<div class="lib srv"><span dir="ltr">${esc((f.url || '').replace(/^https?:\/\//, ''))}</span><small style="color:#ff8a98">🔴 Couldn’t sign in: ${esc(f.why)}</small></div>`).join('');
     };
     const render = () => {
       const qv = ($('#uq').value || '').toLowerCase();
@@ -2144,7 +2164,7 @@ const VIEWS = {
       const shown = users.filter(x => x.name.toLowerCase().includes(qv) && ff(x));
       $('#ucount').textContent = '(' + users.length + ')';
       const iss = users.filter(x => x.issues && x.issues.length).length;
-      $('#chk').textContent = iss ? `🔍 فحص النواقص (${iss})` : '🔍 فحص النواقص ✓';
+      $('#chk').textContent = iss ? `🔍 Check for gaps (${iss})` : '🔍 Check for gaps ✓';
       $('#ulist').innerHTML = shown.length ? shown.map(x => {
         const idx = users.indexOf(x);
         const disabled = x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled);
@@ -2153,24 +2173,25 @@ const VIEWS = {
         const col = isExpired(x.expires) ? '#ff8a98' : x.expires && daysLeft(x.expires) <= 7 ? '#ffb86b' : '#7ddc8f';
         const d0 = x.devs && x.devs[0];
         return `<div class="lib acard${picked.has(x.name) ? ' pk' : ''}"><label class="pick"><input type="checkbox" data-pick="${idx}"${picked.has(x.name) ? ' checked' : ''}></label><span dir="ltr">${esc(x.name)}</span>
-          <small>${disabled ? '⛔ موقوف' : partly ? '⚠️ موقوف في بعض السيرفرات' : '✅ فعّال'} · على ${x.on.length}/${ADMIN.length} سيرفرات · ${sess === 1 ? 'جهاز واحد' : sess ? sess + ' أجهزة' : 'أجهزة بدون حد'}</small>
+          <small>${disabled ? '⛔ Suspended' : partly ? '⚠️ Suspended on some servers' : '✅ Active'} · on ${x.on.length}/${ADMIN.length} servers · ${sess === 1 ? '1 device' : sess ? sess + ' devices' : 'unlimited devices'}</small>
           <small style="color:${col}">📅 ${esc(subText(x.expires))}</small>
-          <small>🕒 آخر ظهور: ${esc(ago(x.seen))}${d0 ? ' · 📱 <span dir="auto">' + esc(devName(d0.d)) + '</span>' : ''}</small>
-          ${(x.play || []).map((p, j) => `<small class="playing">▶️ يشاهد: <b dir="auto">${esc(p.se.NowPlayingItem.SeriesName ? p.se.NowPlayingItem.SeriesName + ' · ' + p.se.NowPlayingItem.Name : p.se.NowPlayingItem.Name)}</b> · <span dir="auto">${esc(p.se.DeviceName || '')}</span> <button class="mini" data-stop="${idx}:${j}">إيقاف البث</button></small>`).join('')}
-          ${x.issues && x.issues.length ? `<small style="color:#ffb86b">⚠️ ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، '))}</small>` : ''}
+          <small>🕒 Last seen: ${esc(ago(x.seen))}${d0 ? ' · 📱 <span dir="auto">' + esc(devName(d0.d)) + '</span>' : ''}</small>
+          ${(x.play || []).map((p, j) => `<small class="playing">▶️ Watching: <b dir="auto">${esc(p.se.NowPlayingItem.SeriesName ? p.se.NowPlayingItem.SeriesName + ' · ' + p.se.NowPlayingItem.Name : p.se.NowPlayingItem.Name)}</b> · <span dir="auto">${esc(p.se.DeviceName || '')}</span> <button class="mini" data-stop="${idx}:${j}">Stop stream</button></small>`).join('')}
+          ${x.pending && x.pending.length ? `<small style="color:#9fd8ff">⏳ Fixed — waiting for him to open Phoenix to sign in: ${esc(x.pending.map(adminName).join(', '))}${x.otherApp ? ' — ⚠️ uses another app (like Jellyfin); automatic joining only works in Phoenix' : ''}</small>` : ''}
+          ${x.issues && x.issues.length ? `<small style="color:#ffb86b">⚠️ ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join(', '))}</small>` : ''}
           <div class="acts" style="margin:10px 0 0;gap:8px">
-            <button class="btn p" data-a="r1" data-i="${idx}">+شهر</button>
-            <button class="btn" data-a="r3" data-i="${idx}">+3 شهور</button>
-            <button class="btn" data-a="r12" data-i="${idx}">+سنة</button>
-            <button class="btn" data-a="renew" data-i="${idx}">تاريخ…</button>
-            <button class="btn" data-a="toggle" data-i="${idx}">${disabled ? 'تفعيل' : 'إيقاف'}</button>
-            <button class="btn" data-a="pw" data-i="${idx}">كلمة المرور</button>
-            <button class="btn" data-a="dev" data-i="${idx}">الأجهزة</button>
-            <button class="btn" data-a="msg" data-i="${idx}">💬 رسالة</button>
-            ${x.issues && x.issues.length ? `<button class="btn p" data-a="fix" data-i="${idx}">صلّح النواقص</button>` : ''}
-            <button class="btn" data-a="del" data-i="${idx}" style="color:#ff8a98">حذف</button>
+            <button class="btn p" data-a="r1" data-i="${idx}">+1 month</button>
+            <button class="btn" data-a="r3" data-i="${idx}">+3 months</button>
+            <button class="btn" data-a="r12" data-i="${idx}">+1 year</button>
+            <button class="btn" data-a="renew" data-i="${idx}">Date…</button>
+            <button class="btn" data-a="toggle" data-i="${idx}">${disabled ? 'Enable' : 'Suspend'}</button>
+            <button class="btn" data-a="pw" data-i="${idx}">Password</button>
+            <button class="btn" data-a="dev" data-i="${idx}">Devices</button>
+            <button class="btn" data-a="msg" data-i="${idx}">💬 Message</button>
+            ${x.issues && x.issues.length ? `<button class="btn p" data-a="fix" data-i="${idx}">Fix gaps</button>` : ''}
+            <button class="btn" data-a="del" data-i="${idx}" style="color:#ff8a98">Delete</button>
           </div></div>`;
-      }).join('') : '<p class="empty">لا يوجد عملاء</p>';
+      }).join('') : '<p class="empty">No clients</p>';
       renderBulk();
     };
     const renderBulk = () => {
@@ -2178,7 +2199,7 @@ const VIEWS = {
       const el = $('#bulk');
       if (!picked.size) { el.style.display = 'none'; return; }
       el.style.display = '';
-      el.innerHTML = `<b>محدد ${picked.size}</b><button class="btn p" data-b="1">+شهر</button><button class="btn" data-b="3">+3 شهور</button><button class="btn" data-b="12">+سنة</button><button class="btn" data-b="off">إيقاف</button><button class="btn" data-b="on">تفعيل</button><button class="btn" data-b="msg">💬 رسالة</button><button class="btn" data-b="all">تحديد الظاهرين</button><button class="btn" data-b="none">إلغاء التحديد</button>`;
+      el.innerHTML = `<b>${picked.size} selected</b><button class="btn p" data-b="1">+1 month</button><button class="btn" data-b="3">+3 months</button><button class="btn" data-b="12">+1 year</button><button class="btn" data-b="off">Suspend</button><button class="btn" data-b="on">Enable</button><button class="btn" data-b="msg">💬 Message</button><button class="btn" data-b="all">Select shown</button><button class="btn" data-b="none">Clear selection</button>`;
     };
     const list = async () => {
       $('#ulist').innerHTML = loading();
@@ -2190,31 +2211,31 @@ const VIEWS = {
       const due = users.filter(x => isExpired(x.expires) && x.on.some(o => !(o.u.Policy && o.u.Policy.IsDisabled)));
       if (due.length) {
         await Promise.allSettled(due.flatMap(x => x.on.map(o => adminPolicy(o.a, o.u, { IsDisabled: true }).then(() => { o.u.Policy.IsDisabled = true; }))));
-        $('#nres').textContent = `⛔ تم إيقاف ${due.length} عميل انتهى اشتراكهم: ${due.map(x => x.name).join('، ')}`;
+        $('#nres').textContent = `⛔ Suspended ${due.length} clients whose subscription ended: ${due.map(x => x.name).join(', ')}`;
       }
       annotate(); renderSrv(); render();
     };
     const renew = async (x, m) => {
       const iso = addMonths(x.expires, m);
       const r = await Promise.allSettled(x.on.map(o => adminSetSub(o.a, o.u, { expires: iso, devices: x.devices || 0 }, { IsDisabled: false })));
-      if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+      if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
       x.expires = iso;
     };
     const setOn = async (x, on) => {
       const r = await Promise.allSettled(x.on.map(o => adminPolicy(o.a, o.u, on ? { IsDisabled: false, LoginAttemptsBeforeLockout: 10 } : { IsDisabled: true })));
-      if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+      if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
     };
     const sendNote = async (x, text) => {
       const v = text ? JSON.stringify({ id: Date.now(), text }) : '';
       const r = await Promise.allSettled(x.on.map(o => writePrefs(o.a, o.u.Id, { note: v })));
-      if (r.every(z => z.status === 'rejected')) throw new Error('فشل');
+      if (r.every(z => z.status === 'rejected')) throw new Error('Failed');
     };
     const msgModal = (title, targets) => {
-      modal(title, `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="مثال: تم تجديد اشتراكك، شكراً لك"></textarea><p class="cs" style="white-space:normal">تطلع للعميل داخل التطبيق أول ما يفتحه (3 مرات). خلها فاضية عشان تمسح الرسالة.</p>`, 'إرسال', async () => {
+      modal(title, `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="Example: your subscription has been renewed, thank you"></textarea><p class="cs" style="white-space:normal">Shown to the client inside the app when he opens it (3 times). Leave it empty to remove the message.</p>`, 'Send', async () => {
         const t = $('#mtx').value.trim(), fails = [];
         for (const x of targets) { try { await sendNote(x, t); } catch (e) { fails.push(x.name); } }
-        if (fails.length) throw new Error('ما وصلت لـ: ' + fails.join('، '));
-        toast(t ? `💬 انرسلت لـ ${targets.length}` : 'انمسحت الرسالة');
+        if (fails.length) throw new Error('Didn’t reach: ' + fails.join(', '));
+        toast(t ? `💬 Sent to ${targets.length}` : 'Message removed');
       });
     };
     $('#uq').oninput = render;
@@ -2225,9 +2246,9 @@ const VIEWS = {
       const v = b.dataset.b, sel = users.filter(x => picked.has(x.name));
       if (v === 'none') { picked.clear(); return render(); }
       if (v === 'all') { const qv = ($('#uq').value || '').toLowerCase(), ff = (FILTERS.find(f => f[0] === filt) || FILTERS[0])[2]; users.filter(x => x.name.toLowerCase().includes(qv) && ff(x)).forEach(x => picked.add(x.name)); return render(); }
-      if (v === 'msg') return msgModal(`رسالة لـ ${sel.length} عميل`, sel);
-      const lbl = { 1: 'تمديد شهر', 3: 'تمديد 3 شهور', 12: 'تمديد سنة', off: 'إيقاف', on: 'تفعيل' }[v];
-      runJob(`${lbl} لـ ${sel.length} عميل`, sel, x => x.name, x => v === 'off' ? setOn(x, false) : v === 'on' ? setOn(x, true) : renew(x, +v), async () => picked.clear());
+      if (v === 'msg') return msgModal(`Message ${sel.length} clients`, sel);
+      const lbl = { 1: 'Extend 1 month', 3: 'Extend 3 months', 12: 'Extend 1 year', off: 'Suspend', on: 'Enable' }[v];
+      runJob(`${lbl}: ${sel.length} clients`, sel, x => x.name, x => v === 'off' ? setOn(x, false) : v === 'on' ? setOn(x, true) : renew(x, +v), async () => picked.clear());
     };
     $('#ulist').addEventListener('change', e => {
       const c = e.target.closest('[data-pick]'); if (!c) return;
@@ -2239,37 +2260,37 @@ const VIEWS = {
     const pickLibs = (libs, cur) => `<div class="libpick">${libs.map(l => `<label><input type="checkbox" value="${esc(l.ItemId)}"${!cur || cur === 'all' || cur.map(libId).includes(libId(l.ItemId)) ? ' checked' : ''}> <span dir="auto">${esc(l.Name)}</span></label>`).join('')}</div>`;
     const readPick = () => { const all = [...document.querySelectorAll('.libpick input')]; const on = all.filter(c => c.checked).map(c => c.value); return on.length === all.length ? 'all' : on; };
     $('#addsrv').onclick = () => {
-      $('#modal').innerHTML = shell('إضافة سيرفر جديد', `<p class="cs" style="white-space:normal">حط رابط السيرفر الجديد. لازم يكون فيه حساب أدمن <b>بنفس اسم وكلمة مرور</b> الأدمن اللي داخل فيه الحين.</p>
+      $('#modal').innerHTML = shell('Add a new server', `<p class="cs" style="white-space:normal">Enter the new server's address. It must have an admin account <b>with the same username and password</b> as the admin signed in now.</p>
         <input type="url" id="surl" dir="ltr" placeholder="https://server.example.com/jellyfin" style="width:100%"><div id="sstep"></div>`,
-        `<button class="btn p" id="sgo">اتصال</button><button class="btn" id="mno">إلغاء</button>`);
+        `<button class="btn p" id="sgo">Connect</button><button class="btn" id="mno">Cancel</button>`);
       $('#mno').onclick = closeM;
       let a = null;
       $('#sgo').onclick = async () => {
         $('#merr').textContent = '';
         if (!a) {
           const url = normalize($('#surl').value || '');
-          if (!/^https?:\/\/[^/]+\.[^/]+/.test(url)) return $('#merr').textContent = 'اكتب رابط السيرفر';
-          if (ADMIN.some(x => migKey(x.server) === migKey(url))) return $('#merr').textContent = 'هذا السيرفر موجود أصلاً';
-          $('#sgo').disabled = true; $('#sgo').textContent = 'جارٍ الاتصال…';
+          if (!/^https?:\/\/[^/]+\.[^/]+/.test(url)) return $('#merr').textContent = 'Enter the server address';
+          if (ADMIN.some(x => migKey(x.server) === migKey(url))) return $('#merr').textContent = 'This server is already added';
+          $('#sgo').disabled = true; $('#sgo').textContent = 'Connecting…';
           const r = await adminJoin(url, ADMIN_CRED.user, ADMIN_CRED.pw);
-          $('#sgo').disabled = false; $('#sgo').textContent = 'اتصال';
-          if (!r.ok) return $('#merr').textContent = 'ما قدرت أدخل: ' + r.why + '\nتأكد إن فيه أدمن بنفس الاسم وكلمة المرور.';
+          $('#sgo').disabled = false; $('#sgo').textContent = 'Connect';
+          if (!r.ok) return $('#merr').textContent = 'Couldn’t sign in: ' + r.why + '\nMake sure it has an admin with the same username and password.';
           a = r.a;
           const libs = await api('/Library/VirtualFolders', { fresh: true }, a).catch(() => []);
           const n = users.filter(x => x.on.length).length;
           $('#surl').disabled = true;
-          $('#sstep').innerHTML = `<p class="cs" style="white-space:normal">✅ ${esc(adminName(a))}<br>اختر المكتبات اللي تنفتح للعملاء:</p>${pickLibs(libs || [], 'all')}`;
-          $('#sgo').textContent = `إضافة لكل العملاء (${n})`;
+          $('#sstep').innerHTML = `<p class="cs" style="white-space:normal">✅ ${esc(adminName(a))}<br>Choose the libraries clients get:</p>${pickLibs(libs || [], 'all')}`;
+          $('#sgo').textContent = `Add for all clients (${n})`;
           return;
         }
         const tpl = readPick();
-        if (Array.isArray(tpl) && !tpl.length) return $('#merr').textContent = 'اختر مكتبة وحدة على الأقل';
+        if (Array.isArray(tpl) && !tpl.length) return $('#merr').textContent = 'Choose at least one library';
         ADMIN.push(a);
         if (!ADMIN_X.map(migKey).includes(migKey(a.server))) ADMIN_X.push(a.server);
         ADMIN_TPL[migKey(a.server)] = tpl;
         await saveAdminMeta();
         const ex = new Map(((await api('/Users', { fresh: true }, a).catch(() => [])) || []).map(u => [(u.Name || '').toLowerCase(), u]));
-        runJob('إضافة ' + esc(adminName(a)) + ' لكل العملاء', users.filter(x => x.on.length), x => x.name, x => giveServer(x, a, ex.get(x.name.toLowerCase()) || null));
+        runJob('Adding ' + esc(adminName(a)) + '  for all clients', users.filter(x => x.on.length), x => x.name, x => giveServer(x, a, ex.get(x.name.toLowerCase()) || null));
       };
     };
     $('#srvs').onclick = async e => {
@@ -2278,53 +2299,53 @@ const VIEWS = {
       const a = r.a, key = migKey(a.server);
       if (b.dataset.s === 'libs') {
         const libs = await api('/Library/VirtualFolders', { fresh: true }, a).catch(() => null);
-        if (!libs) return toast('ما قدرت أقرأ المكتبات');
-        modal('مكتبات العملاء على ' + esc(adminName(a)), pickLibs(libs, ADMIN_TPL[key]) + `<label class="toggle" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lapply" checked> <span>طبّقها على العملاء الحاليين</span></label>`, 'حفظ', async () => {
+        if (!libs) return toast('Couldn’t read the libraries');
+        modal('Client libraries on ' + esc(adminName(a)), pickLibs(libs, ADMIN_TPL[key]) + `<label class="toggle" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lapply" checked> <span>Apply to current clients</span></label>`, 'Save', async () => {
           const tpl = readPick();
-          if (Array.isArray(tpl) && !tpl.length) throw new Error('اختر مكتبة وحدة على الأقل');
+          if (Array.isArray(tpl) && !tpl.length) throw new Error('Choose at least one library');
           ADMIN_TPL[key] = tpl; await saveAdminMeta();
           if ($('#lapply').checked) {
             const todo = users.flatMap(x => x.on.filter(o => o.a === a).map(o => ({ x, o })));
-            setTimeout(() => runJob('تطبيق المكتبات على ' + esc(adminName(a)), todo, t => t.x.name, t => adminPolicy(a, t.o.u, folderPolicy(a))), 0);
+            setTimeout(() => runJob('Applying libraries on ' + esc(adminName(a)), todo, t => t.x.name, t => adminPolicy(a, t.o.u, folderPolicy(a))), 0);
           }
         });
       } else if (b.dataset.s === 'down') {
         const down = new Set((stat.cfg.down || []).map(migKey)), isD = down.has(key);
-        modal((isD ? 'إرجاع ' : 'إيقاف مؤقت لـ ') + esc(adminName(a)), `<p class="cs" style="white-space:normal">${isD ? 'التطبيقات ترجع تستخدم هالسيرفر.' : 'تطبيقات العملاء تتجاهل هالسيرفر (صيانة أو عطل) لين ترجعه، بدل ما تعلق عليه. حساباتهم تبقى مثل ما هي.'}</p>`, isD ? 'إرجاع' : 'إيقاف مؤقت', async () => {
+        modal((isD ? 'Bring back ' : 'Pause ') + esc(adminName(a)), `<p class="cs" style="white-space:normal">${isD ? 'Apps use this server again.' : 'Clients’ apps skip this server (maintenance or outage) until you bring it back, instead of hanging on it. Their accounts stay as they are.'}</p>`, isD ? 'Bring back' : 'Pause', async () => {
           if (isD) down.delete(key); else down.add(key);
           const list2 = [...down];
           const res = await Promise.allSettled(ADMIN.map(x => writeCfg(x, { down: list2 })));
-          if (res.every(z => z.status === 'rejected')) throw new Error('فشل الحفظ');
+          if (res.every(z => z.status === 'rejected')) throw new Error('Save failed');
           stat.cfg.down = list2;
         });
       }
     };
     $('#chk').onclick = () => {
       const bad = users.filter(x => x.issues && x.issues.length);
-      if (!bad.length) return modal('فحص النواقص', '<p class="cs" style="white-space:normal">✅ كل العملاء كاملين: موجودين على كل السيرفرات، داخلين عليها، ومكتباتهم صح.</p>', 'تمام', async () => {});
-      modal('فحص النواقص', `<div class="cs" style="white-space:normal;max-height:45vh;overflow:auto;line-height:1.8">${bad.map(x => `<b dir="ltr">${esc(x.name)}</b>: ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، '))}`).join('<br>')}</div>`, `صلّح الكل (${bad.length})`, async () => {
-        setTimeout(() => runJob('تصليح النواقص', bad, x => x.name, fixClient), 0);
+      if (!bad.length) return modal('Check for gaps', '<p class="cs" style="white-space:normal">✅ All clients are complete: on every server, signed in, and with the right libraries.</p>', 'OK', async () => {});
+      modal('Check for gaps', `<div class="cs" style="white-space:normal;max-height:45vh;overflow:auto;line-height:1.8">${bad.map(x => `<b dir="ltr">${esc(x.name)}</b>: ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join(', '))}`).join('<br>')}</div>`, `Fix all (${bad.length})`, async () => {
+        setTimeout(() => runJob('Fixing gaps', bad, x => x.name, fixClient), 0);
       });
     };
     $('#bcast').onclick = () => {
       const cur = (stat.cfg.msg && stat.cfg.msg.text) || '';
-      modal('رسالة لكل العملاء', `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="مثال: صيانة الليلة الساعة 2 الفجر لمدة ساعة">${esc(cur)}</textarea><p class="cs" style="white-space:normal">تطلع لكل العملاء داخل التطبيق (3 مرات لكل واحد). خلها فاضية عشان تمسحها.</p>`, 'نشر', async () => {
+      modal('Message all clients', `<textarea id="mtx" rows="4" dir="auto" style="width:100%" placeholder="Example: maintenance tonight at 2 AM for one hour">${esc(cur)}</textarea><p class="cs" style="white-space:normal">Shown to every client inside the app (3 times each). Leave it empty to remove it.</p>`, 'Publish', async () => {
         const t = $('#mtx').value.trim();
         const msg = t ? { id: Date.now(), text: t } : null;
         const res = await Promise.allSettled(ADMIN.map(x => writeCfg(x, { msg })));
-        if (res.every(z => z.status === 'rejected')) throw new Error('فشل النشر');
-        toast(t ? '📢 انشرت الرسالة' : 'انمسحت الرسالة');
+        if (res.every(z => z.status === 'rejected')) throw new Error('Publish failed');
+        toast(t ? '📢 Message published' : 'Message removed');
       });
     };
     $('#csv').onclick = () => {
       const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-      const rows = [['الاسم', 'الحالة', 'ينتهي', 'باقي (يوم)', 'الأجهزة', 'السيرفرات', 'آخر ظهور', 'آخر جهاز', 'نواقص']].concat(users.map(x => [
-        x.name, x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled) ? 'موقوف' : 'فعّال', x.expires || 'بدون انتهاء', x.expires ? daysLeft(x.expires) : '',
-        x.devices || 'بدون حد', x.on.map(o => adminName(o.a)).join(' + '), x.seen ? x.seen.slice(0, 16).replace('T', ' ') : '', x.devs && x.devs[0] ? devName(x.devs[0].d) : '',
-        (x.issues || []).map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join('، ')]));
+      const rows = [['Name', 'Status', 'Ends', 'Days left', 'Devices', 'Servers', 'Last seen', 'Last device', 'Gaps']].concat(users.map(x => [
+        x.name, x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled) ? 'Suspended' : 'Active', x.expires || 'No end date', x.expires ? daysLeft(x.expires) : '',
+        x.devices || 'No limit', x.on.map(o => adminName(o.a)).join(' + '), x.seen ? x.seen.slice(0, 16).replace('T', ' ') : '', x.devs && x.devs[0] ? devName(x.devs[0].d) : '',
+        (x.issues || []).map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join(', ')]));
       const csv = '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
       if (window.SahraNative) {   // the Android app can't save a download: show it to copy
-        return modal('تصدير العملاء', `<textarea rows="8" dir="ltr" style="width:100%" readonly>${esc(csv.slice(1))}</textarea><p class="cs" style="white-space:normal">انسخ النص والصقه في Excel، أو صدّر من الكمبيوتر أو الآيفون عشان ينزل ملف.</p>`, 'تمام', async () => {});
+        return modal('Export clients', `<textarea rows="8" dir="ltr" style="width:100%" readonly>${esc(csv.slice(1))}</textarea><p class="cs" style="white-space:normal">Copy the text and paste it into Excel, or export from a computer or iPhone to get a file.</p>`, 'OK', async () => {});
       }
       const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
       const l = document.createElement('a'); l.href = url; l.download = `phoenix-clients-${ymd(new Date())}.csv`; document.body.appendChild(l); l.click(); l.remove();
@@ -2335,8 +2356,8 @@ const VIEWS = {
       if (st) {
         const [i, j] = st.dataset.stop.split(':').map(Number), x = users[i], p = x && x.play[j]; if (!p) return;
         st.disabled = true;
-        try { await api(`/Sessions/${p.se.Id}/Playing/Stop`, { method: 'POST' }, p.a); x.play.splice(j, 1); toast('⏹ انوقف البث'); render(); }
-        catch (x2) { st.disabled = false; toast('ما قدرت أوقفه: ' + x2.message); }
+        try { await api(`/Sessions/${p.se.Id}/Playing/Stop`, { method: 'POST' }, p.a); x.play.splice(j, 1); toast('⏹ Stream stopped'); render(); }
+        catch (x2) { st.disabled = false; toast('Couldn’t stop it: ' + x2.message); }
         return;
       }
       const b = e.target.closest('[data-a]'); if (!b) return;
@@ -2348,44 +2369,44 @@ const VIEWS = {
         try { await renew(x, m); toast(`✅ ${x.name}: ${subText(x.expires)}`); render(); } catch (x2) { b.disabled = false; toast(x2.message); }
         return;
       }
-      if (b.dataset.a === 'msg') return msgModal('رسالة لـ ' + nm, [x]);
-      if (b.dataset.a === 'fix') return runJob('تصليح ' + nm, [x], y => y.name, fixClient);
+      if (b.dataset.a === 'msg') return msgModal('Message ' + nm, [x]);
+      if (b.dataset.a === 'fix') return runJob('Fix ' + nm, [x], y => y.name, fixClient);
       if (b.dataset.a === 'renew') {
         const opt = (m, l) => `<option value="${m}">${l}</option>`;
-        modal('تمديد اشتراك ' + nm, `<p class="cs" style="white-space:normal">الحالي: ${esc(subText(x.expires))}<br>التمديد يبدأ من تاريخ الانتهاء الحالي، أو من اليوم إذا كان منتهي.</p>
-          <select id="mdur" style="width:100%">${opt(1, 'شهر')}${opt(3, '3 شهور')}${opt(6, '6 شهور')}${opt(12, 'سنة')}${opt(0, 'بدون انتهاء')}${opt(-1, 'تاريخ محدد…')}</select>
-          <input type="date" id="mdate" dir="ltr" style="display:none">`, 'حفظ', async () => {
+        modal('Extend subscription ' + nm, `<p class="cs" style="white-space:normal">Current: ${esc(subText(x.expires))}<br>The extension starts from the current end date, or from today if it has already ended.</p>
+          <select id="mdur" style="width:100%">${opt(1, '1 month')}${opt(3, '3 months')}${opt(6, '6 months')}${opt(12, '1 year')}${opt(0, 'No end date')}${opt(-1, 'Specific date…')}</select>
+          <input type="date" id="mdate" dir="ltr" style="display:none">`, 'Save', async () => {
           const v = +$('#mdur').value;
           const iso = v === -1 ? $('#mdate').value : v === 0 ? '' : addMonths(x.expires, v);
-          if (v === -1 && !iso) throw new Error('اختر التاريخ');
+          if (v === -1 && !iso) throw new Error('Choose the date');
           const r = await Promise.allSettled(x.on.map(o =>
             adminSetSub(o.a, o.u, { expires: iso, devices: x.devices || 0 }, isExpired(iso) ? {} : { IsDisabled: false })));
-          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+          if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
         });
         $('#mdur').onchange = () => { $('#mdate').style.display = $('#mdur').value === '-1' ? 'block' : 'none'; };
       } else if (b.dataset.a === 'toggle') {
         const disabled = x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled);
-        modal((disabled ? 'تفعيل ' : 'إيقاف ') + nm, `<p class="cs" style="white-space:normal">${disabled ? 'يرجع العميل يقدر يشاهد.' : 'العميل ما يقدر يشاهد لين تفعّله مرة ثانية.'}</p>`, disabled ? 'تفعيل' : 'إيقاف',
-          async () => { const r = await Promise.allSettled(x.on.map(o => adminPolicy(o.a, o.u, disabled ? { IsDisabled: false, LoginAttemptsBeforeLockout: 10 } : { IsDisabled: true }))); if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات'); });
+        modal((disabled ? 'Enable ' : 'Suspend ') + nm, `<p class="cs" style="white-space:normal">${disabled ? 'The client can watch again.' : 'The client can\'t watch until you enable him again.'}</p>`, disabled ? 'Enable' : 'Suspend',
+          async () => { const r = await Promise.allSettled(x.on.map(o => adminPolicy(o.a, o.u, disabled ? { IsDisabled: false, LoginAttemptsBeforeLockout: 10 } : { IsDisabled: true }))); if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers'); });
       } else if (b.dataset.a === 'dev') {
         const cur = x.devices || 0;
         const o2 = (v, l) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`;
-        modal('عدد الأجهزة لـ ' + nm, `<p class="cs" style="white-space:normal">كم جهاز يقدر يكون مفتوح عليه الحساب في نفس الوقت. إذا وصل للحد، الجهاز الجديد تطلع له رسالة «الحساب مستخدم حالياً». السيرفر نفسه يمنع أكثر من الحد بجهاز واحد حتى من تطبيقات Jellyfin الثانية.</p>
-          <select id="mdev" style="width:100%">${o2(1, 'جهاز واحد')}${o2(2, 'جهازين')}${o2(3, '3 أجهزة')}${o2(5, '5 أجهزة')}${o2(0, 'بدون حد')}</select>`, 'حفظ', async () => {
+        modal('Devices for ' + nm, `<p class="cs" style="white-space:normal">How many devices can use the account at the same time (only devices online now count). When the limit is reached, a new device sees “Account in use”.</p>
+          <select id="mdev" style="width:100%">${o2(1, '1 device')}${o2(2, '2 devices')}${o2(3, '3 devices')}${o2(5, '5 devices')}${o2(0, 'No limit')}</select>`, 'Save', async () => {
           const v = +$('#mdev').value;
           const r = await Promise.allSettled(x.on.map(o => adminSetSub(o.a, o.u, { expires: x.expires, devices: v })));
-          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+          if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
         });
       } else if (b.dataset.a === 'pw') {
-        modal('كلمة مرور جديدة لـ ' + nm, '<input type="text" id="mpw" dir="ltr" autocapitalize="off" placeholder="كلمة المرور الجديدة">', 'حفظ', async () => {
-          const pw = $('#mpw').value; if (!pw) throw new Error('اكتب كلمة المرور');
+        modal('New password for ' + nm, '<input type="text" id="mpw" dir="ltr" autocapitalize="off" placeholder="New password">', 'Save', async () => {
+          const pw = $('#mpw').value; if (!pw) throw new Error('Enter the password');
           const r = await Promise.allSettled(x.on.map(o => setPassword(o.a, o.u.Id, '', pw)));
-          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+          if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
         });
       } else if (b.dataset.a === 'del') {
-        modal('حذف ' + nm + '؟', '<p class="cs" style="white-space:normal;color:#ff8a98">ينحذف الحساب من كل السيرفرات، وما ينرجع.</p>', 'حذف نهائي', async () => {
+        modal('Delete ' + nm + '?', '<p class="cs" style="white-space:normal;color:#ff8a98">The account is deleted from every server, permanently.</p>', 'Delete permanently', async () => {
           const r = await Promise.allSettled(x.on.map(o => api(`/Users/${o.u.Id}`, { method: 'DELETE' }, o.a)));
-          if (r.some(z => z.status === 'rejected')) throw new Error('فشل في بعض السيرفرات');
+          if (r.some(z => z.status === 'rejected')) throw new Error('Failed on some servers');
         });
       }
     };
@@ -2394,11 +2415,11 @@ const VIEWS = {
 
   settings() {
     $('#nav').classList.remove('hide');
-    app.innerHTML = header('حسابي') + `<main>
-      <div class="lib" style="margin-top:10px">${esc(S.userName || '')}<small>✓ متصل</small><small>الاشتراك: ${esc(subText(store.get('expires') || ''))}</small></div>
-      <h2>الإصدار</h2><div class="lib ver">${appVersion()}</div>
-      <h2>الجودة</h2><select id="q" style="width:100%">${[['0','تلقائي (الأصلي إن أمكن)'],['60000000','4K 60Mbps'],['20000000','عالية 20Mbps'],['8000000','متوسطة 8Mbps'],['3000000','منخفضة 3Mbps']].map(([v, l]) => `<option value="${v}"${String(store.get('bitrate') || 0) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
-      <div class="acts"><button class="btn" id="out">تسجيل الخروج</button></div></main>`;
+    app.innerHTML = header('My Account') + `<main>
+      <div class="lib" style="margin-top:10px">${esc(S.userName || '')}<small>✓ Connected</small><small>Subscription: ${esc(subText(store.get('expires') || ''))}</small></div>
+      <h2>Version</h2><div class="lib ver">${appVersion()}</div>
+      <h2>Quality</h2><select id="q" style="width:100%">${[['0','Auto (original when possible)'],['60000000','4K 60Mbps'],['20000000','High 20Mbps'],['8000000','Medium 8Mbps'],['3000000','Low 3Mbps']].map(([v, l]) => `<option value="${v}"${String(store.get('bitrate') || 0) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <div class="acts"><button class="btn" id="out">Sign out</button></div></main>`;
     $('#q').onchange = e => store.set('bitrate', +e.target.value);
     $('#out').onclick = async () => {
       await Promise.all(servers.map(s2 => api('/Sessions/Logout', { method: 'POST' }, s2).catch(() => {})));
@@ -2410,10 +2431,10 @@ const VIEWS = {
 // the app's version: the Android build's own number, or on the web the date of the page's build
 function appVersion() {
   if (window.SahraNative && window.SahraNative.version) return `Phoenix <bdi dir="ltr">${esc(window.SahraNative.version())}</bdi>`
-    + (window.SahraNative.isBeta && window.SahraNative.isBeta() ? '<small>نسخة تجريبية</small>' : '');
+    + (window.SahraNative.isBeta && window.SahraNative.isBeta() ? '<small>Beta</small>' : '');
   const b = (document.querySelector('meta[name="build"]') || {}).content || '';
   const m = b.match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/);
-  return `Phoenix <small>نسخة الويب${m ? ` · <bdi dir="ltr">${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}</bdi>` : ''}</small>`;
+  return `Phoenix <small>Web version${m ? ` · <bdi dir="ltr">${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}</bdi>` : ''}</small>`;
 }
 function logout() { servers = []; saveServers(); store.del('cred'); store.del('expires'); store.del('homeHtml9'); setNavSections([]); API_CACHE.clear(); S = { userName: S.userName }; store.set('session', S); stack.length = 0; go('login', null, false); }
 
@@ -2466,7 +2487,7 @@ async function seriesEpisodes(seriesId) {
     const d = e.PremiereDate ? new Date(e.PremiereDate) : null;
     return {
       id: e.Id,
-      label: `م${e.ParentIndexNumber ?? ''} ح${e.IndexNumber ?? ''}${e.Name ? ' · ' + e.Name : ''}`,
+      label: `S${e.ParentIndexNumber ?? ''} E${e.IndexNumber ?? ''}${e.Name ? ' · ' + e.Name : ''}`,
       seen: !!ud.Played,
       pos: ud.PlaybackPositionTicks || 0,
       s: e.ParentIndexNumber ?? 0,
@@ -2502,7 +2523,7 @@ async function play(id, startTicks) {
   P.hls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=${hevc ? 'h264,hevc' : 'h264'}&AudioCodec=aac,mp3,ac3,eac3&TranscodingMaxAudioChannels=6&SegmentContainer=${hevc ? 'mp4' : 'ts'}&MinSegments=1&BreakOnNonKeyFrames=true${aq}${br ? '&VideoBitrate=' + br + '&MaxStreamingBitrate=' + br : '&MaxStreamingBitrate=120000000'}&AudioBitrate=384000`;
   P.direct = `${S.server}/Videos/${id}/stream?static=true&${base}&pv=${ms.Size || 0}`;   // pv: file size, so a replaced (converted) file is tried directly again
   P.mp4 = `${S.server}/Videos/${id}/stream.mp4?${base}${aq}&VideoCodec=h264&AudioCodec=aac&AudioChannels=2${br ? '&VideoBitrate=' + br : ''}`;
-  const title = it.SeriesName ? `${it.SeriesName} · م${it.ParentIndexNumber ?? ''} ح${it.IndexNumber ?? ''} · ${it.Name}` : it.Name;
+  const title = it.SeriesName ? `${it.SeriesName} · S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''} · ${it.Name}` : it.Name;
   if (window.SahraNative) {
     P.method = 'DirectPlay';
     const nativeHls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=h264&AudioCodec=aac,mp3&TranscodingMaxAudioChannels=2&SegmentContainer=ts&MinSegments=1&BreakOnNonKeyFrames=true&MaxStreamingBitrate=${br || 80000000}&VideoBitrate=${br ? br - 384000 : 40000000}&AudioBitrate=384000&EnableAdaptiveBitrateStreaming=false&MaxWidth=3840&MaxHeight=2160`;
@@ -2512,7 +2533,7 @@ async function play(id, startTicks) {
       : it.ImageTags?.Primary ? img(it.Id, 'Primary', it.ImageTags.Primary, 720) : '';
     const subs = (ms.MediaStreams || []).filter(st => st.Type === 'Subtitle' && st.IsTextSubtitleStream !== false).map(st => ({
       url: `${S.server}/Videos/${id}/${P.ms}/Subtitles/${st.Index}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`,
-      lang: st.Language || '', label: st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index), ext: !!st.IsExternal }));
+      lang: st.Language || '', label: st.DisplayTitle || st.Title || st.Language || ('Subtitle ' + st.Index), ext: !!st.IsExternal }));
     // an episode: hand the player the series' episode list for its "Episodes" button
     const eps = it.Type === 'Episode' && it.SeriesId ? await seriesEpisodes(it.SeriesId) : [];
     P.eps = eps;
@@ -2638,7 +2659,7 @@ function addSubTracks() {   // separate .vtt files: for direct play (no HLS), wh
   [...video.querySelectorAll('track')].forEach(t => t.remove());
   (P.subs || []).forEach(st => {
     const t = document.createElement('track');
-    t.kind = 'subtitles'; t.label = st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index); t.srclang = (st.Language || 'und').slice(0, 2);
+    t.kind = 'subtitles'; t.label = st.DisplayTitle || st.Title || st.Language || ('Subtitle ' + st.Index); t.srclang = (st.Language || 'und').slice(0, 2);
     t.src = `${S.server}/Videos/${P.id}/${P.ms}/Subtitles/${st.Index}/0/Stream.vtt?ApiKey=${S.token}&api_key=${S.token}`;
     if (st.Index === P.sub) t.default = true;
     video.appendChild(t);
@@ -2666,7 +2687,7 @@ video.addEventListener('ended', () => {
   if (!nx) { closePlayer(); return; }
   // next episode in 8 seconds unless cancelled
   let n = 8; const box = $('#pnext');
-  const draw = () => { box.innerHTML = `<span>الحلقة التالية: ${esc(nx.label)} خلال ${n}</span><button id="pgo">تشغيل</button><button class="no" id="pno">إلغاء</button>`;
+  const draw = () => { box.innerHTML = `<span>Next episode: ${esc(nx.label)} in ${n}</span><button id="pgo">Play</button><button class="no" id="pno">Cancel</button>`;
     $('#pgo').onclick = go2; $('#pno').onclick = () => { clearInterval(P && P.nt); box.classList.add('hide'); closePlayer(); }; };
   const go2 = () => { clearInterval(P && P.nt); box.classList.add('hide'); switchEp(nx.id, 0); };
   box.classList.remove('hide'); draw();
@@ -2686,11 +2707,11 @@ $('#poptx').onclick = () => $('#popt').classList.add('hide');
 $('#popts').onclick = () => {
   if (!P) return;
   const a = P.auds || [], tr = [...video.textTracks];
-  const nm = st => st.DisplayTitle || st.Title || st.Language || ('صوت ' + st.Index);
-  $('#poptb').innerHTML = (a.length ? `<h4>الصوت</h4>` + a.map(st => `<button class="opt${st.Index === P.aud ? ' on' : ''}" data-a="${st.Index}">${esc(nm(st))}</button>`).join('') : '')
-    + `<h4>الترجمة</h4><button class="opt${P.sub < 0 ? ' on' : ''}" data-t="-1">بدون ترجمة</button>`
-    + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('ترجمة ' + st.Index))}</button>`).join('')
-    + (P.sub >= 0 ? `<h4>توقيت الترجمة</h4><div class="delay"><button data-d="-0.5">−</button><span id="pdel">${P.soff > 0 ? '+' : ''}${(P.soff || 0).toFixed(1)} ث</span><button data-d="0.5">+</button></div><div id="pdbg" dir="ltr" style="font:11px/1.5 monospace;color:#9a8f80;margin-top:8px;word-break:break-all"></div>` : '');
+  const nm = st => st.DisplayTitle || st.Title || st.Language || ('Audio ' + st.Index);
+  $('#poptb').innerHTML = (a.length ? `<h4>Audio</h4>` + a.map(st => `<button class="opt${st.Index === P.aud ? ' on' : ''}" data-a="${st.Index}">${esc(nm(st))}</button>`).join('') : '')
+    + `<h4>Subtitles</h4><button class="opt${P.sub < 0 ? ' on' : ''}" data-t="-1">No subtitles</button>`
+    + (P.subs || []).map(st => `<button class="opt${st.Index === P.sub ? ' on' : ''}" data-t="${st.Index}">${esc(st.DisplayTitle || st.Title || st.Language || ('Subtitle ' + st.Index))}</button>`).join('')
+    + (P.sub >= 0 ? `<h4>Subtitle timing</h4><div class="delay"><button data-d="-0.5">−</button><span id="pdel">${P.soff > 0 ? '+' : ''}${(P.soff || 0).toFixed(1)} s</span><button data-d="0.5">+</button></div><div id="pdbg" dir="ltr" style="font:11px/1.5 monospace;color:#9a8f80;margin-top:8px;word-break:break-all"></div>` : '');
   $('#popt').classList.remove('hide');
   // temporary readout to find the iPhone subtitle offset: the player's clock vs the subtitle file
   clearInterval(window.__dbgT);
@@ -2707,7 +2728,7 @@ $('#poptb').onclick = (ev) => {
   const d = ev.target.closest('[data-d]');
   if (d && P) {   // + = subtitles later, − = earlier; remembered for this film
     P.soff = Math.round(((P.soff || 0) + +d.dataset.d) * 10) / 10; store.set('soff:' + P.id, P.soff);
-    $('#pdel').textContent = `${P.soff > 0 ? '+' : ''}${P.soff.toFixed(1)} ث`; subTick(); return;
+    $('#pdel').textContent = `${P.soff > 0 ? '+' : ''}${P.soff.toFixed(1)} s`; subTick(); return;
   }
   const b = ev.target.closest('.opt'); if (!b || !P) return;
   if (b.dataset.t !== undefined) {
@@ -2728,7 +2749,7 @@ $('#peps').onclick = () => {
   const eps = P.eps, seasons = [...new Set(eps.map(e => e.s))];
   const curS = (eps.find(e => e.id === P.id) || eps[0]).s;
   const list = (s) => {
-    $('#pseas').innerHTML = seasons.length > 1 ? seasons.map(x => `<button data-s="${x}" class="${x === s ? 'on' : ''}">الموسم ${x}</button>`).join('') : '';
+    $('#pseas').innerHTML = seasons.length > 1 ? seasons.map(x => `<button data-s="${x}" class="${x === s ? 'on' : ''}">Season ${x}</button>`).join('') : '';
     $('#plist').innerHTML = eps.filter(e => e.s === s).map(e => `<button class="pe${e.id === P.id ? ' cur' : ''}" data-ep="${esc(e.id)}">
       <span class="th">${e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : ''}${e.pct && !e.seen ? `<i style="width:${e.pct}%"></i>` : ''}${e.seen ? '<em class="ok">✓</em>' : ''}</span>
       <span class="tx"><b dir="auto">${esc(e.n ? e.n + '. ' : '')}${esc(e.name || e.label)}</b><small>${esc(e.date || '')}</small><p dir="auto">${esc(e.ov || '')}</p></span></button>`).join('');
@@ -2786,8 +2807,8 @@ document.addEventListener('keydown', e => {
   if (!P) return;
   if (e.key === 'Escape') closePlayer();
   if (e.key === ' ') { e.preventDefault(); video.paused ? video.play() : video.pause(); }
-  if (e.key === 'ArrowRight') video.currentTime -= 10;
-  if (e.key === 'ArrowLeft') video.currentTime += 10;
+  if (e.key === 'ArrowLeft') video.currentTime -= 10;
+  if (e.key === 'ArrowRight') video.currentTime += 10;
 });
 
 /* ---------- events ---------- */
@@ -2806,7 +2827,7 @@ document.addEventListener('click', e => {
   else if (t.hasAttribute('data-back')) back();
   else if (t.dataset.go) { stack.length = 0; go(t.dataset.go, null, false); }
 });
-function alertBox(msg) { const d = document.createElement('div'); d.className = 'err'; d.style.cssText = 'position:fixed;top:20px;inset-inline:16px;z-index:30;background:#2a1a1e;padding:14px;border-radius:12px'; d.textContent = 'تعذّر التشغيل: ' + msg; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+function alertBox(msg) { const d = document.createElement('div'); d.className = 'err'; d.style.cssText = 'position:fixed;top:20px;inset-inline:16px;z-index:30;background:#2a1a1e;padding:14px;border-radius:12px'; d.textContent = 'Playback failed: ' + msg; document.body.append(d); setTimeout(() => d.remove(), 4000); }
 
 /* side rail on TVs and wide screens */
 {
@@ -2865,6 +2886,7 @@ function moveFocus(dir) {
     const remembered = LAST_IN.get(row);
     let pick = remembered && line.some(o => o.el === remembered) && visible(remembered) ? remembered : null;
     if (!pick) { const nx = line.find(o => o.el.classList.contains('next')); if (nx) pick = nx.el; }
+    if (!pick && cur.closest('#hero')) pick = line.reduce((a, o) => o.r.left < a.r.left ? o : a).el;   // from the banner: first item of the row
     if (!pick) pick = line.reduce((a, o) => Math.abs(o.r.cx - c.cx) < Math.abs(a.r.cx - c.cx) ? o : a).el;
     if (!inNav) LAST_CONTENT = pick;
     focusEl(pick, true);
@@ -2930,7 +2952,7 @@ go(S.token ? 'home' : 'login', null, false);
   const show = (v) => {
     if (document.getElementById('updbox')) return;
     const d = document.createElement('div'); d.id = 'updbox';
-    d.innerHTML = `<div><img src="madar-logo.png" alt=""><b>تحديث جديد</b><p>نزلت نسخة جديدة من Phoenix، لازم تحدّث عشان تكمل.</p><button>تحديث الآن</button></div>`;
+    d.innerHTML = `<div><img src="madar-logo.png" alt=""><b>New update</b><p>A new version of Phoenix is out — update to continue.</p><button>Update now</button></div>`;
     d.querySelector('button').onclick = () => location.replace(location.pathname.replace(/[^/]*$/, '') + '?v=' + v);
     document.body.appendChild(d);
   };
@@ -2949,14 +2971,14 @@ go(S.token ? 'home' : 'login', null, false);
   const bar = document.createElement('div'); bar.id = 'a2hs';
   const close = () => { bar.remove(); store.set('a2hsNo', 1); };
   const shareIco = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/></svg>';
-  const show = (html) => { bar.innerHTML = `<img src="icon-180.png" alt=""><div>${html}</div><button class="x" aria-label="إغلاق">✕</button>`; bar.querySelector('.x').onclick = close; document.body.appendChild(bar); };
+  const show = (html) => { bar.innerHTML = `<img src="icon-180.png" alt=""><div>${html}</div><button class="x" aria-label="Close">✕</button>`; bar.querySelector('.x').onclick = close; document.body.appendChild(bar); };
   if (ios) {
-    setTimeout(() => show(`<b>ثبّت Phoenix على الشاشة الرئيسية</b><span>اضغط ${shareIco} <b>مشاركة</b> تحت، ثم <b>«إضافة إلى الشاشة الرئيسية»</b></span>`), 1500);
+    setTimeout(() => show(`<b>Add Phoenix to your Home Screen</b><span>Tap ${shareIco} <b>Share</b> below, then <b>“Add to Home Screen”</b></span>`), 1500);
   } else {
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault(); deferred = e;
-      show(`<b>ثبّت Phoenix على الشاشة الرئيسية</b><span>بضغطة وحدة</span>`);
-      const b = document.createElement('button'); b.className = 'go'; b.textContent = 'تثبيت';
+      show(`<b>Add Phoenix to your Home Screen</b><span>in one tap</span>`);
+      const b = document.createElement('button'); b.className = 'go'; b.textContent = 'Install';
       b.onclick = async () => { bar.remove(); deferred.prompt(); try { await deferred.userChoice; } catch (x) {} deferred = null; };
       bar.insertBefore(b, bar.querySelector('.x'));
     });
