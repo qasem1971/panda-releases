@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261222205400">
+<meta name="build" content="20261224111426">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -160,6 +160,7 @@ html.rail .nhero .hdots{bottom:38vh}
 .bulk{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1d1710;border:1px solid var(--acc);border-radius:14px;padding:10px 12px;margin:0 0 12px}
 .bulk .btn{min-height:38px;padding:0 14px}
 .acard{position:relative;padding-inline-end:52px}.acard.pk{border-color:var(--acc)}
+.stl{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid #ffffff14}.stl small{color:#aaa;font-size:12px}.stl.bad small:last-child{color:#ffb86b}
 .acard .pick{position:absolute;top:14px;inset-inline-end:14px}.acard .pick input{width:22px;height:22px;accent-color:var(--acc)}
 .acard .playing{color:#9fd8ff}
 .mini{border:1px solid #ff8a9877;background:none;color:#ff8a98;border-radius:8px;padding:2px 8px;font-size:12px;margin-inline-start:6px}
@@ -888,6 +889,8 @@ async function adminUsers() {
   const all = [...map.values()].sort((x, y) => x.name.localeCompare(y.name));
   await Promise.all(all.map(async x => {
     x.expires = ''; x.devices = null;
+    x.stl = [];   // stutter report written by his app (same copy on each of his servers)
+    for (const o of x.on) { try { const p = await readPrefs(o.a, o.u.Id, true); x.stl = JSON.parse(p.stl || '[]'); if (x.stl.length) break; } catch (e) {} }
     const tagged = x.on.map(o => subFromPolicy(o.u.Policy)).find(Boolean);
     if (tagged) { x.expires = tagged.expires; x.devices = tagged.devices; }
     else {
@@ -1173,13 +1176,14 @@ document.addEventListener('focusin', e => {
 });
 // phone: the touch starts the request ~150ms before the tap ends
 document.addEventListener('pointerdown', e => { const card = e.target.closest && e.target.closest('.card[data-item]'); if (card) prefetchCard(card); }, { passive: true });
-const img = (id, type = 'Primary', tag, h = 450, srv = S) => `${srv.server}/Items/${id}/Images/${type}?fillHeight=${h}&quality=80${tag ? '&tag=' + tag : ''}`;
+const img = (id, type = 'Primary', tag, h = 450, srv = S) => `${srv.server}/Items/${id}/Images/${type}?fillHeight=${h}&quality=72&format=Webp${tag ? '&tag=' + tag : ''}`;
 // when something was last added: a series counts from its newest episode, not from the day the show was created
 const addedAt = i => { const a = String((i && i.DateLastMediaAdded) || ''), b = String((i && i.DateCreated) || ''); return a > b ? a : b; };
 const byAdded = (x, y) => addedAt(y).localeCompare(addedAt(x));
 // series sorted by "newest" follow their latest episode
 const sortKey = (k, types) => k === 'DateCreated' && types === 'Series' ? 'DateLastContentAdded,DateCreated' : k;
 const FIELDS = 'Fields=PrimaryImageAspectRatio,ProductionYear,Overview,UserData,ChildCount,DateCreated,DateLastMediaAdded,ProviderIds,SortName&ImageTypeLimit=1&EnableImageTypes=Primary,Backdrop,Thumb';
+const GRID_FIELDS = FIELDS.replace('Overview,', '');   // big grids and search: no story text, smaller lists
 // Phoenix emblem
 function pandaSvg(px) { return `<img src="madar-logo.png" width="${px}" height="${px}" alt="" style="display:block">`; }
 const ICON = {
@@ -1865,7 +1869,7 @@ const VIEWS = {
         const srv = servers[pt.k]; if (!srv) { st.totals[j] = 0; return; }
         const types = { movies: 'Movie', tvshows: 'Series', boxsets: 'BoxSet' }[pt.ct];
         const scope = (pt.id ? `ParentId=${pt.id}&` : '') + (types ? `IncludeItemTypes=${types}&Recursive=true&` : '');
-        const r = await api(`${U(srv)}/Items?${scope}SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${FIELDS}&StartIndex=${st.starts[j]}&Limit=100`, {}, srv).catch(() => null);
+        const r = await api(`${U(srv)}/Items?${scope}SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${GRID_FIELDS}&StartIndex=${st.starts[j]}&Limit=100`, {}, srv).catch(() => null);
         if (!r) { st.totals[j] = 0; return; }
         st.items = st.items.concat(tagItems(r.Items, pt.k));
         st.starts[j] += (r.Items || []).length; st.totals[j] = r.TotalRecordCount || 0;
@@ -1891,7 +1895,7 @@ const VIEWS = {
     const load = async () => {
       $('#lm').innerHTML = loading();
       const order = st.sort === 'SortName' ? 'Ascending' : 'Descending';
-      const r = await api(`${U()}/Items?ParentId=${a.id}&SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${types ? 'IncludeItemTypes=' + types + '&Recursive=true' : ''}&${FIELDS}&StartIndex=${st.start}&Limit=60`);
+      const r = await api(`${U()}/Items?ParentId=${a.id}&SortBy=${sortKey(st.sort, types)},SortName&SortOrder=${order}&${types ? 'IncludeItemTypes=' + types + '&Recursive=true' : ''}&${GRID_FIELDS}&StartIndex=${st.start}&Limit=60`);
       st.items = st.items.concat(r.Items || []); st.start = st.items.length; st.total = r.TotalRecordCount;
       $('#g').innerHTML = st.items.map(i => card(i)).join('') || '<p class="empty">empty</p>';
       $('#cnt').textContent = st.total + ' items';
@@ -1998,7 +2002,7 @@ const VIEWS = {
   async person(a) {
     app.innerHTML = header(a.name, true) + '<main id="m">' + loading() + '</main>';
     try {
-      const r = await api(`${U()}/Items?PersonIds=${a.id}&Recursive=true&IncludeItemTypes=Movie,Series&SortBy=ProductionYear,SortName&SortOrder=Descending&${FIELDS}&Limit=200`);
+      const r = await api(`${U()}/Items?PersonIds=${a.id}&Recursive=true&IncludeItemTypes=Movie,Series&SortBy=ProductionYear,SortName&SortOrder=Descending&${GRID_FIELDS}&Limit=200`);
       const k = idxOf(S);
       const items = (r.Items || []).map(i => Object.assign(i, { _k: k }));
       $('#m').innerHTML = `<p class="cs">${items.length} titles</p>` + (items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">Nothing in this library</p>');
@@ -2016,7 +2020,7 @@ const VIEWS = {
       t = setTimeout(async () => {
         $('#res').innerHTML = loading();
         const list = unifiedOn() ? servers : [S];
-        const all = await Promise.all(list.map((srv, k) => api(`${U(srv)}/Items?searchTerm=${encodeURIComponent(v)}&IncludeItemTypes=Movie,Series,Episode&Recursive=true&${FIELDS}&Limit=48`, {}, srv)
+        const all = await Promise.all(list.map((srv, k) => api(`${U(srv)}/Items?searchTerm=${encodeURIComponent(v)}&IncludeItemTypes=Movie,Series,Episode&Recursive=true&${GRID_FIELDS}&Limit=48`, {}, srv)
           .then(r => unifiedOn() ? tagItems(r.Items, k) : (r.Items || [])).catch(() => [])));
         const items = dedupe(all.flat());
         $('#res').innerHTML = items.length ? `<div class="grid">${items.map(i => card(i)).join('')}</div>` : '<p class="empty">No results</p>';
@@ -2132,13 +2136,27 @@ const VIEWS = {
       }
     };
     const devName = d => `${d.Name || ''} · ${d.AppName === 'Panda' ? 'Phoenix' : (d.AppName || '')} ${d.AppVersion && d.AppVersion !== '1.0.0' ? d.AppVersion : ''}`.trim();
+    // stutter summary of the client's last plays
+    const stlSum = x => {
+      const l = (x.stl || []).filter(r => Array.isArray(r) && r.length >= 9);
+      if (!l.length) return null;
+      const bad = l.filter(r => r[3] >= 2 || r[5] >= 10);
+      const tr = bad.filter(r => r[2] === 'T' || r[4] > 0).length;
+      const sp = l.map(r => +r[6]).filter(Boolean).sort((a, b) => a - b);
+      const med = sp.length ? sp[Math.floor(sp.length / 2)] : 0;
+      const heavy = bad.filter(r => r[8] && med && r[8] > med * 0.8).length;
+      let why = '';
+      if (bad.length) why = tr > bad.length / 2 ? 'mostly while the server converts the video' : heavy > bad.length / 2 ? 'file bitrate is close to his internet speed' : 'while playing the file directly (network)';
+      return { l, bad: bad.length, med, why };
+    };
     const FILTERS = [
       ['all', 'All', () => true],
       ['soon', 'Ending within 7 days', x => x.expires && !isExpired(x.expires) && daysLeft(x.expires) <= 7],
       ['exp', 'Expired', x => isExpired(x.expires)],
       ['off', 'Suspended', x => x.on.length && x.on.every(o => o.u.Policy && o.u.Policy.IsDisabled)],
       ['play', 'Watching now', x => x.play && x.play.length],
-      ['iss', 'With gaps', x => x.issues && x.issues.length]
+      ['iss', 'With gaps', x => x.issues && x.issues.length],
+      ['stut', 'Stutter', x => { const t = stlSum(x); return t && t.bad > 0; }]
     ];
     const renderSrv = () => {
       $('#aconn').textContent = `Connected to ${ADMIN.length} of ${ADMIN.length + ADMIN_FAILED.length} servers: ${ADMIN.map(adminName).join(', ')}`;
@@ -2178,6 +2196,7 @@ const VIEWS = {
           <small>🕒 Last seen: ${esc(ago(x.seen))}${d0 ? ' · 📱 <span dir="auto">' + esc(devName(d0.d)) + '</span>' : ''}</small>
           ${(x.play || []).map((p, j) => `<small class="playing">▶️ Watching: <b dir="auto">${esc(p.se.NowPlayingItem.SeriesName ? p.se.NowPlayingItem.SeriesName + ' · ' + p.se.NowPlayingItem.Name : p.se.NowPlayingItem.Name)}</b> · <span dir="auto">${esc(p.se.DeviceName || '')}</span> <button class="mini" data-stop="${idx}:${j}">Stop stream</button></small>`).join('')}
           ${x.pending && x.pending.length ? `<small style="color:#9fd8ff">⏳ Fixed — waiting for him to open Phoenix to sign in: ${esc(x.pending.map(adminName).join(', '))}${x.otherApp ? ' — ⚠️ uses another app (like Jellyfin); automatic joining only works in Phoenix' : ''}</small>` : ''}
+          ${(t => t ? `<small style="color:${t.bad ? '#ffb86b' : '#7ddc8f'}">🎞 Last ${t.l.length} plays: ${t.bad ? t.bad + ' with stutter — ' + esc(t.why) : 'smooth'}${t.med ? ' · speed ~' + (t.med / 1000).toFixed(1) + ' Mbps' : ''} · <a href="#" data-a="stl" data-i="${idx}" style="color:inherit">details</a></small>` : '')(stlSum(x))}
           ${x.issues && x.issues.length ? `<small style="color:#ffb86b">⚠️ ${esc(x.issues.map(i => ISSUE_TXT[i.t] + (i.a ? ' ' + adminName(i.a) : '')).join(', '))}</small>` : ''}
           <div class="acts" style="margin:10px 0 0;gap:8px">
             <button class="btn p" data-a="r1" data-i="${idx}">+1 month</button>
@@ -2370,6 +2389,16 @@ const VIEWS = {
         return;
       }
       if (b.dataset.a === 'msg') return msgModal('Message ' + nm, [x]);
+      if (b.dataset.a === 'stl') {
+        e.preventDefault();
+        const mb = v => v ? (v / 1000).toFixed(1) + ' Mbps' : '—';
+        const rows = [...(x.stl || [])].reverse().map(r => { const bad = r[3] >= 2 || r[5] >= 10; return `<div class="stl${bad ? ' bad' : ''}"><b dir="auto">${esc(r[1])}</b>
+          <small>${esc(String(r[0]).replace('T', ' '))} UTC · ${esc(r[10] || '')} · ${esc(r[9] || '')} · ${Math.round(r[7] / 60)} min</small>
+          <small>${r[2] === 'T' ? '🔄 Converted by server' : '▶️ Direct'} · ${bad ? '⚠️ ' : ''}stopped ${r[3]}× (${r[5]} s) · his speed ${mb(r[6])} · file ${mb(r[8])}</small></div>`; }).join('');
+        $('#modal').innerHTML = shell('Playback — ' + nm, `<div style="overflow:auto;max-height:58vh;margin:12px 0">${rows}</div>
+          <p class="cs" style="white-space:normal">“Stopped” = times it paused to load, and for how long. If his speed is lower than the file, the film is too heavy for his internet.</p>`, `<button class="btn" id="mno">Close</button>`);
+        $('#mno').onclick = closeM; return;
+      }
       if (b.dataset.a === 'fix') return runJob('Fix ' + nm, [x], y => y.name, fixClient);
       if (b.dataset.a === 'renew') {
         const opt = (m, l) => `<option value="${m}">${l}</option>`;
@@ -2524,6 +2553,8 @@ async function play(id, startTicks) {
   P.direct = `${S.server}/Videos/${id}/stream?static=true&${base}&pv=${ms.Size || 0}`;   // pv: file size, so a replaced (converted) file is tried directly again
   P.mp4 = `${S.server}/Videos/${id}/stream.mp4?${base}${aq}&VideoCodec=h264&AudioCodec=aac&AudioChannels=2${br ? '&VideoBitrate=' + br : ''}`;
   const title = it.SeriesName ? `${it.SeriesName} · S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''} · ${it.Name}` : it.Name;
+  P.title = title; P.fbr = Math.round((ms.Bitrate || 0) / 1000); P.srv = S;
+  P.st = { st: 0, stt: 0, sms: 0, s0: 0, w: 0, p0: 0, quiet: 0 };   // stutter counters (web player)
   if (window.SahraNative) {
     P.method = 'DirectPlay';
     const nativeHls = `${S.server}/Videos/${id}/master.m3u8?${base}&VideoCodec=h264&AudioCodec=aac,mp3&TranscodingMaxAudioChannels=2&SegmentContainer=ts&MinSegments=1&BreakOnNonKeyFrames=true&MaxStreamingBitrate=${br || 80000000}&VideoBitrate=${br ? br - 384000 : 40000000}&AudioBitrate=384000&EnableAdaptiveBitrateStreaming=false&MaxWidth=3840&MaxHeight=2160`;
@@ -2766,6 +2797,7 @@ function report(kind, extra = {}) {
 function closePlayer() {
   clearTimeout(seekDog); pwait(false);
   if (!P) return;
+  saveStutter(P, stWebResult());
   report('/Stopped');
   clearInterval(progT);
   api(`/Videos/ActiveEncodings?DeviceId=${deviceId}&PlaySessionId=${P.psid}`, { method: 'DELETE' }).catch(() => {});
@@ -2782,9 +2814,45 @@ $('#player').addEventListener('pointermove', poke);
 $('#player').addEventListener('touchstart', poke, { passive: true });
 $('#pclose').onclick = closePlayer;
 window.addEventListener('pagehide', () => P && report('/Stopped'));
+/* Stutter report: after each film (watched 20 s or more) the app keeps a short record in the client's own
+   preferences on all his servers ("stl", last 12 plays), which the admin dashboard reads.
+   Record: [time, title, mode D/T, stalls, stalls while transcoding, stall seconds, speed kbps, watched s, file kbps, server, device] */
+const STL_MAX = 12;
+const stlDev = () => window.SahraNative ? (document.documentElement.classList.contains('rail') ? 'Android TV' : 'Android') : /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone' : 'Web';
+function saveStutter(pp, st) {
+  try {
+    if (!pp || !st || (+st.w || 0) < 20) return;
+    const rec = [new Date().toISOString().slice(0, 16), String(pp.title || '').slice(0, 60), st.tr ? 'T' : 'D', +st.st || 0, +st.stt || 0,
+      Math.round((+st.sms || 0) / 1000), +st.bw || 0, +st.w || 0, +pp.fbr || 0, (pp.srv && (pp.srv.serverName || pp.srv.server || '')).replace(/^https?:\/\//, '').slice(0, 40), stlDev()];
+    const own = servers.length ? servers : [S];
+    own.forEach(async a => {
+      try {
+        const cur = await readPrefs(a, a.userId, true).catch(() => ({}));
+        let list = []; try { list = JSON.parse(cur.stl || '[]'); } catch (e) {}
+        list.push(rec); list = list.slice(-STL_MAX);
+        await writePrefs(a, a.userId, { stl: JSON.stringify(list) });
+      } catch (e) {}
+    });
+  } catch (e) {}
+}
+// web player counters: a stall is a "waiting" while playing, not right after a seek or a source change
+function stStallStart() { const t = P && P.st; if (!t || t.s0 || !t.p0 && !t.w || Date.now() < t.quiet) return; t.s0 = Date.now(); t.st++; if (P.src0 === P.hls || (video.currentSrc || '').includes('m3u8') || P.hlsObj) t.stt++; }
+function stStallEnd() { const t = P && P.st; if (t && t.s0) { t.sms += Date.now() - t.s0; t.s0 = 0; } }
+function stWebResult() {
+  const t = P && P.st; if (!t) return null;
+  stStallEnd(); if (t.p0) { t.w += (Date.now() - t.p0) / 1000; t.p0 = 0; }
+  let bw = 0;
+  try { if (P.hlsObj && P.hlsObj.bandwidthEstimate) bw = Math.round(P.hlsObj.bandwidthEstimate / 1000); else if (navigator.connection && navigator.connection.downlink) bw = Math.round(navigator.connection.downlink * 1000); } catch (e) {}
+  return { st: t.st, stt: t.stt, sms: t.sms, bw, w: Math.round(t.w), tr: t.stt > 0 || !!P.hlsObj };
+}
+video.addEventListener('waiting', () => { if (!video.seeking) stStallStart(); });
+video.addEventListener('seeking', () => { if (P && P.st) { stStallEnd(); P.st.quiet = Date.now() + 2500; } });
+video.addEventListener('playing', () => { stStallEnd(); if (P && P.st && !P.st.p0) P.st.p0 = Date.now(); });
+video.addEventListener('pause', () => { stStallEnd(); if (P && P.st && P.st.p0) { P.st.w += (Date.now() - P.st.p0) / 1000; P.st.p0 = 0; } });
 /* Android app bridge: called by the native player when it closes */
-window.sahraNativeClosed = (posMs, ended, next) => {
+window.sahraNativeClosed = (posMs, ended, next, stats) => {
   if (!P) return;
+  try { saveStutter(P, typeof stats === 'string' ? JSON.parse(stats || '{}') : stats); } catch (e) {}
   const nextEp = next && (P.eps || []).find(e => e.id === next);
   const ticks = Math.floor((+posMs || 0) * 10000);
   api('/Sessions/Playing/Stopped', { method: 'POST', body: { ItemId: P.id, MediaSourceId: P.ms, PlaySessionId: P.psid, PositionTicks: ticks } }).catch(() => {});
@@ -2848,11 +2916,25 @@ function focusEl(el, vertical) {
   const row = rowOf(el);
   LAST_IN.set(row, el);
   el.focus({ preventScroll: true });
-  if (nearTop(el)) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); window.scrollTo({ top: 0 }); return; }
+  if (vertical && !el.closest('nav') && $('main .hero') && isRail() && !(nearTop(el) && !el.closest('.seasons'))) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return softScroll(el); }   // film page: move only as much as needed
+  if (nearTop(el)) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); window.scrollTo({ top: 0, behavior: $('main .hero') && isRail() ? 'smooth' : 'auto' }); return; }
   if (vertical && !el.closest('nav')) el.scrollIntoView({ block: 'center', inline: 'nearest' });
   else el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 // anything that fits on the first screen keeps the page at the very top, so the artwork/title above it is never cut off
+const isRail = () => document.documentElement.classList.contains('rail');
+/* film page on TV: keep the page still while the item is on screen; when it is not, scroll just enough
+   (a season button brings its episodes into view with it), so the page doesn't jump up and down */
+function softScroll(el) {
+  const r = el.getBoundingClientRect();
+  let top = r.top, bottom = r.bottom;
+  if (el.closest('.seasons')) { const ep = $('#eps .ep2'); if (ep) bottom = Math.max(bottom, ep.getBoundingClientRect().bottom); }
+  const m = 48, h = window.innerHeight;
+  let dy = 0;
+  if (bottom > h - m) dy = bottom - (h - m);
+  if (top - dy < m) dy = top - m;
+  if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
+}
 function nearTop(el) { const r = el.getBoundingClientRect(); return r.bottom + window.scrollY < window.innerHeight * 0.85; }
 function moveFocus(dir) {
   const cur = document.activeElement && document.activeElement !== document.body && document.body.contains(document.activeElement) ? document.activeElement : null;
@@ -2915,8 +2997,10 @@ addEventListener('pointerdown', () => { KB = false; }, true);
 function focusFirst() {
   if (!KB) return;
   const a = document.activeElement;
-  const nextEp = document.querySelector('#eps .ep2.next');
-  if (nextEp && visible(nextEp) && (!a || a === document.body || a.id === 'watched')) { nextEp.focus({ preventScroll: true }); nextEp.scrollIntoView({ block: 'center', inline: 'nearest' }); return; }
+  // film / series page: start at the top on the first button (Play or Mark as watched), with the poster on screen
+  const act = document.querySelector('main .hero ~ * .acts .btn, main .acts .btn');
+  const mn = $('main');
+  if (act && visible(act) && mn && !mn.dataset.ff && (!a || a === document.body || a.closest('[data-back]'))) { mn.dataset.ff = 1; act.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); return; }
   if (a && a !== document.body && document.body.contains(a) && visible(a)) return;
   const el = [...document.querySelectorAll('main ' + FOCUSABLE.split(',').join(',main '))].find(visible);
   if (el) { el.focus({ preventScroll: true }); if (nearTop(el)) window.scrollTo({ top: 0 }); else el.scrollIntoView({ block: 'nearest' }); }
