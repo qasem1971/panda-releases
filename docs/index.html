@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224111426">
+<meta name="build" content="20261225233545">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1217,7 +1217,7 @@ function heroHtml(items) {
     const name = ep ? (it.SeriesName || it.Name) : it.Name;
     const meta = [typeTxt(it), ep ? `S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''}` : it.ProductionYear, it.CommunityRating ? '★ ' + (+it.CommunityRating).toFixed(1) : ''].filter(Boolean).join(' · ');
     const story = String(it.Overview || '').replace(/\s+/g, ' ').slice(0, 220);
-    return `<button class="hs${i ? '' : ' on'}" tabindex="${i ? -1 : 0}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${it._k ?? -1}">
+    return `<button class="hs${i ? '' : ' on'}" tabindex="${i ? -1 : 0}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${it._k ?? -1}"${epSeries(it)}>
       <img alt="" decoding="async" ${i ? 'loading="lazy" ' : ''}src="${esc(heroArt(it))}">
       <div class="hi"><span class="hnew">New</span><b dir="auto">${esc(name)}</b><small>${esc(meta)}</small>${story ? `<p dir="auto">${esc(story)}${it.Overview && it.Overview.length > 220 ? '…' : ''}</p>` : ''}<span class="hbtn">${ICON.play}Details</span></div></button>`;
   }).join('')}<div class="hdots">${list.map((_, i) => `<i class="${i ? '' : 'on'}" data-hd="${i}"></i>`).join('')}</div></section>`;
@@ -1519,7 +1519,7 @@ function card(it, wide) {
   const k = it._k ?? -1;
   const srv = servers[k] || S;
   const stag = '';
-  return `<button class="card${wide ? ' wide' : ''}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${k}">
+  return `<button class="card${wide ? ' wide' : ''}" data-item="${esc(it.Id)}" data-type="${esc(it.Type)}" data-srv="${k}"${epSeries(it)}>
     <div class="ph">${hasImg ? `<img loading="lazy" decoding="async" alt="" src="${esc(img(id, type, tag, wide ? 300 : 330, srv))}">` : `<span class="ttl">${esc(name)}</span>`}
     ${it.Type === 'Episode' && !wide ? `<span class="epb">S${it.ParentIndexNumber ?? ''} E${it.IndexNumber ?? ''}</span>` : ''}
     ${pct ? `<div class="bar"><i style="width:${Math.min(100, +pct || 0)}%"></i></div>` : ''}
@@ -1527,7 +1527,7 @@ function card(it, wide) {
     ${it.Type === 'Series' && ud.UnplayedItemCount ? `<span class="done" style="width:auto;padding:0 7px;border-radius:11px">${+ud.UnplayedItemCount}</span>` : ''}</div>
     <div class="cn">${esc(name)}</div><div class="cs">${esc(sub)}</div>${stag}</button>`;
 }
-const row = (title, items, wide) => items?.length ? `<h2>${esc(title)}</h2><div class="row">${items.map(i => card(i, wide)).join('')}</div>` : '';
+const row = (title, items, wide) => items?.length ? `<h2>${esc(title)}</h2><div class="row${title === 'Continue Watching' ? ' cw' : ''}">${items.map(i => card(i, wide)).join('')}</div>` : '';
 
 /* ---------- views ---------- */
 function go(view, arg, push = true) {
@@ -1980,7 +1980,7 @@ const VIEWS = {
               <div class="eb">${isNext ? '<span class="tagnext">Next</span>' : ''}<b dir="auto">${esc(e.Name)}</b>
                 <span class="cs">${e.RunTimeTicks ? esc(fmtTime(e.RunTimeTicks)) : ''}</span></div></button>`;
           }).join('') || '<p class="empty">No episodes</p>';
-          if (focusNext) { const n = $('#eps .ep2.next'); if (n) setTimeout(() => n.scrollIntoView({ block: 'nearest', inline: 'nearest' }), 50); }
+          if (focusNext) { const n = $('#eps .ep2.next'); if (n) setTimeout(() => sideScroll(n, false), 50); }
         };
         ss.innerHTML = seasons.map(se => {
           const left = se.UserData?.UnplayedItemCount || 0;
@@ -1994,7 +1994,7 @@ const VIEWS = {
           ss._t = setTimeout(() => { if (document.activeElement === c) showSeason(c.dataset.sid); }, 350);
         });
         const first = (nu && seasons.find(se => se.Id === nu.SeasonId)) || seasons.find(se => !se.UserData?.Played) || seasons[0];
-        if (first) { showSeason(first.Id, true); const ch = ss.querySelector(`[data-sid="${CSS.escape(first.Id)}"]`); if (ch) ch.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        if (first) { showSeason(first.Id, true); const ch = ss.querySelector(`[data-sid="${CSS.escape(first.Id)}"]`); if (ch) sideScroll(ch, true); }
       }
     } catch (x) { m.innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
   },
@@ -2888,13 +2888,30 @@ document.addEventListener('click', e => {
   if (t.closest('#drawer')) closeDrawer();
   if (t.classList.contains('nlib')) setTimeout(focusContentSoon, 0);
   if (t.dataset.play) play(t.dataset.play, +t.dataset.pos || 0).catch(x => alertBox(x.message));
-  else if (t.dataset.item) { if (+t.dataset.srv >= 0) activate(+t.dataset.srv); go('item', t.dataset.item); }
+  else if (t.dataset.item) { if (+t.dataset.srv >= 0) activate(+t.dataset.srv); go('item', t.dataset.series && !t.closest('.row.cw') ? t.dataset.series : t.dataset.item); }
   else if (t.dataset.lib) { if (t.dataset.srv !== undefined && +t.dataset.srv >= 0) activate(+t.dataset.srv); go('library', { id: t.dataset.lib, name: t.dataset.name, ct: t.dataset.ct }); }
   else if (t.dataset.merged) go('merged', { type: t.dataset.merged, name: t.dataset.name });
   else if (t.dataset.person) go('person', { id: t.dataset.person, name: t.dataset.name });
   else if (t.hasAttribute('data-back')) back();
   else if (t.dataset.go) { stack.length = 0; go(t.dataset.go, null, false); }
 });
+/* a "New episode" card (latest added) opens the series, where the viewer's own next episode is marked,
+   instead of jumping to the newest episode; an episode he already started (Continue Watching) opens as before */
+/* bring a card into view inside its own row (sideways only), without moving the page up or down */
+function sideScroll(el, center) {
+  const box = el && el.parentElement; if (!box) return;
+  const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+  let dx = 0;
+  if (center) dx = (r.left + r.width / 2) - (b.left + b.width / 2);
+  else if (r.left < b.left) dx = r.left - b.left - 16;
+  else if (r.right > b.right) dx = r.right - b.right + 16;
+  if (dx) box.scrollBy({ left: dx });
+}
+function epSeries(it) {
+  if (it.Type !== 'Episode' || !it.SeriesId) return '';
+  const ud = it.UserData || {};
+  return ud.PlaybackPositionTicks > 0 || ud.Played ? '' : ` data-series="${esc(it.SeriesId)}"`;
+}
 function alertBox(msg) { const d = document.createElement('div'); d.className = 'err'; d.style.cssText = 'position:fixed;top:20px;inset-inline:16px;z-index:30;background:#2a1a1e;padding:14px;border-radius:12px'; d.textContent = 'Playback failed: ' + msg; document.body.append(d); setTimeout(() => d.remove(), 4000); }
 
 /* side rail on TVs and wide screens */
