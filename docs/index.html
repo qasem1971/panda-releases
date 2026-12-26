@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226043922">
+<meta name="build" content="20261226044624">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1533,8 +1533,27 @@ function card(it, wide) {
 const row = (title, items, wide) => items?.length ? `<h2>${esc(title)}</h2><div class="row${title === 'Continue Watching' ? ' cw' : ''}">${items.map(i => card(i, wide)).join('')}</div>` : '';
 
 /* ---------- views ---------- */
+/* going back returns to the same place: page scroll, each row's sideways scroll, and (remote) the same card */
+const pageRows = () => [...document.querySelectorAll('main .row, main .grid, main #eps, main .seasons')];
+function snapPlace() {
+  const rows = pageRows(), a = document.activeElement;
+  const f = a && a.dataset && (a.dataset.item || a.dataset.play) ? { item: a.dataset.item || '', play: a.dataset.play || '', row: rows.findIndex(r => r.contains(a)) } : null;
+  return { y: window.scrollY, sx: rows.map(r => r.scrollLeft), f };
+}
+function restorePlace(st) {
+  if (!st) return;
+  const rows = pageRows();
+  rows.forEach((r, i) => { if (st.sx[i]) r.scrollLeft = st.sx[i]; });
+  if (st.f && KB) {
+    const box = rows[st.f.row] || document;
+    const sel = st.f.item ? `[data-item="${CSS.escape(st.f.item)}"]` : `[data-play="${CSS.escape(st.f.play)}"]`;
+    const el = box.querySelector(sel) || document.querySelector('main ' + sel);
+    if (el) { const m = $('main'); if (m) m.dataset.ff = 1; el.focus({ preventScroll: true }); }
+  }
+  window.scrollTo(0, st.y);
+}
 function go(view, arg, push = true) {
-  if (push && current) stack.push(current);
+  if (push && current) { try { current.st = snapPlace(); } catch (e) {} stack.push(current); }
   current = { view, arg, k: idxOf(S) };
   window.scrollTo(0, 0);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view));
@@ -1657,7 +1676,14 @@ function embers(on) {
   };
   EMB = { c, raf: requestAnimationFrame(step) };
 }
-function back() { const p = stack.pop(); if (p) { if (p.k >= 0) activate(p.k); go(p.view, p.arg, false); } else go('home', null, false); }
+function back() {
+  const p = stack.pop();
+  if (!p) return go('home', null, false);
+  if (p.k >= 0) activate(p.k);
+  const r = go(p.view, p.arg, false);
+  current.st = null;
+  if (p.st) Promise.resolve(r).catch(() => {}).then(() => { restorePlace(p.st); setTimeout(() => restorePlace(p.st), 350); });
+}
 
 const VIEWS = {
   async login() {
