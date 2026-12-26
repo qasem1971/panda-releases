@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225233545">
+<meta name="build" content="20261226034531">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -199,6 +199,7 @@ label{font-size:14px;color:var(--dim);display:grid;gap:4px}
 .hero .itr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s;pointer-events:none}.hero .itr.on{opacity:1;visibility:visible;transition:opacity 1.2s ease}
 .hero>.dt{position:relative;z-index:2}.hero::after{z-index:1}.hero .itr{z-index:0}.hero:has(.itr.on)::after{background:linear-gradient(#0006 0%,transparent 25%,transparent 45%,var(--bg) 97%)}
 .hero>*{position:relative;z-index:1}
+html:not(.rail) .hero{padding-top:calc(66px + env(safe-area-inset-top))}   /* long titles never reach the floating back button */
 .dt{display:flex;gap:16px;align-items:flex-end}
 .dt .ph{width:110px;flex:none}
 .dt h1{font-size:clamp(24px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
@@ -1949,7 +1950,9 @@ const VIEWS = {
           <div class="face">${pp.PrimaryImageTag ? `<img loading="lazy" alt="" src="${esc(img(pp.Id, 'Primary', pp.PrimaryImageTag, 300))}">` : `<span>${esc(initials)}</span>`}</div>
           <div class="cn" dir="auto">${esc(pp.Name)}</div><div class="cs" dir="auto">${esc(role)}</div></button>`;
       }).join('')}</div>`;
-      if (isSeries) html += '<div class="seasons" id="ss" role="tablist"></div><div id="eps" class="eps"></div>';
+      // a series, or an episode page: the seasons and their episodes (an episode page marks the episode itself)
+      const epPage = it.Type === 'Episode' && it.SeriesId;
+      if (isSeries || epPage) html += (epPage ? '<h2>Episodes</h2>' : '') + '<div class="seasons" id="ss" role="tablist"></div><div id="eps" class="eps"></div>';
       html += castHtml;
       m.innerHTML = html;
 
@@ -1961,23 +1964,25 @@ const VIEWS = {
       };
       clipAdminButton(it);
       itemTrailer(it);
-      if (isSeries) {
-        const seasons = (await api(`/Shows/${it.Id}/Seasons?UserId=${S.userId}&Fields=UserData,ChildCount`)).Items || [];
+      if (isSeries || epPage) {
+        const showId = isSeries ? it.Id : it.SeriesId;
+        const markId = isSeries ? (nu && nu.Id) : it.Id;
+        const seasons = (await api(`/Shows/${showId}/Seasons?UserId=${S.userId}&Fields=UserData,ChildCount`)).Items || [];
         const ss = $('#ss');
         const showSeason = async (sid, focusNext) => {
           ss.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.sid === sid));
           $('#eps').innerHTML = loading();
-          const eps = (await api(`/Shows/${it.Id}/Episodes?UserId=${S.userId}&SeasonId=${sid}&${FIELDS}`)).Items || [];
+          const eps = (await api(`/Shows/${showId}/Episodes?UserId=${S.userId}&SeasonId=${sid}&${FIELDS}`)).Items || [];
           $('#eps').innerHTML = eps.map(e => {
             const tag = e.ImageTags?.Primary, u2 = e.UserData || {}, p = u2.PlayedPercentage;
-            const isNext = nu && e.Id === nu.Id;
+            const isNext = markId && e.Id === markId;
             const thumb = tag ? img(e.Id, 'Primary', tag, 360) : (it.BackdropImageTags?.length ? img(it.Id, 'Backdrop', it.BackdropImageTags[0], 360) : '');
             return `<button class="ep2${isNext ? ' next' : ''}${u2.Played ? ' seen' : ''}" data-play="${esc(e.Id)}" data-pos="${u2.PlaybackPositionTicks || 0}">
               <div class="ph">${thumb ? `<img loading="lazy" decoding="async" alt="" src="${esc(thumb)}">` : ''}
                 <span class="num">E${esc(e.IndexNumber ?? '')}</span>
                 <span class="pl">${ICON.play}</span>
                 ${p ? `<div class="bar"><i style="width:${Math.min(100, +p || 0)}%"></i></div>` : ''}${u2.Played ? `<span class="done">${ICON.check}</span>` : ''}</div>
-              <div class="eb">${isNext ? '<span class="tagnext">Next</span>' : ''}<b dir="auto">${esc(e.Name)}</b>
+              <div class="eb">${isNext ? `<span class="tagnext">${epPage ? 'This one' : 'Next'}</span>` : ''}<b dir="auto">${esc(e.Name)}</b>
                 <span class="cs">${e.RunTimeTicks ? esc(fmtTime(e.RunTimeTicks)) : ''}</span></div></button>`;
           }).join('') || '<p class="empty">No episodes</p>';
           if (focusNext) { const n = $('#eps .ep2.next'); if (n) setTimeout(() => sideScroll(n, false), 50); }
@@ -1993,7 +1998,7 @@ const VIEWS = {
           clearTimeout(ss._t);
           ss._t = setTimeout(() => { if (document.activeElement === c) showSeason(c.dataset.sid); }, 350);
         });
-        const first = (nu && seasons.find(se => se.Id === nu.SeasonId)) || seasons.find(se => !se.UserData?.Played) || seasons[0];
+        const first = (epPage && seasons.find(se => se.Id === it.SeasonId)) || (nu && seasons.find(se => se.Id === nu.SeasonId)) || seasons.find(se => !se.UserData?.Played) || seasons[0];
         if (first) { showSeason(first.Id, true); const ch = ss.querySelector(`[data-sid="${CSS.escape(first.Id)}"]`); if (ch) sideScroll(ch, true); }
       }
     } catch (x) { m.innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
