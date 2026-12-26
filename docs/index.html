@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226043029">
+<meta name="build" content="20261226043922">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -220,7 +220,7 @@ html:not(.rail) .hero{padding-top:calc(66px + env(safe-area-inset-top))}   /* lo
 .nextline{white-space:normal;margin:-6px 0 10px}
 .nextline b{color:var(--ink)}
 html.rail .seasons{margin-inline:-24px;padding-inline:24px}
-.seasons{position:sticky;top:64px;z-index:4;background:var(--bg);margin:18px -16px 8px;padding:8px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.seasons{position:static;background:var(--bg);margin:18px -16px 8px;padding:8px 16px;gap:8px;border-bottom:1px solid var(--line)}   /* stays above the episodes, scrolls away with the page */
 .chip .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#1a1002;font-size:12px;font-weight:800;margin-inline-start:8px;padding:0 5px}
 .chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .chip.on .cnt{background:#1a1002;color:var(--acc)}
