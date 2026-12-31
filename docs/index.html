@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226044624">
+<meta name="build" content="20261231193256">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -374,6 +374,61 @@ html.rail .login .err{grid-column:1 / -1;grid-row:4;font-size:16px}
 .empty{color:var(--dim);text-align:center;padding:40px 0}
 @media(min-width:700px){.card{width:122px}.card.wide{width:230px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.dt .ph{width:170px}.hero{min-height:420px}.ep{grid-template-columns:220px 1fr}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* Phoenix — poster-first display. Existing color variables and artwork are unchanged. */
+.home-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:8px 2px 10px;margin:0 0 8px;align-items:center}
+.home-tabs::-webkit-scrollbar{display:none}
+.home-tabs .chip{white-space:nowrap;flex:none;scroll-snap-align:start;font-size:13px;min-height:40px;padding:7px 16px}
+.featured-row{gap:12px;padding:8px 2px 14px}
+.featured-row .card{width:clamp(156px,42vw,230px)}
+.featured-row .cn{font-size:15px;font-weight:700;margin-top:8px}
+.featured-row .cs{font-size:12px}
+.featured-row .ph{border-radius:14px}
+.row.cw .card.wide{width:clamp(172px,52vw,272px)}
+.row.cw .ph{aspect-ratio:16/9}
+.row.cw .cn{font-weight:700}
+main .home-tabs~.nhero{margin:10px 0 20px}
+main:has(.home-tabs)>h2{margin-top:22px}
+main:has(.home-tabs)>.nhero .hi{max-width:min(90%,520px)}
+html.rail body{padding-left:166px}
+html.rail body:has(#nav.hide){padding-left:0}
+html.rail nav,html.rail nav:focus-within,html.rail nav:hover{
+  inset:12px auto 12px 10px;transform:none;width:146px;min-width:146px;max-width:146px;height:auto;
+  padding:12px 8px;gap:3px;align-items:stretch;justify-content:flex-start;
+  border-radius:18px;overflow-y:auto;scrollbar-width:none;
+  background:var(--panel);border:1px solid var(--line);text-shadow:none
+}
+html.rail nav>button,html.rail nav:focus-within>button,html.rail nav:hover>button{
+  width:100%;height:42px;min-height:42px;justify-content:flex-start;flex:none;gap:9px;
+  font-size:13px;font-weight:700;padding:0 9px;border-radius:10px
+}
+html.rail nav>button svg{width:20px;height:20px}
+html.rail nav .nlibs{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+html.rail nav .nlib{white-space:normal;overflow-wrap:anywhere;min-height:38px;padding-inline:8px!important}
+html.rail nav .nlib span{min-width:0;overflow-wrap:anywhere}
+html.rail header.brand{display:flex;margin-left:0;padding:10px 24px}
+html.rail header.brand h1{justify-content:flex-start}
+html.rail header.brand .wm{font-size:28px}
+html.rail header.brand .wm .pw{font-size:23px}
+html.rail main{padding-inline:20px;max-width:1700px}
+html.rail .home-tabs{padding:4px 2px 10px;margin-bottom:4px}
+html.rail .row{gap:12px;margin-inline:0;padding:8px 3px 12px;scroll-padding-inline:3px}
+html.rail .row .card{width:clamp(108px,calc((100vw - 260px) / 6.5),210px)}
+html.rail .row.featured-row .card{width:clamp(140px,calc((100vw - 246px) / 4.8),290px)}
+html.rail .row.featured-row .card .cn,html.rail .row.featured-row .card .cs{display:block}
+html.rail .row.cw .card.wide{width:clamp(178px,calc((100vw - 246px) / 3.5),360px)}
+html.rail .row .card:focus-visible .ph,html.rail .row .card.kfocus .ph{transform:scale(1.025)}
+html.rail .grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:16px 12px}
+html.rail .nhero,html.rail body:has(#nav.hide) .nhero{
+  height:clamp(230px,38vw,440px);width:100%;margin:12px 0 24px;border-radius:18px
+}
+html.rail .nhero .hs{bottom:0}
+html.rail .nhero .hs img,html.rail .nhero .hs .htr,html.rail .nhero .hs .htr-pre,html.rail .nhero .hs .htr-old{height:100%;bottom:0}
+html.rail .nhero .hs:after{bottom:0}
+html.rail .nhero .hi{padding:18px 24px 36px;max-width:min(70%,640px)}
+html.rail .nhero .hdots{bottom:12px}
+html.rail .hero{margin-inline:0;padding-inline:20px;border-radius:18px}
+@media(max-width:420px){.featured-row .card{width:47vw}.home-tabs{margin-inline:-2px}}
 </style>
 </head>
 <body>
@@ -1531,6 +1586,16 @@ function card(it, wide) {
     <div class="cn">${esc(name)}</div><div class="cs">${esc(sub)}</div>${stag}</button>`;
 }
 const row = (title, items, wide) => items?.length ? `<h2>${esc(title)}</h2><div class="row${title === 'Continue Watching' ? ' cw' : ''}">${items.map(i => card(i, wide)).join('')}</div>` : '';
+// Reuse existing library navigation and item cards; only the presentation changes.
+function homeTabs(list) {
+  return '<div class="home-tabs" aria-label="Libraries"><button class="chip on" data-go="home" aria-current="page">Home</button>' +
+    list.map(x => `<button class="chip" ${x.attr}>${esc(x.name)}</button>`).join('') + '</div>';
+}
+function featuredShelf(items) {
+  const list = (items || []).slice(0, 12);
+  return list.length ? '<h2>Recently Added</h2><div class="row featured-row">' + list.map(i => card(i, false)).join('') + '</div>' : '';
+}
+
 
 /* ---------- views ---------- */
 /* going back returns to the same place: page scroll, each row's sideways scroll, and (remote) the same card */
@@ -1785,8 +1850,11 @@ const VIEWS = {
       const latest = await Promise.all(libs.slice(0, 6).map(l => api(`${U()}/Items/Latest?ParentId=${l.Id}&${q}&GroupItems=true`).then(items => ({ l, items })).catch(() => ({ l, items: [] }))));
       setNavSections(libs.map(l => ({ attr: `data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}"`, name: l.Name, ct: l.CollectionType || '' })));
       setNavBg(sectionBg({ parts: latest.map(x => ({ latest: x.items || [] })) }));
-      let html = heroHtml(dedupe(latest.flatMap(x => x.items || []).sort(byAdded)));
-      html += row('Continue Watching', resume.Items);   // series poster, not the episode still
+      const featured = dedupe(latest.flatMap(x => x.items || []).sort(byAdded));
+      let html = homeTabs(libs.map(l => ({ attr: `data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}"`, name: l.Name })));
+      html += featuredShelf(featured);
+      html += row('Continue Watching', resume.Items, true);
+      html += heroHtml(featured);
       html += libs.length && SHOW_SECTION_TILES ? `<h2>Libraries</h2><div class="libs">${libs.map(l => `<button class="lib" data-lib="${esc(l.Id)}" data-ct="${esc(l.CollectionType || '')}" data-name="${esc(l.Name)}">${esc(l.Name)}<small>${esc({movies:'Movies',tvshows:'Series',boxsets:'Collections',homevideos:'Videos'}[l.CollectionType] || 'Library')}</small></button>`).join('')}</div>` : '';
       html += latest.map(({ l, items }) => items && items.length ? `<h2>Latest in <b class="secname" dir="auto">${esc(l.Name)}</b></h2><div class="row">${items.map(i => card(i)).join('')}</div>` : '').join('');
       m.innerHTML = subBanner() + (html || '<p class="empty">Nothing here yet</p>');
@@ -1849,8 +1917,11 @@ const VIEWS = {
     setNavSections(sections.map((sec, i) => ({ attr: `data-merged="sec-${i}" data-name="${esc(sec.name)}"`, name: sec.name, ct: sec.ct })));
     setNavBg(sectionBg({ parts: sections.flatMap(sec => sec.parts) }));
     const typeName = ct => ({ movies: 'Movies', tvshows: 'Series', boxsets: 'Collections', homevideos: 'Videos' }[ct] || 'Section');
-    let html = heroHtml(dedupe(sections.flatMap(sec => sec.parts.flatMap(pt => pt.latest || [])).sort(byAdded)));
-    html += row('Continue Watching', resume);
+    const featured = dedupe(sections.flatMap(sec => sec.parts.flatMap(pt => pt.latest || [])).sort(byAdded));
+    let html = homeTabs(sections.map((sec, i) => ({ attr: `data-merged="sec-${i}" data-name="${esc(sec.name)}"`, name: sec.name })));
+    html += featuredShelf(featured);
+    html += row('Continue Watching', resume, true);
+    html += heroHtml(featured);
     if (SHOW_SECTION_TILES) html += `<h2>Sections</h2><div class="libs">
       ${sections.map((sec, i) => { const bg = sectionBg(sec); return `<button class="lib${bg ? ' hasbg' : ''}" data-merged="sec-${i}" data-name="${esc(sec.name)}"${bg ? ` style="--bg:url('${esc(bg)}')"` : ''}>${esc(sec.name)}<small>${esc(typeName(sec.ct))}</small></button>`; }).join('')}</div>`;
     html += sections.map((sec, i) => {
@@ -2971,7 +3042,7 @@ const FOCUSABLE = 'button:not([disabled]),input,select,a[href],[tabindex]:not([t
 function visible(el) { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; }
 const LAST_IN = new WeakMap(); // remembers the last focused item in each row
 let LAST_CONTENT = null;      // where to return when leaving the side rail
-const rowOf = el => el.closest('.row,.seasons,.libs,.grid,.eps,.acts,nav,header,.tools,form,.login') || document.body;
+const rowOf = el => el.closest('.row,.home-tabs,.seasons,.libs,.grid,.eps,.acts,nav,header,.tools,form,.login') || document.body;
 function lineOf(el) { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }
 function focusEl(el, vertical) {
   const row = rowOf(el);
